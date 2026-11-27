@@ -53,6 +53,7 @@ const emit = defineEmits<{
           :scope="scope"
           :to="to"
           :apply="apply"
+          @open-code="emit('open-code', $event)"
         />
       </template>
     </ClassRow>

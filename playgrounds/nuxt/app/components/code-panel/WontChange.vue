@@ -16,6 +16,10 @@ const props = defineProps<{
   apply: (to: string, replaceToo?: boolean) => Promise<void>
 }>()
 
+const emit = defineEmits<{
+  'open-code': [line: number]
+}>()
+
 const themeEdit = useThemeEdit()
 
 // The class stays the last one highlighted while the pointer moves from the list to Replace too
@@ -33,6 +37,18 @@ const done = computed(() => (themeEdit?.edits.value ?? [])
   .flatMap(edit => edit.rewritten))
 
 const result = computed(() => wontChange(props.theme, { part: props.row.part, from: props.row.class, source: props.row.source, to: to.value, scope: props.scope }, { map: props.map, done: done.value }))
+
+// Without Replace too, the warning still leads somewhere: the first locked rule in the file, else the first rule
+const jump = computed(() => {
+  if (result.value.replaceable) {
+    return
+  }
+  const classes = result.value.rules.map(rule => props.map?.layers
+    .find(layer => layer.source === rule.source && layer.part === rule.part)
+    ?.classes.find(cls => cls.class === rule.class))
+  const target = classes.find(cls => cls?.kind === 'locked') ?? classes.find(Boolean)
+  return target && { line: target.line, locked: target.kind === 'locked' }
+})
 
 const replacing = ref(false)
 
@@ -64,6 +80,16 @@ async function replaceToo() {
       class="shrink-0 p-0 font-semibold text-highlighted"
       :loading="replacing"
       @click="replaceToo"
+    />
+    <UButton
+      v-else-if="jump"
+      label="Open in Code"
+      :icon="jump.locked ? 'i-lucide-lock' : undefined"
+      color="neutral"
+      variant="link"
+      size="xs"
+      class="shrink-0 p-0 font-semibold text-highlighted"
+      @click="emit('open-code', jump.line)"
     />
   </div>
 </template>
