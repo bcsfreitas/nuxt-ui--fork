@@ -129,8 +129,8 @@ onBeforeUnmount(() => context?.preview.clear())
           </template>
 
           <template #item-trailing="{ item }">
-            <span v-if="optionOf(item.label)?.typed" class="text-xs text-dimmed">Custom</span>
-            <span v-else-if="optionOf(item.label)?.value" class="text-xs text-dimmed">{{ optionOf(item.label)?.value }}</span>
+            <span v-if="optionOf(item.label)?.typed" class="text-xs text-muted">Custom</span>
+            <span v-else-if="optionOf(item.label)?.value" class="text-xs text-muted">{{ optionOf(item.label)?.value }}</span>
           </template>
 
           <template #footer>

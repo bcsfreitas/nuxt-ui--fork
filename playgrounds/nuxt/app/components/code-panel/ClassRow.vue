@@ -39,7 +39,7 @@ defineExpose({ locked })
     :content="{ side: 'top', align: 'end', sideOffset: 4 }"
   >
     <div
-      class="flex min-h-9 items-center gap-3 border-b border-default py-1.5 last:border-b-0 opacity-60 focus-visible:outline-2 focus-visible:outline-primary"
+      class="flex min-h-9 items-center gap-3 border-b border-default py-1.5 last:border-b-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-inverted"
       :data-source="row.source"
       :data-kind="sourceClass?.kind"
       data-locked
@@ -48,7 +48,7 @@ defineExpose({ locked })
       @keydown.space.prevent="emit('open-code', lock.line)"
     >
       <span class="w-20 shrink-0 text-sm text-muted">{{ row.label }}</span>
-      <span class="min-w-0 flex-1 break-all font-mono text-xs text-highlighted">{{ row.class }}</span>
+      <span class="min-w-0 flex-1 break-all font-mono text-xs text-toned">{{ row.class }}</span>
       <slot name="badge" />
       <UIcon name="i-lucide-lock" class="size-3.5 shrink-0 text-dimmed" />
     </div>
@@ -72,7 +72,7 @@ defineExpose({ locked })
   <ClassPopover v-else :row="row">
     <button
       type="button"
-      class="flex min-h-9 w-full items-center gap-3 border-b border-default py-1.5 text-start last:border-b-0 hover:bg-elevated/50 focus-visible:outline-2 focus-visible:outline-primary data-[state=open]:bg-elevated/50"
+      class="flex min-h-9 w-full items-center gap-3 border-b border-default py-1.5 text-start last:border-b-0 hover:bg-elevated/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-inverted data-[state=open]:bg-elevated/50"
       :data-source="row.source"
       :data-kind="sourceClass?.kind"
     >

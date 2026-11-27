@@ -284,6 +284,7 @@ onBeforeUnmount(() => {
             v-model="mode"
             :items="modes"
             :content="false"
+            color="neutral"
             variant="link"
             size="sm"
           >

@@ -97,6 +97,7 @@ function tabItems(control: Control): TabsItem[] {
         :aria-label="control.label"
         color="neutral"
         size="xs"
+        :ui="{ trigger: 'data-[state=inactive]:text-toned' }"
         class="min-w-0 flex-1"
         @update:model-value="set(control, $event)"
       />

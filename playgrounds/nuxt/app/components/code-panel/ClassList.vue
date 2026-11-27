@@ -29,7 +29,7 @@ const emit = defineEmits<{
   <section class="flex flex-col px-4 py-3" aria-label="Classes">
     <h3 class="mb-1 flex items-baseline gap-1.5 text-sm font-semibold text-highlighted">
       Classes
-      <span class="text-xs font-normal text-dimmed">{{ label }}</span>
+      <span class="text-xs font-normal text-muted">{{ label }}</span>
     </h3>
 
     <ClassRow
@@ -57,7 +57,7 @@ const emit = defineEmits<{
       </template>
     </ClassRow>
 
-    <p v-if="!rows.length" class="py-2 text-sm text-dimmed">
+    <p v-if="!rows.length" class="py-2 text-sm text-muted">
       None
     </p>
   </section>

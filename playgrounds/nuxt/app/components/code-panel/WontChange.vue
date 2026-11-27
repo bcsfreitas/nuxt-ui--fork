@@ -49,19 +49,19 @@ async function replaceToo() {
 <template>
   <div
     v-if="result.labels.length"
-    class="flex items-center gap-2 rounded-md bg-warning/10 px-2 py-1.5 text-xs text-warning"
+    class="flex items-center gap-2 rounded-md bg-warning/10 px-2 py-1.5 text-xs text-highlighted ring ring-inset ring-warning/25"
     data-wont-change
     :title="result.labels.join(', ')"
   >
-    <UIcon name="i-lucide-triangle-alert" class="size-3.5 shrink-0" />
+    <UIcon name="i-lucide-triangle-alert" class="size-3.5 shrink-0 text-warning" />
     <span class="min-w-0 flex-1">{{ wontChangeText(result.labels) }}</span>
     <UButton
       v-if="result.replaceable"
       label="Replace too"
-      color="warning"
+      color="neutral"
       variant="link"
       size="xs"
-      class="shrink-0 p-0"
+      class="shrink-0 p-0 font-semibold text-highlighted"
       :loading="replacing"
       @click="replaceToo"
     />
