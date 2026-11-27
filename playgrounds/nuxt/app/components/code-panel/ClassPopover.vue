@@ -137,7 +137,7 @@ onBeforeUnmount(() => context?.preview.clear())
           placeholder="Search or type a class…"
           :input="{ 'aria-label': 'Search classes' }"
           size="sm"
-          :ui="{ content: 'max-h-64', item: 'py-1', itemLabel: 'font-mono text-xs' }"
+          :ui="{ content: 'max-h-64 [scrollbar-width:thin]', item: 'py-1', itemLabel: 'font-mono text-xs' }"
           @highlight="onHighlight"
         >
           <template v-if="swatch" #item-leading="{ item }">
@@ -177,6 +177,7 @@ onBeforeUnmount(() => context?.preview.clear())
                   color="neutral"
                   :variant="selected.includes(chip.key) ? 'solid' : 'outline'"
                   :aria-pressed="selected.includes(chip.key)"
+                  :aria-label="chip.label"
                   :data-scope-key="chip.key"
                   size="xs"
                   class="rounded-full"
@@ -189,7 +190,7 @@ onBeforeUnmount(() => context?.preview.clear())
                     :color="(chip.value as any)"
                     size="md"
                   />
-                  {{ chip.label }}
+                  {{ chip.key === 'size' ? chip.value.toUpperCase() : chip.label }}
                 </UButton>
               </div>
 
