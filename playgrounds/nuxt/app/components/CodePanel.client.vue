@@ -5,6 +5,7 @@ import { createHighlighter } from 'shiki'
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript'
 import { useEventListener } from '@vueuse/core'
 import DesignTab from './code-panel/DesignTab.vue'
+import type { PreviewCombo } from '../utils/theme-inspect'
 
 type PanelMode = 'design' | 'code'
 type SourceKind = 'page' | 'component' | 'theme'
@@ -44,7 +45,10 @@ const home = reactive<SourceFile>({ path: '', code: '', saved: '' })
 const homeFiles = ref<HomeFileItem[]>([])
 const loading = ref(false)
 const saving = ref(false)
-const picking = ref(false)
+// Shared with CopyElementOverlay, which steps aside while picking
+const picking = useState('design-tab-picking', () => false)
+const part = ref('base')
+const preview = ref<PreviewCombo>({})
 const scroller = useTemplateRef<HTMLElement>('scroller')
 
 const isHome = computed(() => route.path === '/')
@@ -250,6 +254,14 @@ const removeGuard = useRouter().beforeEach((to, from) => {
 })
 
 onBeforeUnmount(removeGuard)
+
+watch([() => route.path, mode], () => {
+  picking.value = false
+})
+
+onBeforeUnmount(() => {
+  picking.value = false
+})
 </script>
 
 <template>
@@ -314,6 +326,8 @@ onBeforeUnmount(removeGuard)
         v-if="mode === 'design'"
         v-model:code="files.theme.code"
         v-model:picking="picking"
+        v-model:part="part"
+        v-model:preview="preview"
         :path="isHome ? '' : files.theme.path"
         :saved="files.theme.saved"
         :loading="loading"
@@ -389,6 +403,13 @@ onBeforeUnmount(removeGuard)
           </div>
         </template>
       </template>
+
+      <PickOverlay
+        v-if="mode === 'design' && picking"
+        v-model:part="part"
+        v-model:preview="preview"
+        @close="picking = false"
+      />
     </template>
   </UDashboardPanel>
 </template>
