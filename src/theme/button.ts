@@ -25,11 +25,11 @@ export default (options: Required<ModuleOptions>) => ({
       subtle: '',
       ghost: '',
       link: '',
-      aurora: 'mesh mesh-grain shadow-mesh text-white text-shadow-mesh font-semibold hover:brightness-105 active:brightness-95 outline-primary/40 focus-visible:outline-3',
-      chroma: 'mesh mesh-tint-from-color mesh-grain shadow-mesh text-white text-shadow-mesh font-semibold hover:brightness-105 active:brightness-95 outline-primary/40 focus-visible:outline-3',
-      glass: 'mesh mesh-frost [--ui-mesh-veil:rgb(255_255_255/0.5)] dark:[--ui-mesh-veil:rgb(0_0_0/0.4)] ring ring-inset ring-white/60 dark:ring-white/15 shadow-mesh-glow text-highlighted font-semibold backdrop-blur hover:[--ui-mesh-veil:rgb(255_255_255/0.3)] dark:hover:[--ui-mesh-veil:rgb(0_0_0/0.25)] outline-primary/40 focus-visible:outline-3',
-      flow: 'mesh mesh-fill bg-size-[160%_160%] bg-position-[50%_100%] hover:bg-position-[0%_0%] focus-visible:bg-position-[0%_0%] transition-[background-position,box-shadow] duration-700 ease-out motion-reduce:transition-none shadow-mesh text-white text-shadow-mesh font-semibold outline-primary/40 focus-visible:outline-3',
-      halo: 'mesh mesh-rim shadow-mesh-glow text-highlighted font-semibold hover:brightness-105 active:brightness-95 outline-primary/40 focus-visible:outline-3'
+      candy: 'mesh mesh-fill text-white ring-2 ring-inset ring-white dark:ring-white/20 shadow-mesh font-semibold outline-primary/40 focus-visible:outline-3 hover:brightness-105 active:brightness-95',
+      chroma: 'mesh mesh-tint-from-color mesh-fill text-white ring-2 ring-inset ring-white dark:ring-white/20 shadow-mesh font-semibold outline-primary/40 focus-visible:outline-3 hover:brightness-105 active:brightness-95',
+      pastel: 'mesh mesh-pastel text-highlighted dark:text-inverted ring-2 ring-inset ring-white dark:ring-white/20 shadow-mesh font-semibold outline-primary/40 focus-visible:outline-3 hover:brightness-105 active:brightness-95',
+      flow: 'mesh mesh-fill bg-size-[100%_220%] bg-position-[50%_100%] hover:bg-position-[50%_0%] focus-visible:bg-position-[50%_0%] transition-[background-position] duration-500 ease-out motion-reduce:transition-none text-white ring-2 ring-inset ring-white dark:ring-white/20 shadow-mesh font-semibold outline-primary/40 focus-visible:outline-3',
+      banded: 'mesh-banded text-white ring-2 ring-inset ring-white dark:ring-white/20 shadow-mesh font-semibold outline-primary/40 focus-visible:outline-3 hover:brightness-105 active:brightness-95'
     },
     size: {
       xs: {
