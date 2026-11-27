@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { createTV } from 'tailwind-variants'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import button from '../../../../src/theme/button'
 import container from '../../../../src/theme/container'
 import contentNavigation from '../../../../src/theme/content/content-navigation'
@@ -288,12 +288,16 @@ describe('variesFor', () => {
   })
 
   it('answers from memory for the same theme and part', () => {
-    variesFor(theme, 'base', row('text-sm'), merge)
-    const start = performance.now()
-    for (const each of rows) {
-      variesFor(theme, 'base', each, merge)
-    }
-    expect(performance.now() - start).toBeLessThan(50)
+    // A copy is a new cache key, so the first pass computes every row
+    const fresh = { ...theme }
+    const counted = vi.fn(merge)
+    const first = rows.map(each => variesFor(fresh, 'base', each, counted))
+    expect(counted.mock.calls.length).toBeGreaterThan(0)
+
+    counted.mockClear()
+    const second = rows.map(each => variesFor(fresh, 'base', each, counted))
+    expect(counted).not.toHaveBeenCalled()
+    expect(second).toEqual(first)
   })
 })
 
