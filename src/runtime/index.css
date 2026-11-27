@@ -192,12 +192,14 @@
   background-image: linear-gradient(170deg, var(--ui-mesh-sun, #ffc278) 0 30%, var(--ui-mesh-coral, #ff9f98) 30% 60%, var(--ui-mesh-iris, #5b63ff) 60% 100%);
 }
 
-/* Derives the bands from one tint by rotating its hue the way the Figma palette sits around its blue */
+/* Derives the bands from one tint with neighbouring hues, so each semantic color keeps its identity (error stays red) */
+/* The deepest band is clamped dark enough for white text; the warm bands sit lighter and slightly toward yellow, as in the Figma palette */
 @utility mesh-tint-from-color {
-  --ui-mesh-iris: var(--ui-mesh-tint);
-  --ui-mesh-sun: oklch(from var(--ui-mesh-tint) max(l, 0.85) c calc(h + 165));
-  --ui-mesh-coral: oklch(from var(--ui-mesh-tint) max(l, 0.76) c calc(h + 115));
-  --ui-mesh-rose: oklch(from var(--ui-mesh-tint) max(l, 0.8) calc(c * 0.7) calc(h + 85));
+  --ui-mesh-iris: oklch(from var(--ui-mesh-tint) min(l, 0.6) c h);
+  --ui-mesh-coral: oklch(from var(--ui-mesh-tint) 0.68 c calc(h - 20));
+  --ui-mesh-sun: oklch(from var(--ui-mesh-tint) 0.8 calc(c * 0.85) calc(h - 45));
+  --ui-mesh-rose: oklch(from var(--ui-mesh-tint) 0.8 calc(c * 0.6) calc(h + 30));
+  --ui-mesh-mist: oklch(from var(--ui-mesh-tint) 0.93 0.03 h);
 }
 
 /* Soft lift in the gradient's blue over the card shadow */

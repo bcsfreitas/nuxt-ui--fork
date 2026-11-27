@@ -25,11 +25,10 @@ export default (options: Required<ModuleOptions>) => ({
       subtle: '',
       ghost: '',
       link: '',
-      candy: 'mesh mesh-fill text-white ring-2 ring-inset ring-white dark:ring-white/20 shadow-mesh font-semibold outline-primary/40 focus-visible:outline-3 hover:brightness-105 active:brightness-95',
-      chroma: 'mesh mesh-tint-from-color mesh-fill text-white ring-2 ring-inset ring-white dark:ring-white/20 shadow-mesh font-semibold outline-primary/40 focus-visible:outline-3 hover:brightness-105 active:brightness-95',
-      pastel: 'mesh mesh-pastel text-highlighted dark:text-inverted ring-2 ring-inset ring-white dark:ring-white/20 shadow-mesh font-semibold outline-primary/40 focus-visible:outline-3 hover:brightness-105 active:brightness-95',
-      flow: 'mesh mesh-fill bg-size-[100%_220%] bg-position-[50%_100%] hover:bg-position-[50%_0%] focus-visible:bg-position-[50%_0%] transition-[background-position] duration-500 ease-out motion-reduce:transition-none text-white ring-2 ring-inset ring-white dark:ring-white/20 shadow-mesh font-semibold outline-primary/40 focus-visible:outline-3',
-      banded: 'mesh-banded text-white ring-2 ring-inset ring-white dark:ring-white/20 shadow-mesh font-semibold outline-primary/40 focus-visible:outline-3 hover:brightness-105 active:brightness-95'
+      candy: 'mesh mesh-tint-from-color mesh-fill text-white ring-2 ring-inset ring-white dark:ring-white/20 shadow-mesh font-semibold hover:brightness-105 active:brightness-95',
+      pastel: 'mesh mesh-pastel text-highlighted dark:text-inverted ring-2 ring-inset ring-white dark:ring-white/20 shadow-mesh font-semibold hover:brightness-105 active:brightness-95',
+      flow: 'mesh mesh-tint-from-color mesh-fill bg-size-[100%_220%] bg-position-[50%_100%] hover:bg-position-[50%_0%] focus-visible:bg-position-[50%_0%] transition-[background-position] duration-500 ease-out motion-reduce:transition-none text-white ring-2 ring-inset ring-white dark:ring-white/20 shadow-mesh font-semibold',
+      banded: 'mesh-banded text-white ring-2 ring-inset ring-white dark:ring-white/20 shadow-mesh font-semibold hover:brightness-105 active:brightness-95'
     },
     size: {
       xs: {
@@ -128,7 +127,7 @@ export default (options: Required<ModuleOptions>) => ({
     color: 'neutral',
     variant: 'link',
     class: 'text-muted hover:text-default active:text-default disabled:text-muted aria-disabled:text-muted outline-inverted/25 focus-visible:outline-3'
-  }, { color: 'primary', variant: 'chroma', class: '[--ui-mesh-tint:var(--ui-primary)]' }, { color: 'secondary', variant: 'chroma', class: '[--ui-mesh-tint:var(--ui-secondary)]' }, { color: 'success', variant: 'chroma', class: '[--ui-mesh-tint:var(--ui-success)]' }, { color: 'info', variant: 'chroma', class: '[--ui-mesh-tint:var(--ui-info)]' }, { color: 'warning', variant: 'chroma', class: '[--ui-mesh-tint:var(--ui-warning)]' }, { color: 'error', variant: 'chroma', class: '[--ui-mesh-tint:var(--ui-error)]' }, { color: 'neutral', variant: 'chroma', class: '[--ui-mesh-tint:var(--ui-text-highlighted)]' }, {
+  }, { color: 'primary', variant: ['candy', 'flow', 'pastel', 'banded'], class: '[--ui-mesh-tint:var(--ui-primary)] outline-primary/40 focus-visible:outline-3' }, { color: 'secondary', variant: ['candy', 'flow', 'pastel', 'banded'], class: '[--ui-mesh-tint:var(--ui-secondary)] outline-secondary/40 focus-visible:outline-3' }, { color: 'success', variant: ['candy', 'flow', 'pastel', 'banded'], class: '[--ui-mesh-tint:var(--ui-success)] outline-success/40 focus-visible:outline-3' }, { color: 'info', variant: ['candy', 'flow', 'pastel', 'banded'], class: '[--ui-mesh-tint:var(--ui-info)] outline-info/40 focus-visible:outline-3' }, { color: 'warning', variant: ['candy', 'flow', 'pastel', 'banded'], class: '[--ui-mesh-tint:var(--ui-warning)] outline-warning/40 focus-visible:outline-3' }, { color: 'error', variant: ['candy', 'flow', 'pastel', 'banded'], class: '[--ui-mesh-tint:var(--ui-error)] outline-error/40 focus-visible:outline-3' }, { color: 'neutral', variant: ['candy', 'flow', 'pastel', 'banded'], class: '[--ui-mesh-tint:var(--ui-color-neutral-700)] outline-inverted/40 focus-visible:outline-3' }, {
     square: true,
     class: controlPaddingSquare
   }, {
