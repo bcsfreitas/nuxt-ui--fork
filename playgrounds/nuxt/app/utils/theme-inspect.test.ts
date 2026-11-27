@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import button from '../../../../src/theme/button'
 import container from '../../../../src/theme/container'
 import contentNavigation from '../../../../src/theme/content/content-navigation'
+import fileUpload from '../../../../src/theme/file-upload'
 import * as fieldGroup from '../../../../src/theme/field-group'
 import * as controlGeometry from '../../../../src/theme/utils/control-geometry'
 import { getDefaultConfig } from '../../../../src/utils/defaults'
@@ -111,7 +112,6 @@ describe('summarizeParts', () => {
       { part: 'label', label: 'Label', count: 1 },
       { part: 'leadingIcon', label: 'Leading icon', count: 6 },
       { part: 'leadingAvatar', label: 'Leading avatar', count: 1 },
-      { part: 'leadingAvatarSize', label: 'Leading avatar size', count: 1 },
       { part: 'trailingIcon', label: 'Trailing icon', count: 6 }
     ])
   })
@@ -224,5 +224,16 @@ describe('findSourceClass', () => {
 
   it('finds every row of the combination', () => {
     expect(rows.filter(row => !findSourceClass(map, row))).toEqual([])
+  })
+})
+
+describe('themeParts size slots', () => {
+  it('leaves out slots that hold a size for a child component instead of classes', () => {
+    expect(themeParts(theme)).toEqual(['base', 'label', 'leadingIcon', 'leadingAvatar', 'trailingIcon'])
+    expect(summarizeParts(theme, {}).map(part => part.part)).not.toContain('leadingAvatarSize')
+  })
+
+  it('keeps a slot named like a size when it holds classes', () => {
+    expect(themeParts(fileUpload({ theme: { colors, transitions: true } } as any))).toContain('fileSize')
   })
 })
