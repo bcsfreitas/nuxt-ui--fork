@@ -10,7 +10,7 @@ import * as fieldGroup from '../../../../src/theme/field-group'
 import * as controlGeometry from '../../../../src/theme/utils/control-geometry'
 import { getDefaultConfig } from '../../../../src/utils/defaults'
 import { buildThemeSourceMap } from '../../server/utils/theme-source-map'
-import { allCombos, classLabel, createMerge, defaultCombo, findSourceClass, previewCombo, resolvePart, summarizeParts, themeParts, themeVariantKeys, variesFor } from './theme-inspect'
+import { allCombos, classLabel, createMerge, defaultCombo, findSourceClass, isPlainUtility, previewCombo, resolvePart, sortClassRows, sortVariantKeys, summarizeParts, themeParts, themeVariantKeys, variesFor } from './theme-inspect'
 import type { PreviewCombo } from './theme-inspect'
 
 const colors = ['primary', 'secondary', 'success', 'info', 'warning', 'error']
@@ -24,31 +24,31 @@ describe('resolvePart', () => {
 
     expect(rows.map(row => [row.label, row.class, row.source])).toEqual([
       ['Radius', 'rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))]', 'slot'],
-      ['Other', '[--ui-button-radius:var(--radius-md)]', 'slot'],
-      ['Other', 'supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))]', 'slot'],
+      ['Radius', '[--ui-button-radius:var(--radius-md)]', 'slot'],
+      ['Radius', 'supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))]', 'slot'],
       ['Weight', 'font-medium', 'slot'],
       ['Other', 'inline-flex', 'slot'],
       ['Other', 'items-center', 'slot'],
       ['Padding', 'py-(--py)', 'slot'],
       ['Padding', 'px-(--px)', 'slot'],
-      ['Other', '[--px:calc(var(--py)_+_--spacing(1))]', 'slot'],
-      ['Other', 'supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)]', 'slot'],
-      ['Other', 'disabled:cursor-not-allowed', 'slot'],
-      ['Other', 'aria-disabled:cursor-not-allowed', 'slot'],
-      ['Other', 'disabled:opacity-75', 'slot'],
-      ['Other', 'aria-disabled:opacity-75', 'slot'],
+      ['Padding', '[--px:calc(var(--py)_+_--spacing(1))]', 'slot'],
+      ['Padding', 'supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)]', 'slot'],
+      ['Disabled', 'disabled:cursor-not-allowed', 'slot'],
+      ['Disabled', 'aria-disabled:cursor-not-allowed', 'slot'],
+      ['Disabled', 'disabled:opacity-75', 'slot'],
+      ['Disabled', 'aria-disabled:opacity-75', 'slot'],
       ['Motion', 'transition-colors', 'slot'],
-      ['Other', '[--py:--spacing(1.5)]', 'variant:size=md'],
+      ['Padding', '[--py:--spacing(1.5)]', 'variant:size=md'],
       ['Other', '[--ui-control-icon-size:--spacing(5)]', 'variant:size=md'],
       ['Text size', 'text-sm', 'variant:size=md'],
       ['Gap', 'gap-1.5', 'variant:size=md'],
       ['Text', 'text-inverted', 'compound:0'],
       ['Fill', 'bg-primary', 'compound:0'],
       ['Hover', 'hover:bg-primary/75', 'compound:0'],
-      ['Other', 'active:bg-primary/75', 'compound:0'],
-      ['Other', 'disabled:bg-primary', 'compound:0'],
-      ['Other', 'aria-disabled:bg-primary', 'compound:0'],
-      ['Other', 'outline-primary/25', 'compound:0'],
+      ['Pressed', 'active:bg-primary/75', 'compound:0'],
+      ['Disabled', 'disabled:bg-primary', 'compound:0'],
+      ['Disabled', 'aria-disabled:bg-primary', 'compound:0'],
+      ['Focus', 'outline-primary/25', 'compound:0'],
       ['Focus', 'focus-visible:outline-3', 'compound:0']
     ])
     expect(rows.every(row => row.part === 'base')).toBe(true)
@@ -58,7 +58,7 @@ describe('resolvePart', () => {
     const classes = resolvePart(theme, 'base', { size: 'md', variant: 'solid', color: 'primary', square: true })
 
     expect(classes).not.toContainEqual(expect.objectContaining({ class: '[--px:calc(var(--py)_+_--spacing(1))]' }))
-    expect(classes).toContainEqual({ label: 'Other', class: '[--px:var(--py)]', source: 'compound:42', part: 'base' })
+    expect(classes).toContainEqual({ label: 'Padding', class: '[--px:var(--py)]', source: 'compound:42', part: 'base' })
   })
 
   it('reads a per-slot variant value for its part only', () => {
@@ -193,6 +193,7 @@ describe('classLabel', () => {
     ['-me-1', 'Inset'],
     ['shrink-0', 'Shrink'],
     ['supports-[height:1lh]:[--x:1px]', 'Other'],
+    ['outline-primary/25', 'Focus'],
     ['inline-flex', 'Other'],
     ['pointer-events-none', 'Other']
   ])('%s → %s', (cls, label) => {
@@ -297,5 +298,62 @@ describe('variesFor', () => {
     const second = rows.map(each => variesFor(fresh, 'base', each, counted))
     expect(counted).not.toHaveBeenCalled()
     expect(second).toEqual(first)
+  })
+})
+
+describe('sortVariantKeys', () => {
+  it('puts Color, Variant and Size first, then theme order, Field group last', () => {
+    const keys = ['fieldGroup', 'size', 'variant', 'block', 'color', 'square'].map(key => ({ key }))
+    expect(sortVariantKeys(keys).map(({ key }) => key)).toEqual(['color', 'variant', 'size', 'block', 'square', 'fieldGroup'])
+  })
+
+  it('orders the Button keys', () => {
+    expect(sortVariantKeys(themeVariantKeys(theme)).map(({ key }) => key).slice(0, 3)).toEqual(['color', 'variant', 'size'])
+    expect(sortVariantKeys(themeVariantKeys(theme)).at(-1)?.key).toBe('fieldGroup')
+  })
+})
+
+describe('classLabel for designers', () => {
+  it.each([
+    ['active:bg-primary/75', 'Pressed'],
+    ['disabled:opacity-75', 'Disabled'],
+    ['aria-disabled:cursor-not-allowed', 'Disabled'],
+    ['dark:disabled:bg-transparent', 'Disabled'],
+    ['outline-primary/25', 'Focus'],
+    ['focus-visible:outline-3', 'Focus'],
+    ['[--ui-button-radius:var(--radius-md)]', 'Radius'],
+    ['supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius))]', 'Radius'],
+    ['[--py:--spacing(1.5)]', 'Padding'],
+    ['supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)]', 'Padding'],
+    ['[--ui-control-icon-size:--spacing(5)]', 'Other'],
+    ['supports-[height:1lh]:inline-flex', 'Other']
+  ])('%s → %s', (cls, label) => {
+    expect(classLabel(cls)).toBe(label)
+  })
+})
+
+describe('sortClassRows', () => {
+  it('orders rows by label and keeps render order within a label', () => {
+    const rows = ['Other', 'Fill', 'Hover', 'Radius', 'Fill', 'Text'].map((label, index) => ({ label: label as ReturnType<typeof classLabel>, index }))
+    expect(sortClassRows(rows).map(row => `${row.label}${row.index}`)).toEqual(['Fill1', 'Fill4', 'Text5', 'Radius3', 'Hover2', 'Other0'])
+  })
+
+  it('leaves Fill first and Other last for Button Base', () => {
+    const rows = sortClassRows(resolvePart(theme, 'base', defaultCombo(theme), merge))
+    expect(rows[0]?.label).toBe('Fill')
+    expect(rows.at(-1)?.label).toBe('Other')
+    expect(rows.filter(row => row.label === 'Other').length).toBeLessThan(10)
+  })
+})
+
+describe('isPlainUtility', () => {
+  it.each([
+    ['rounded-md', true],
+    ['rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))]', true],
+    ['[--ui-button-radius:var(--radius-md)]', false],
+    ['supports-[height:1lh]:[--x:1px]', false],
+    ['dark:bg-elevated', false]
+  ])('%s → %s', (cls, plain) => {
+    expect(isPlainUtility(cls)).toBe(plain)
   })
 })

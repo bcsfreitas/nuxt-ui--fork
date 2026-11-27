@@ -31,7 +31,10 @@ export interface PartSummary {
   count: number
 }
 
-export type ClassLabel = 'Fill' | 'Text' | 'Text size' | 'Hover' | 'Radius' | 'Padding' | 'Gap' | 'Weight' | 'Focus' | 'Motion' | 'Size' | 'Inset' | 'Shrink' | 'Other'
+/** Labels in the order the class list shows them */
+export const CLASS_LABELS = ['Fill', 'Text', 'Radius', 'Padding', 'Gap', 'Text size', 'Weight', 'Hover', 'Pressed', 'Disabled', 'Focus', 'Motion', 'Size', 'Inset', 'Shrink', 'Other'] as const
+
+export type ClassLabel = typeof CLASS_LABELS[number]
 
 /** The evaluated theme object, as exported by `#build/ui/<id>` */
 export interface InspectableTheme {
@@ -132,6 +135,15 @@ export function themeVariantKeys(theme: InspectableTheme): VariantKey[] {
         ...(fallback !== undefined && fallback !== null ? { default: fallback as VariantValue } : {})
       }
     })
+}
+
+const LEADING_KEYS = ['color', 'variant', 'size']
+const TRAILING_KEYS = ['fieldGroup']
+
+/** The Preview order: Color, Variant, Size, then the other keys in theme order, Field group last */
+export function sortVariantKeys<Key extends Pick<VariantKey, 'key'>>(keys: Key[]): Key[] {
+  const rank = (key: string) => LEADING_KEYS.includes(key) ? LEADING_KEYS.indexOf(key) - LEADING_KEYS.length : TRAILING_KEYS.includes(key) ? 1 : 0
+  return keys.map((key, index) => ({ key, index })).sort((a, b) => rank(a.key.key) - rank(b.key.key) || a.index - b.index).map(({ key }) => key)
 }
 
 /** The combination a component gets with no props: `defaultVariants`, booleans off */
@@ -418,20 +430,39 @@ function splitModifiers(cls: string) {
   return { modifiers, utility: cls.slice(start) }
 }
 
-/** Plain label for one class, from the spec's prefix table */
+/** A utility with no condition (`hover:`, `supports-[…]:`) that is not a custom property: a class a list option can replace */
+export function isPlainUtility(cls: string) {
+  const { modifiers, utility } = splitModifiers(cls)
+  return !modifiers.length && !utility.startsWith('[')
+}
+
+/** Plain label for one class, from the spec's prefix table; a `supports-[…]` condition does not change it */
 export function classLabel(cls: string): ClassLabel {
-  const { modifiers, utility: raw } = splitModifiers(cls)
+  const { modifiers: all, utility: raw } = splitModifiers(cls)
+  const modifiers = all.filter(modifier => !modifier.startsWith('supports-'))
   if (modifiers.includes('hover')) {
     return 'Hover'
   }
-  if (modifiers.includes('focus-visible')) {
+  if (modifiers.includes('focus-visible') || modifiers.includes('focus')) {
     return 'Focus'
+  }
+  if (modifiers.includes('active')) {
+    return 'Pressed'
+  }
+  if (modifiers.includes('disabled') || modifiers.includes('aria-disabled')) {
+    return 'Disabled'
   }
   if (modifiers.length) {
     return 'Other'
   }
 
   const utility = raw.replace(/^!/, '').replace(/!$/, '').replace(/^-/, '')
+  if (/^\[--[\w-]*radius[\w-]*:/.test(utility)) {
+    return 'Radius'
+  }
+  if (/^\[--p[xy]:/.test(utility)) {
+    return 'Padding'
+  }
   if (utility.startsWith('bg-')) {
     return 'Fill'
   }
@@ -450,6 +481,9 @@ export function classLabel(cls: string): ClassLabel {
   if (WEIGHT.test(utility)) {
     return 'Weight'
   }
+  if (/^outline(?:-|$)/.test(utility)) {
+    return 'Focus'
+  }
   if (/^(?:transition|duration-|ease-|delay-|animate-)/.test(utility)) {
     return 'Motion'
   }
@@ -463,4 +497,11 @@ export function classLabel(cls: string): ClassLabel {
     return 'Shrink'
   }
   return 'Other'
+}
+
+/** Rows in {@link CLASS_LABELS} order; rows with the same label keep their render order */
+export function sortClassRows<Row extends Pick<ClassRow, 'label'>>(rows: Row[]): Row[] {
+  return rows.map((row, index) => ({ row, index }))
+    .sort((a, b) => CLASS_LABELS.indexOf(a.row.label) - CLASS_LABELS.indexOf(b.row.label) || a.index - b.index)
+    .map(({ row }) => row)
 }

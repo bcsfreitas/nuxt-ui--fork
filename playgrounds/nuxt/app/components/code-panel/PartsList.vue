@@ -12,7 +12,7 @@ const part = defineModel<string>({ required: true })
 
 <template>
   <section class="flex flex-col gap-1 px-4 py-3 border-b border-default" aria-label="Parts">
-    <h3 class="mb-1 text-xs font-medium text-muted">
+    <h3 class="mb-1 text-sm font-semibold text-highlighted">
       Parts
     </h3>
 
@@ -29,7 +29,7 @@ const part = defineModel<string>({ required: true })
       @click="part = item.part"
     >
       <span class="truncate">{{ item.label }}</span>
-      <span class="shrink-0 text-xs text-dimmed">{{ item.count }} {{ item.count === 1 ? 'class' : 'classes' }}<template v-if="changed?.[item.part]"> · {{ changed[item.part] }} changed</template></span>
+      <span class="shrink-0 text-xs text-muted">{{ item.count }} {{ item.count === 1 ? 'class' : 'classes' }}<template v-if="changed?.[item.part]"> · {{ changed[item.part] }} changed</template></span>
     </UButton>
   </section>
 </template>

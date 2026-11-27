@@ -12,6 +12,8 @@ const props = defineProps<{
   edited?: boolean
   /** From `lockedHint`: set when the class is locked, i.e. not editable from the Design tab */
   lock?: LockedHint
+  /** Editable only for a chosen scope (a `.map()` placeholder class) */
+  requireScope?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -26,6 +28,9 @@ defineSlots<{
 }>()
 
 const locked = computed(() => !!props.lock)
+const hintId = useId()
+// Line breaks fall between tokens: after `,` `_` `:`
+const pieces = computed(() => props.row.class.split(/(?<=[,_:])/))
 
 defineExpose({ locked })
 </script>
@@ -36,21 +41,28 @@ defineExpose({ locked })
     mode="hover"
     :open-delay="150"
     :close-delay="100"
-    :content="{ side: 'top', align: 'end', sideOffset: 4 }"
+    :content="{ side: 'left', align: 'center', sideOffset: 8 }"
+    arrow
   >
-    <div
-      class="flex min-h-9 items-center gap-3 border-b border-default py-1.5 last:border-b-0 opacity-60 focus-visible:outline-2 focus-visible:outline-primary"
+    <button
+      type="button"
+      class="flex min-h-9 w-full items-center gap-3 border-b border-default py-1.5 text-start last:border-b-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-inverted"
       :data-source="row.source"
       :data-kind="sourceClass?.kind"
       data-locked
-      tabindex="0"
-      @keydown.enter="emit('open-code', lock.line)"
+      :aria-describedby="hintId"
+      @click="emit('open-code', lock.line)"
+      @keydown.enter.prevent="emit('open-code', lock.line)"
+      @keydown.space.prevent="emit('open-code', lock.line)"
     >
       <span class="w-20 shrink-0 text-sm text-muted">{{ row.label }}</span>
-      <span class="min-w-0 flex-1 break-all font-mono text-xs text-highlighted">{{ row.class }}</span>
+      <span class="min-w-0 flex-1 wrap-break-word font-mono text-xs text-toned"><template v-for="(piece, index) in pieces" :key="index">{{ piece }}<wbr></template></span>
       <slot name="badge" />
-      <UIcon name="i-lucide-lock" class="size-3.5 shrink-0 text-dimmed" />
-    </div>
+      <span role="img" aria-label="Locked" class="flex size-3.5 shrink-0">
+        <UIcon name="i-lucide-lock" class="size-3.5 text-dimmed" />
+      </span>
+      <span :id="hintId" class="sr-only">{{ lock.sharedWith.length ? `Shared with ${lock.sharedWith.join(', ')}. ` : '' }}Opens in Code</span>
+    </button>
 
     <template #content>
       <div class="flex flex-col items-start gap-1 px-3 py-2">
@@ -68,17 +80,22 @@ defineExpose({ locked })
     </template>
   </UPopover>
 
-  <ClassPopover v-else :row="row">
+  <ClassPopover v-else :row="row" :require-scope="requireScope">
     <button
       type="button"
-      class="flex min-h-9 w-full items-center gap-3 border-b border-default py-1.5 text-start last:border-b-0 hover:bg-elevated/50 focus-visible:outline-2 focus-visible:outline-primary data-[state=open]:bg-elevated/50"
+      class="flex min-h-9 w-full items-center gap-3 border-b border-default py-1.5 text-start last:border-b-0 hover:bg-elevated/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-inverted data-[state=open]:bg-elevated/50"
       :data-source="row.source"
       :data-kind="sourceClass?.kind"
     >
       <span class="w-20 shrink-0 text-sm text-muted">{{ row.label }}</span>
-      <span class="min-w-0 flex-1 break-all font-mono text-xs text-highlighted">{{ row.class }}</span>
+      <span class="min-w-0 flex-1 wrap-break-word font-mono text-xs" :class="edited ? 'font-semibold text-highlighted' : 'text-default'"><template v-for="(piece, index) in pieces" :key="index">{{ piece }}<wbr></template></span>
       <slot name="badge" />
-      <span v-if="edited" class="size-1.5 shrink-0 rounded-full bg-warning" aria-label="Unsaved change" />
+      <span class="flex size-3.5 shrink-0 items-center justify-center">
+        <template v-if="edited">
+          <span class="size-1.5 rounded-full bg-warning" aria-hidden="true" />
+          <span class="sr-only">Unsaved change</span>
+        </template>
+      </span>
     </button>
 
     <template v-if="$slots.warning" #warning="slotProps">

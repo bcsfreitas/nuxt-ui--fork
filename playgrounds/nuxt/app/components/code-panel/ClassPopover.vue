@@ -6,6 +6,7 @@ import { classOptions, filterClassOptions } from '../../utils/class-options'
 import type { ClassOption } from '../../utils/class-options'
 import { scopeOf } from '../../utils/class-preview'
 import type { EditScope } from '../../utils/class-preview'
+import { isPlainUtility } from '../../utils/theme-inspect'
 import type { ClassRow } from '../../utils/theme-inspect'
 
 interface OptionItem extends CommandPaletteItem {
@@ -14,6 +15,8 @@ interface OptionItem extends CommandPaletteItem {
 
 const props = defineProps<{
   row: ClassRow
+  /** The edit needs at least one Applies to chip: the popover opens with the preview's chips on */
+  requireScope?: boolean
 }>()
 
 defineSlots<{
@@ -36,15 +39,49 @@ const themeEdit = useThemeEdit()
 
 const chips = computed(() => context?.chips.value ?? [])
 const scope = computed(() => scopeOf(chips.value, selected.value))
-const options = computed(() => classOptions(props.row.label, props.row.class, { colors: context?.colors.value ?? [] }))
-const swatch = computed(() => ['Radius', 'Fill', 'Text'].includes(props.row.label) ? props.row.label : undefined)
+const missingScope = computed(() => props.requireScope && !Object.keys(scope.value).length)
+// A custom property or a conditional class gets no list: a plain option would drop its condition
+const listLabel = computed(() => isPlainUtility(props.row.class) ? props.row.label : 'Other')
+const options = computed(() => classOptions(listLabel.value, props.row.class, { colors: context?.colors.value ?? [] }))
+const swatch = computed(() => ['Radius', 'Fill', 'Text'].includes(listLabel.value) ? listLabel.value : undefined)
+
+// The row's class as the page renders it: a class built on variables (`rounded-[var(--x)]`) has no value outside the component
+const rendered = ref<{ radius: string, fill: string, text: string }>()
+
+function readRendered() {
+  const element = [...document.querySelectorAll(`[data-copy-element-area] [data-slot="${CSS.escape(props.row.part)}"]`)]
+    .find(element => element.classList.contains(props.row.class))
+  if (!element) {
+    rendered.value = undefined
+    return
+  }
+  const style = getComputedStyle(element)
+  rendered.value = { radius: style.borderTopLeftRadius, fill: style.backgroundColor, text: style.color }
+}
+
+function currentStyle(cls: string) {
+  if (cls !== props.row.class || !rendered.value) {
+    return
+  }
+  return swatch.value === 'Radius' ? { borderRadius: rendered.value.radius } : swatch.value === 'Fill' ? { backgroundColor: rendered.value.fill } : { color: rendered.value.text }
+}
+
+function valueOf(cls: string) {
+  if (cls === props.row.class && swatch.value === 'Radius' && rendered.value) {
+    return `${Math.round(Number.parseFloat(rendered.value.radius))}px`
+  }
+  return optionOf(cls)?.value
+}
+
+// A variable, not a literal: the input forwards `aria-label` to the field, which `InputProps` does not list
+const searchInput = { 'variant': 'none' as const, 'aria-label': 'Search classes' }
 
 const visible = computed(() => filterClassOptions(options.value, query.value))
 const optionOf = (cls: string): ClassOption | undefined => visible.value.find(option => option.class === cls)
 const groups = computed<CommandPaletteGroup<OptionItem>[]>(() => [{
   id: 'classes',
   ignoreFilter: true,
-  items: visible.value.map(option => ({ label: option.class, onSelect: () => apply(option.class) }))
+  items: visible.value.map(option => ({ label: option.class, disabled: missingScope.value && option.class !== props.row.class, onSelect: () => apply(option.class) }))
 }])
 
 function toggle(key: string) {
@@ -62,6 +99,9 @@ async function apply(to: string, replaceToo?: boolean) {
     open.value = false
     return
   }
+  if (missingScope.value) {
+    return
+  }
   const result = await themeEdit?.applyEdit({ part: props.row.part, from: props.row.class, to, scope: scope.value, replaceToo, source: props.row.source })
   if (!result) {
     return
@@ -74,7 +114,7 @@ async function apply(to: string, replaceToo?: boolean) {
 
 // The preview follows the highlighted class, the chips and the pointer; it stops when the popover closes
 watch([open, previewing, highlighted, scope], () => {
-  if (!open.value || !previewing.value || !highlighted.value) {
+  if (!open.value || !previewing.value || !highlighted.value || missingScope.value) {
     context?.preview.clear()
     return
   }
@@ -85,7 +125,11 @@ watch(open, (value) => {
   query.value = ''
   skipped.value = []
   previewing.value = false
+  if (value && props.requireScope) {
+    selected.value = chips.value.map(chip => chip.key)
+  }
   if (value && swatch.value) {
+    readRendered()
     context?.preview.prepare(options.value.map(option => option.class))
   }
 })
@@ -106,8 +150,9 @@ onBeforeUnmount(() => context?.preview.clear())
           value-key="label"
           :fuse="{ resultLimit: 100 }"
           placeholder="Search or type a class…"
+          :input="searchInput"
           size="sm"
-          :ui="{ content: 'max-h-64', item: 'py-1', itemLabel: 'font-mono text-xs' }"
+          :ui="{ content: 'max-h-64 [scrollbar-width:thin]', item: 'py-1', itemLabel: 'font-mono text-xs' }"
           @highlight="onHighlight"
         >
           <template v-if="swatch" #item-leading="{ item }">
@@ -115,22 +160,25 @@ onBeforeUnmount(() => context?.preview.clear())
               v-if="swatch === 'Radius'"
               class="h-3 w-5 shrink-0 bg-primary"
               :class="item.label"
+              :style="currentStyle(item.label)"
             />
             <span
               v-else-if="swatch === 'Fill'"
               class="h-3 w-5 shrink-0 rounded-sm ring ring-default"
               :class="item.label"
+              :style="currentStyle(item.label)"
             />
             <span
               v-else
-              class="w-5 shrink-0 text-center text-xs font-semibold"
-              :class="item.label"
+              class="w-5 shrink-0 rounded-sm text-center text-xs font-semibold"
+              :class="[item.label === 'text-inverted' ? 'bg-inverted' : 'bg-elevated', item.label]"
+              :style="currentStyle(item.label)"
             >Aa</span>
           </template>
 
           <template #item-trailing="{ item }">
-            <span v-if="optionOf(item.label)?.typed" class="text-xs text-dimmed">Custom</span>
-            <span v-else-if="optionOf(item.label)?.value" class="text-xs text-dimmed">{{ optionOf(item.label)?.value }}</span>
+            <span v-if="optionOf(item.label)?.typed" class="text-xs text-muted">Custom</span>
+            <span v-else-if="valueOf(item.label)" class="text-xs text-muted">{{ valueOf(item.label) }}</span>
           </template>
 
           <template #footer>
@@ -144,6 +192,7 @@ onBeforeUnmount(() => context?.preview.clear())
                   color="neutral"
                   :variant="selected.includes(chip.key) ? 'solid' : 'outline'"
                   :aria-pressed="selected.includes(chip.key)"
+                  :aria-label="chip.label"
                   :data-scope-key="chip.key"
                   size="xs"
                   class="rounded-full"
@@ -156,9 +205,13 @@ onBeforeUnmount(() => context?.preview.clear())
                     :color="(chip.value as any)"
                     size="md"
                   />
-                  {{ chip.label }}
+                  {{ chip.key === 'size' ? chip.value.toUpperCase() : chip.label }}
                 </UButton>
               </div>
+
+              <p v-if="missingScope" class="text-xs text-muted" data-pick-scope>
+                Pick a scope
+              </p>
 
               <slot
                 name="warning"
