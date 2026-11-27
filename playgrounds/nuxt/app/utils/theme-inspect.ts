@@ -134,6 +134,15 @@ export function themeVariantKeys(theme: InspectableTheme): VariantKey[] {
     })
 }
 
+const LEADING_KEYS = ['color', 'variant', 'size']
+const TRAILING_KEYS = ['fieldGroup']
+
+/** The Preview order: Color, Variant, Size, then the other keys in theme order, Field group last */
+export function sortVariantKeys<Key extends Pick<VariantKey, 'key'>>(keys: Key[]): Key[] {
+  const rank = (key: string) => LEADING_KEYS.includes(key) ? LEADING_KEYS.indexOf(key) - LEADING_KEYS.length : TRAILING_KEYS.includes(key) ? 1 : 0
+  return keys.map((key, index) => ({ key, index })).sort((a, b) => rank(a.key.key) - rank(b.key.key) || a.index - b.index).map(({ key }) => key)
+}
+
 /** The combination a component gets with no props: `defaultVariants`, booleans off */
 export function defaultCombo(theme: InspectableTheme): PreviewCombo {
   return Object.fromEntries(themeVariantKeys(theme).map(({ key, boolean, default: fallback }) => [key, fallback ?? (boolean ? false : undefined)]))

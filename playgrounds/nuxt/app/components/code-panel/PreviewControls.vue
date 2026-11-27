@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { SelectItem, TabsItem } from '@nuxt/ui'
-import { partLabel } from '../../utils/theme-inspect'
+import { partLabel, sortVariantKeys } from '../../utils/theme-inspect'
 import type { PreviewCombo, VariantKey, VariantValue } from '../../utils/theme-inspect'
 
 const props = defineProps<{
@@ -40,7 +40,7 @@ interface Control {
   items: Array<{ label: string, value: string }>
 }
 
-const controls = computed<Control[]>(() => props.keys.map(({ key, values, boolean, default: fallback }) => {
+const controls = computed<Control[]>(() => sortVariantKeys(props.keys).map(({ key, values, boolean, default: fallback }) => {
   const items = boolean
     ? [{ label: 'Off', value: 'false' }, { label: 'On', value: 'true' }]
     : [...(fallback === undefined ? [{ label: 'None', value: UNSET }] : []), ...values.map(value => ({ label: valueLabel(value), value }))]

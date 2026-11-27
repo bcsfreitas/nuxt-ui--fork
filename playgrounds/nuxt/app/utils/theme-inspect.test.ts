@@ -10,7 +10,7 @@ import * as fieldGroup from '../../../../src/theme/field-group'
 import * as controlGeometry from '../../../../src/theme/utils/control-geometry'
 import { getDefaultConfig } from '../../../../src/utils/defaults'
 import { buildThemeSourceMap } from '../../server/utils/theme-source-map'
-import { allCombos, classLabel, createMerge, defaultCombo, findSourceClass, previewCombo, resolvePart, summarizeParts, themeParts, themeVariantKeys, variesFor } from './theme-inspect'
+import { allCombos, classLabel, createMerge, defaultCombo, findSourceClass, previewCombo, resolvePart, sortVariantKeys, summarizeParts, themeParts, themeVariantKeys, variesFor } from './theme-inspect'
 import type { PreviewCombo } from './theme-inspect'
 
 const colors = ['primary', 'secondary', 'success', 'info', 'warning', 'error']
@@ -293,5 +293,17 @@ describe('variesFor', () => {
       variesFor(theme, 'base', each, merge)
     }
     expect(performance.now() - start).toBeLessThan(50)
+  })
+})
+
+describe('sortVariantKeys', () => {
+  it('puts Color, Variant and Size first, then theme order, Field group last', () => {
+    const keys = ['fieldGroup', 'size', 'variant', 'block', 'color', 'square'].map(key => ({ key }))
+    expect(sortVariantKeys(keys).map(({ key }) => key)).toEqual(['color', 'variant', 'size', 'block', 'square', 'fieldGroup'])
+  })
+
+  it('orders the Button keys', () => {
+    expect(sortVariantKeys(themeVariantKeys(theme)).map(({ key }) => key).slice(0, 3)).toEqual(['color', 'variant', 'size'])
+    expect(sortVariantKeys(themeVariantKeys(theme)).at(-1)?.key).toBe('fieldGroup')
   })
 })
