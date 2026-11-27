@@ -167,3 +167,59 @@
     --ui-frame-shape-radius: calc(max(var(--ui-frame-radius, 0px) - min(var(--ui-frame-inset, 1rem), 0.5rem), 0px) + (var(--ui-frame-declared) - max(var(--ui-frame-radius, 0px) - min(var(--ui-frame-inset, 1rem), 0.5rem), 0px)) * clamp(0, tan(atan2(var(--ui-frame-inset, 1rem) - 0.5rem, 0.5rem)), 1));
   }
 }
+
+/* Mesh button background: blurred color fields over a light base, after the "Book a Call" Figma button */
+/* `mesh` only defines the layers; exactly one paint utility (`mesh-fill`, `mesh-grain`, `mesh-frost`, `mesh-rim`) draws them, so no two utilities fight over `background-image` */
+/* Each field reads a `--ui-mesh-*` color, so a variant can retint the whole mesh by setting them */
+@utility mesh {
+  --ui-mesh-layers:
+    radial-gradient(70% 110% at 50% 115%, var(--ui-mesh-iris, #5866ff) 40%, transparent 85%),
+    radial-gradient(55% 120% at 5% 0%, var(--ui-mesh-sun, #ffc46b) 20%, transparent 75%),
+    radial-gradient(45% 120% at 100% 60%, var(--ui-mesh-rose, #ffaec8) 15%, transparent 75%),
+    radial-gradient(60% 90% at 60% 20%, var(--ui-mesh-coral, #ff978a) 10%, transparent 75%),
+    linear-gradient(var(--ui-mesh-mist, #f4f2f3), var(--ui-mesh-mist, #f4f2f3));
+}
+
+@utility mesh-fill {
+  background-image: var(--ui-mesh-layers);
+}
+
+/* Derives the four fields from one tint by rotating its hue the way the Figma palette sits around its blue */
+@utility mesh-tint-from-color {
+  --ui-mesh-iris: var(--ui-mesh-tint);
+  --ui-mesh-sun: oklch(from var(--ui-mesh-tint) max(l, 0.85) c calc(h + 165));
+  --ui-mesh-coral: oklch(from var(--ui-mesh-tint) max(l, 0.76) c calc(h + 115));
+  --ui-mesh-rose: oklch(from var(--ui-mesh-tint) max(l, 0.82) calc(c * 0.6) calc(h + 85));
+}
+
+/* Film grain on top of the mesh, as in the Figma bitmap */
+@utility mesh-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), var(--ui-mesh-layers);
+  background-size: 160px 160px, auto;
+}
+
+/* Frosted veil over the mesh: lighter in light mode, smoked in dark mode */
+@utility mesh-frost {
+  background-image: linear-gradient(var(--ui-mesh-veil, rgb(255 255 255 / 0.55)), var(--ui-mesh-veil, rgb(255 255 255 / 0.55))), var(--ui-mesh-layers);
+}
+
+/* Mesh drawn only on a ring around a page-colored face */
+@utility mesh-rim {
+  border: 1.5px solid transparent;
+  background-image: linear-gradient(var(--ui-bg), var(--ui-bg)), var(--ui-mesh-layers);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+@utility text-shadow-mesh {
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+}
+
+/* Pillow edge (white inner glow) plus a shadow in the mesh's blue */
+@utility shadow-mesh {
+  box-shadow: inset 0 0 0.25rem 0.0625rem rgb(255 255 255 / 0.55), 0 0.625rem 1.25rem -0.25rem color-mix(in oklab, var(--ui-mesh-iris, #5866ff) 35%, transparent);
+}
+
+@utility shadow-mesh-glow {
+  box-shadow: -0.5rem 0.25rem 1rem -0.5rem color-mix(in oklab, var(--ui-mesh-sun, #ffc46b) 70%, transparent), 0.5rem 0.5rem 1rem -0.5rem color-mix(in oklab, var(--ui-mesh-iris, #5866ff) 55%, transparent);
+}

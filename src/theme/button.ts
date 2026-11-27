@@ -24,7 +24,12 @@ export default (options: Required<ModuleOptions>) => ({
       soft: '',
       subtle: '',
       ghost: '',
-      link: ''
+      link: '',
+      aurora: 'mesh mesh-grain shadow-mesh text-white text-shadow-mesh font-semibold hover:brightness-105 active:brightness-95 outline-primary/40 focus-visible:outline-3',
+      chroma: 'mesh mesh-tint-from-color mesh-grain shadow-mesh text-white text-shadow-mesh font-semibold hover:brightness-105 active:brightness-95 outline-primary/40 focus-visible:outline-3',
+      glass: 'mesh mesh-frost [--ui-mesh-veil:rgb(255_255_255/0.5)] dark:[--ui-mesh-veil:rgb(0_0_0/0.4)] ring ring-inset ring-white/60 dark:ring-white/15 shadow-mesh-glow text-highlighted font-semibold backdrop-blur hover:[--ui-mesh-veil:rgb(255_255_255/0.3)] dark:hover:[--ui-mesh-veil:rgb(0_0_0/0.25)] outline-primary/40 focus-visible:outline-3',
+      flow: 'mesh mesh-fill bg-size-[160%_160%] bg-position-[50%_100%] hover:bg-position-[0%_0%] focus-visible:bg-position-[0%_0%] transition-[background-position,box-shadow] duration-700 ease-out motion-reduce:transition-none shadow-mesh text-white text-shadow-mesh font-semibold outline-primary/40 focus-visible:outline-3',
+      halo: 'mesh mesh-rim shadow-mesh-glow text-highlighted font-semibold hover:brightness-105 active:brightness-95 outline-primary/40 focus-visible:outline-3'
     },
     size: {
       xs: {
@@ -123,7 +128,7 @@ export default (options: Required<ModuleOptions>) => ({
     color: 'neutral',
     variant: 'link',
     class: 'text-muted hover:text-default active:text-default disabled:text-muted aria-disabled:text-muted outline-inverted/25 focus-visible:outline-3'
-  }, {
+  }, { color: 'primary', variant: 'chroma', class: '[--ui-mesh-tint:var(--ui-primary)]' }, { color: 'secondary', variant: 'chroma', class: '[--ui-mesh-tint:var(--ui-secondary)]' }, { color: 'success', variant: 'chroma', class: '[--ui-mesh-tint:var(--ui-success)]' }, { color: 'info', variant: 'chroma', class: '[--ui-mesh-tint:var(--ui-info)]' }, { color: 'warning', variant: 'chroma', class: '[--ui-mesh-tint:var(--ui-warning)]' }, { color: 'error', variant: 'chroma', class: '[--ui-mesh-tint:var(--ui-error)]' }, { color: 'neutral', variant: 'chroma', class: '[--ui-mesh-tint:var(--ui-text-highlighted)]' }, {
     square: true,
     class: controlPaddingSquare
   }, {
