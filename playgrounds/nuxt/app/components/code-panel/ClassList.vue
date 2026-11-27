@@ -32,6 +32,12 @@ const sorted = computed(() => sortClassRows(props.rows))
 const named = computed(() => sorted.value.filter(row => row.label !== 'Other'))
 const other = computed(() => sorted.value.filter(row => row.label === 'Other'))
 const moreOpen = ref(false)
+
+// A class a `.map()` placeholder writes (`bg-${color}`): editable for a chosen scope, as a new literal compound
+function mapped(row: ThemeRow) {
+  const cls = props.map ? findSourceClass(props.map, row) : undefined
+  return cls?.kind === 'locked' && cls.helper === null
+}
 </script>
 
 <template>
@@ -40,7 +46,8 @@ const moreOpen = ref(false)
       :row="row"
       :source-class="map ? findSourceClass(map, row) : undefined"
       :edited="edited?.(row.part, row.class)"
-      :lock="map ? lockedHint(map, findSourceClass(map, row)) : undefined"
+      :lock="mapped(row) ? undefined : map ? lockedHint(map, findSourceClass(map, row)) : undefined"
+      :require-scope="mapped(row)"
       @open-code="emit('open-code', $event)"
     >
       <template v-if="theme && variesFor(theme, row.part, row, merge)" #badge>

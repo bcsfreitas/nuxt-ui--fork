@@ -12,6 +12,8 @@ const props = defineProps<{
   edited?: boolean
   /** From `lockedHint`: set when the class is locked, i.e. not editable from the Design tab */
   lock?: LockedHint
+  /** Editable only for a chosen scope (a `.map()` placeholder class) */
+  requireScope?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -78,7 +80,7 @@ defineExpose({ locked })
     </template>
   </UPopover>
 
-  <ClassPopover v-else :row="row">
+  <ClassPopover v-else :row="row" :require-scope="requireScope">
     <button
       type="button"
       class="flex min-h-9 w-full items-center gap-3 border-b border-default py-1.5 text-start last:border-b-0 hover:bg-elevated/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-inverted data-[state=open]:bg-elevated/50"

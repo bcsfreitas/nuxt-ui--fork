@@ -15,6 +15,8 @@ interface OptionItem extends CommandPaletteItem {
 
 const props = defineProps<{
   row: ClassRow
+  /** The edit needs at least one Applies to chip: the popover opens with the preview's chips on */
+  requireScope?: boolean
 }>()
 
 defineSlots<{
@@ -37,6 +39,7 @@ const themeEdit = useThemeEdit()
 
 const chips = computed(() => context?.chips.value ?? [])
 const scope = computed(() => scopeOf(chips.value, selected.value))
+const missingScope = computed(() => props.requireScope && !Object.keys(scope.value).length)
 // A custom property or a conditional class gets no list: a plain option would drop its condition
 const listLabel = computed(() => isPlainUtility(props.row.class) ? props.row.label : 'Other')
 const options = computed(() => classOptions(listLabel.value, props.row.class, { colors: context?.colors.value ?? [] }))
@@ -75,7 +78,7 @@ const optionOf = (cls: string): ClassOption | undefined => visible.value.find(op
 const groups = computed<CommandPaletteGroup<OptionItem>[]>(() => [{
   id: 'classes',
   ignoreFilter: true,
-  items: visible.value.map(option => ({ label: option.class, onSelect: () => apply(option.class) }))
+  items: visible.value.map(option => ({ label: option.class, disabled: missingScope.value && option.class !== props.row.class, onSelect: () => apply(option.class) }))
 }])
 
 function toggle(key: string) {
@@ -93,6 +96,9 @@ async function apply(to: string, replaceToo?: boolean) {
     open.value = false
     return
   }
+  if (missingScope.value) {
+    return
+  }
   const result = await themeEdit?.applyEdit({ part: props.row.part, from: props.row.class, to, scope: scope.value, replaceToo, source: props.row.source })
   if (!result) {
     return
@@ -105,7 +111,7 @@ async function apply(to: string, replaceToo?: boolean) {
 
 // The preview follows the highlighted class, the chips and the pointer; it stops when the popover closes
 watch([open, previewing, highlighted, scope], () => {
-  if (!open.value || !previewing.value || !highlighted.value) {
+  if (!open.value || !previewing.value || !highlighted.value || missingScope.value) {
     context?.preview.clear()
     return
   }
@@ -116,6 +122,9 @@ watch(open, (value) => {
   query.value = ''
   skipped.value = []
   previewing.value = false
+  if (value && props.requireScope) {
+    selected.value = chips.value.map(chip => chip.key)
+  }
   if (value && swatch.value) {
     readRendered()
     context?.preview.prepare(options.value.map(option => option.class))
@@ -196,6 +205,10 @@ onBeforeUnmount(() => context?.preview.clear())
                   {{ chip.key === 'size' ? chip.value.toUpperCase() : chip.label }}
                 </UButton>
               </div>
+
+              <p v-if="missingScope" class="text-xs text-muted" data-pick-scope>
+                Pick a scope
+              </p>
 
               <slot
                 name="warning"
