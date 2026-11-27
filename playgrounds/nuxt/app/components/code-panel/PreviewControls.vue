@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { SelectItem, TabsItem } from '@nuxt/ui'
+import { useCookieRef } from '../../composables/useCookieRef'
 import { partLabel, sortVariantKeys } from '../../utils/theme-inspect'
 import type { PreviewCombo, VariantKey, VariantValue } from '../../utils/theme-inspect'
 
@@ -10,6 +11,7 @@ const props = defineProps<{
 const preview = defineModel<PreviewCombo>({ required: true })
 
 const id = useId()
+const open = useCookieRef('design-preview-open', true)
 
 // Option id for a key left unset (no default): the component gets no class from it
 const UNSET = '__unset'
@@ -75,50 +77,92 @@ function selectItems(control: Control): SelectItem[] {
 function tabItems(control: Control): TabsItem[] {
   return control.items
 }
+
+const choices = computed(() => controls.value.filter(control => !control.boolean))
+const switches = computed(() => controls.value.filter(control => control.boolean))
+
+// The closed header: Size · Variant · Color, the other values set, then the switches that are on
+const summary = computed(() => {
+  const order = ['size', 'variant', 'color']
+  const values = [...choices.value]
+    .sort((a, b) => (order.includes(a.key) ? order.indexOf(a.key) : order.length) - (order.includes(b.key) ? order.indexOf(b.key) : order.length))
+    .flatMap(control => control.items.find(item => item.value === idOf(control) && item.value !== UNSET)?.label ?? [])
+  return [...values, ...switches.value.filter(control => preview.value[control.key] === true).map(control => control.label)].join(' · ')
+})
 </script>
 
 <template>
-  <section class="flex flex-col gap-2 px-4 py-3 border-b border-default" aria-label="Preview">
-    <h3 class="mb-1 text-sm font-semibold text-highlighted">
-      Preview
+  <section class="flex flex-col border-b border-default" aria-label="Preview">
+    <h3 class="flex">
+      <UButton
+        color="neutral"
+        variant="ghost"
+        block
+        :aria-expanded="open"
+        trailing-icon="i-lucide-chevron-down"
+        class="justify-start gap-2 rounded-none px-4 py-3 text-sm font-semibold text-highlighted"
+        :ui="{ trailingIcon: ['ms-auto transition-transform', open && 'rotate-180'] }"
+        data-preview-toggle
+        @click="open = !open"
+      >
+        Preview
+        <span v-if="!open" class="min-w-0 truncate text-xs font-normal text-muted">{{ summary }}</span>
+      </UButton>
     </h3>
 
-    <div
-      v-for="control in controls"
-      :key="control.key"
-      class="flex items-center gap-3"
-      role="group"
-      :aria-labelledby="`${id}-${control.key}`"
-      :data-preview-key="control.key"
-    >
-      <span :id="`${id}-${control.key}`" class="w-20 shrink-0 truncate text-sm text-muted">{{ control.label }}</span>
+    <UCollapsible v-model:open="open" :ui="{ content: 'flex flex-col gap-2 px-4 pb-3' }">
+      <template #content>
+        <div
+          v-for="control in choices"
+          :key="control.key"
+          class="flex items-center gap-3"
+          role="group"
+          :aria-labelledby="`${id}-${control.key}`"
+          :data-preview-key="control.key"
+        >
+          <span :id="`${id}-${control.key}`" class="w-20 shrink-0 truncate text-sm text-muted">{{ control.label }}</span>
 
-      <UTabs
-        v-if="control.kind === 'segmented'"
-        :model-value="idOf(control)"
-        :items="tabItems(control)"
-        :content="false"
-        :aria-label="control.label"
-        color="neutral"
-        size="xs"
-        :ui="{ trigger: 'data-[state=inactive]:text-toned' }"
-        class="min-w-0 flex-1"
-        @update:model-value="set(control, $event)"
-      />
+          <UTabs
+            v-if="control.kind === 'segmented'"
+            :model-value="idOf(control)"
+            :items="tabItems(control)"
+            :content="false"
+            :aria-label="control.label"
+            color="neutral"
+            size="xs"
+            :ui="{ trigger: 'data-[state=inactive]:text-toned' }"
+            class="min-w-0 flex-1"
+            @update:model-value="set(control, $event)"
+          />
 
-      <USelect
-        v-else
-        :model-value="idOf(control)"
-        :items="selectItems(control)"
-        :aria-label="control.label"
-        size="sm"
-        class="min-w-0 flex-1"
-        @update:model-value="set(control, $event as string)"
-      >
-        <template v-if="control.dot && dotOf(preview[control.key])" #leading>
-          <span class="size-2 rounded-full" :class="dotOf(preview[control.key])" />
-        </template>
-      </USelect>
-    </div>
+          <USelect
+            v-else
+            :model-value="idOf(control)"
+            :items="selectItems(control)"
+            :aria-label="control.label"
+            size="sm"
+            class="min-w-0 flex-1"
+            @update:model-value="set(control, $event as string)"
+          >
+            <template v-if="control.dot && dotOf(preview[control.key])" #leading>
+              <span class="size-2 rounded-full" :class="dotOf(preview[control.key])" />
+            </template>
+          </USelect>
+        </div>
+
+        <div v-if="switches.length" class="mt-1 grid grid-cols-2 gap-x-4 gap-y-2">
+          <USwitch
+            v-for="control in switches"
+            :key="control.key"
+            :model-value="preview[control.key] === true"
+            :label="control.label"
+            size="sm"
+            :data-preview-key="control.key"
+            :ui="{ label: 'font-normal text-muted' }"
+            @update:model-value="set(control, String($event))"
+          />
+        </div>
+      </template>
+    </UCollapsible>
   </section>
 </template>
