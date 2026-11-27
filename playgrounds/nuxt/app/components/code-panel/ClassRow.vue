@@ -44,7 +44,8 @@ defineExpose({ locked })
       :data-kind="sourceClass?.kind"
       data-locked
       tabindex="0"
-      @keydown.enter="emit('open-code', lock.line)"
+      @keydown.enter.prevent="emit('open-code', lock.line)"
+      @keydown.space.prevent="emit('open-code', lock.line)"
     >
       <span class="w-20 shrink-0 text-sm text-muted">{{ row.label }}</span>
       <span class="min-w-0 flex-1 break-all font-mono text-xs text-highlighted">{{ row.class }}</span>
