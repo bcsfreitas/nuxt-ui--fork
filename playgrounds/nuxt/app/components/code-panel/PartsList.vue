@@ -1,15 +1,33 @@
 <script setup lang="ts">
-import type { DesignTarget } from '../../utils/design-target'
+import type { PartSummary } from '../../utils/theme-inspect'
 
 defineProps<{
-  target: DesignTarget
+  parts: PartSummary[]
 }>()
+
+const part = defineModel<string>({ required: true })
 </script>
 
 <template>
-  <section class="flex flex-col gap-2 px-4 py-3 border-b border-default" aria-label="Parts">
-    <h3 class="text-xs font-medium text-muted">
+  <section class="flex flex-col gap-1 px-4 py-3 border-b border-default" aria-label="Parts">
+    <h3 class="mb-1 text-xs font-medium text-muted">
       Parts
     </h3>
+
+    <UButton
+      v-for="item in parts"
+      :key="item.part"
+      color="neutral"
+      :variant="item.part === part ? 'outline' : 'ghost'"
+      :aria-pressed="item.part === part"
+      :data-part="item.part"
+      block
+      class="justify-between font-normal"
+      :class="item.part === part ? 'text-highlighted' : 'text-default'"
+      @click="part = item.part"
+    >
+      <span class="truncate">{{ item.label }}</span>
+      <span class="shrink-0 text-xs text-dimmed">{{ item.count }} {{ item.count === 1 ? 'class' : 'classes' }}</span>
+    </UButton>
   </section>
 </template>

@@ -1,10 +1,14 @@
 <script setup lang="ts">
+import { useAppConfig } from '#imports'
 import { useDesignTarget } from '../../composables/useDesignTarget'
+import { useInspectedTheme } from '../../composables/useInspectedTheme'
+import { createMerge, partLabel, previewCombo, resolvePart, summarizeParts, themeParts, themeVariantKeys } from '../../utils/theme-inspect'
+import type { PreviewCombo } from '../../utils/theme-inspect'
 import PartsList from './PartsList.vue'
 import PreviewControls from './PreviewControls.vue'
 import ClassList from './ClassList.vue'
 
-defineProps<{
+const props = defineProps<{
   /** Theme file path from `/api/source`, empty when the page has no theme */
   path: string
   /** Theme file content as last loaded or saved */
@@ -19,8 +23,34 @@ const emit = defineEmits<{
 /** Theme file buffer, shared with the Code tab's Theme file */
 defineModel<string>('code', { required: true })
 const picking = defineModel<boolean>('picking', { default: false })
+/** Selected part (theme slot); bind it to select a part from outside */
+const part = defineModel<string>('part', { default: 'base' })
+/** The combination the panel inspects; bind it to set the preview from outside, e.g. with `previewCombo(theme, instance.props)` */
+const preview = defineModel<PreviewCombo>('preview', { default: () => ({}) })
 
 const target = useDesignTarget()
+const { theme, map } = useInspectedTheme(target, () => props.saved)
+const appConfig = useAppConfig() as { ui?: { tv?: { twMergeConfig?: Record<string, any> } } }
+// The tailwind-merge config the components use (the module's `getDefaultConfig().tv` merged into app.config)
+const merge = computed(() => createMerge(appConfig.ui?.tv?.twMergeConfig))
+
+// A new component starts at its first part (Base) and its defaults; a reload of the same one keeps the selection
+let loaded: string | undefined
+watch(theme, (value) => {
+  if (!value) {
+    return
+  }
+  const sameComponent = loaded === target.value?.slug
+  loaded = target.value?.slug
+  if (!sameComponent || !themeParts(value).includes(part.value)) {
+    part.value = themeParts(value)[0]!
+  }
+  preview.value = previewCombo(value, sameComponent ? preview.value : {})
+})
+
+const keys = computed(() => theme.value ? themeVariantKeys(theme.value) : [])
+const parts = computed(() => theme.value ? summarizeParts(theme.value, preview.value, merge.value) : [])
+const rows = computed(() => theme.value ? resolvePart(theme.value, part.value, preview.value, merge.value) : [])
 </script>
 
 <template>
@@ -64,10 +94,10 @@ const target = useDesignTarget()
       />
     </div>
 
-    <div class="flex flex-1 flex-col overflow-y-auto">
-      <PartsList :target="target" />
-      <PreviewControls :target="target" />
-      <ClassList :target="target" />
+    <div v-if="theme" class="flex flex-1 flex-col overflow-y-auto">
+      <PartsList v-model="part" :parts="parts" />
+      <PreviewControls v-model="preview" :keys="keys" />
+      <ClassList :label="partLabel(part)" :rows="rows" :map="map" />
     </div>
   </template>
 </template>
