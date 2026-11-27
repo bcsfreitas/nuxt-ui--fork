@@ -55,7 +55,7 @@ export interface ThemeSourceInput {
   themeFiles: Array<{ id: string, code: string }>
 }
 
-type Node = { type: string, start: number, end: number, [key: string]: any }
+export type Node = { type: string, start: number, end: number, [key: string]: any }
 
 type Origin = { node: Node } | { via: Node } | { none: Node }
 
@@ -99,7 +99,7 @@ const FAIL = Symbol('unresolved')
 
 const WRAPPERS = new Set(['ParenthesizedExpression', 'TSAsExpression', 'TSSatisfiesExpression', 'TSNonNullExpression', 'TSTypeAssertion'])
 
-function unwrap(node: Node): Node {
+export function unwrap(node: Node): Node {
   return WRAPPERS.has(node.type) ? unwrap(node.expression) : node
 }
 
@@ -145,7 +145,7 @@ function sameValue(a: unknown, b: unknown) {
   return JSON.stringify(a) === JSON.stringify(b)
 }
 
-function propertyKey(property: Node): string | undefined {
+export function propertyKey(property: Node): string | undefined {
   if (property.type !== 'Property' || property.computed) {
     return undefined
   }
@@ -559,7 +559,7 @@ function addConsts(locals: Map<string, Node>, statements: Node[]) {
  * The theme's own object, and the expression it inherits the rest from: `defuFn({ … }, input(options))`
  * inherits from `input(options)`, `(options) => editorSuggestionMenu(options)` inherits everything.
  */
-function themeRoot(program: Node, locals: Map<string, Node>): { object: Node | null, inherited: Node | null } {
+export function themeRoot(program: Node, locals: Map<string, Node>): { object: Node | null, inherited: Node | null } {
   for (const statement of program.body as Node[]) {
     if (statement.type !== 'ExportDefaultDeclaration') {
       continue
