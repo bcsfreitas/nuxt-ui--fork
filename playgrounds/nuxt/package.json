@@ -6,7 +6,8 @@
     "dev": "nuxt dev",
     "build": "nuxt build",
     "generate": "nuxt generate",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "test": "vitest"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "catalog:",
@@ -29,9 +30,11 @@
     "@vueuse/core": "catalog:",
     "ai": "catalog:",
     "dialkit": "catalog:",
+    "jiti": "catalog:",
     "motion": "catalog:",
     "motion-v": "catalog:",
     "nuxt": "catalog:",
+    "oxc-parser": "catalog:",
     "scule": "catalog:",
     "shiki": "catalog:",
     "tailwindcss": "catalog:",
@@ -40,6 +43,7 @@
   },
   "devDependencies": {
     "typescript": "catalog:",
+    "vitest": "catalog:",
     "vue-tsc": "catalog:"
   }
 }
