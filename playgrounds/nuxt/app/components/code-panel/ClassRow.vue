@@ -37,7 +37,8 @@ defineExpose({ locked })
     mode="hover"
     :open-delay="150"
     :close-delay="100"
-    :content="{ side: 'top', align: 'end', sideOffset: 4 }"
+    :content="{ side: 'left', align: 'center', sideOffset: 8 }"
+    arrow
   >
     <button
       type="button"
