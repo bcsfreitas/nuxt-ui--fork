@@ -166,15 +166,19 @@ function variantLookup(theme: InspectableTheme, key: string, combo: PreviewCombo
   return name in values! ? { name, value: values![name] } : undefined
 }
 
-// tailwind-variants' compound matching: defaults under the props, `false` / `null` match an unset prop
-function compoundMatches(theme: InspectableTheme, compound: Record<string, unknown>, combo: PreviewCombo) {
+// The props compounds are matched against: defaults under the combination
+function compoundProps(theme: InspectableTheme, combo: PreviewCombo) {
   const props: Record<string, unknown> = { ...theme.defaultVariants }
   for (const [key, value] of Object.entries(combo)) {
     if (value !== undefined) {
       props[key] = value
     }
   }
+  return props
+}
 
+// tailwind-variants' compound matching: `false` / `null` match an unset prop
+function compoundMatches(compound: Record<string, unknown>, props: Record<string, unknown>) {
   for (const [key, expected] of Object.entries(compound)) {
     if (key === 'class' || key === 'className') {
       continue
@@ -223,8 +227,9 @@ function partLayers(theme: InspectableTheme, part: string, combo: PreviewCombo):
     }
   }
 
+  const props = compoundProps(theme, combo)
   theme.compoundVariants?.forEach((compound, index) => {
-    if (compoundMatches(theme, compound, combo)) {
+    if (compoundMatches(compound, props)) {
       layers.push({ source: `compound:${index}`, classes: [...classList(partValue(compound.class, part)), ...classList(partValue(compound.className, part))] })
     }
   })
@@ -248,6 +253,121 @@ export function resolvePart(theme: InspectableTheme, part: string, combo: Previe
     .split(' ')
     .filter(Boolean)
     .map(cls => ({ label: classLabel(cls), class: cls, source: sources.get(cls)!, part }))
+}
+
+// Whether a value of `key` (a variant value, or a compound that names it) gives `part` classes; any part when none is given
+function keyReachesPart(theme: InspectableTheme, key: string, part?: string) {
+  const reaches = (value: unknown) => part === undefined
+    ? classList(typeof value === 'object' && value && !Array.isArray(value) ? Object.values(value) : value).length > 0
+    : classList(partValue(value, part)).length > 0
+  return Object.values(theme.variants?.[key] ?? {}).some(reaches)
+    || (theme.compoundVariants ?? []).some(compound => key in compound && (reaches(compound.class) || reaches(compound.className)))
+}
+
+/**
+ * Every combination of the variant keys that give `part` classes (any part when `part` is left out): each value of a
+ * non-boolean key (plus unset for keys without a default), on / off for a boolean. The other keys stay at their
+ * default (booleans off): they cannot change what `part` resolves to. Button Base: 3 × 7 × 6 × 5 × 2 × 2 = 2520 combinations.
+ */
+export function allCombos(theme: InspectableTheme, part?: string): PreviewCombo[] {
+  let combos: PreviewCombo[] = [{}]
+  for (const { key, values, boolean, default: fallback } of themeVariantKeys(theme)) {
+    const options: Array<VariantValue | undefined> = !keyReachesPart(theme, key, part)
+      ? [fallback ?? (boolean ? false : undefined)]
+      : boolean ? [false, true] : fallback === undefined ? [undefined, ...values] : values
+    combos = combos.flatMap(combo => options.map(value => ({ ...combo, [key]: value })))
+  }
+  return combos
+}
+
+// `partLayers` flattened, with the part's rules read once: a combination's classes in merge order
+function partResolver(theme: InspectableTheme, part: string) {
+  const own = partLayers(theme, part, {}).find(layer => layer.source === 'slot')?.classes ?? []
+  const variants = Object.entries(theme.variants ?? {}).flatMap(([key, values]) => {
+    const classes = Object.fromEntries(Object.entries(values ?? {}).map(([name, value]) => [name, classList(partValue(value, part))]))
+    return Object.values(classes).some(list => list.length) ? [{ key, classes }] : []
+  })
+  const compounds = (theme.compoundVariants ?? []).flatMap((compound) => {
+    const classes = [...classList(partValue(compound.class, part)), ...classList(partValue(compound.className, part))]
+    return classes.length ? [{ compound, classes }] : []
+  })
+
+  return (combo: PreviewCombo) => {
+    const tokens = [...own]
+    for (const { key, classes } of variants) {
+      const match = variantLookup(theme, key, combo)
+      if (match) {
+        tokens.push(...classes[match.name]!)
+      }
+    }
+    const props = compoundProps(theme, combo)
+    for (const { compound, classes } of compounds) {
+      if (compoundMatches(compound, props)) {
+        tokens.push(...classes)
+      }
+    }
+    return tokens
+  }
+}
+
+interface PartCombos {
+  /** Distinct classes of every rule of the part */
+  classes: string[]
+  /** For each combination, the classes of its layers in merge order */
+  tokens: string[][]
+  varies: Map<string, boolean>
+}
+
+const combosCache = new WeakMap<InspectableTheme, Map<string, PartCombos>>()
+
+function partCombos(theme: InspectableTheme, part: string): PartCombos {
+  let byPart = combosCache.get(theme)
+  if (!byPart) {
+    byPart = new Map()
+    combosCache.set(theme, byPart)
+  }
+  let entry = byPart.get(part)
+  if (!entry) {
+    const classes = new Set<string>()
+    const tokens = allCombos(theme, part).map(partResolver(theme, part))
+    for (const list of tokens) {
+      for (const cls of list) {
+        classes.add(cls)
+      }
+    }
+    entry = { classes: [...classes], tokens, varies: new Map() }
+    byPart.set(part, entry)
+  }
+  return entry
+}
+
+// Same tailwind-merge group (and modifiers): each one replaces the other
+function sameProperty(a: string, b: string, merge: MergeClasses) {
+  return a === b || (merge(`${a} ${b}`) === b && merge(`${b} ${a}`) === a)
+}
+
+/**
+ * Whether the row's property (its tailwind-merge group) resolves to more than one class across {@link allCombos}:
+ * in each combination the property takes the last class of that group, as tailwind-merge keeps it. Combinations
+ * where the property is absent do not count. Memoized per theme, part and class (Button Base: ~60 ms for all its rows the first time, in node).
+ */
+export function variesFor(theme: InspectableTheme, part: string, row: Pick<ClassRow, 'class'>, merge: MergeClasses = defaultMerge): boolean {
+  const entry = partCombos(theme, part)
+  let varies = entry.varies.get(row.class)
+  if (varies === undefined) {
+    const modifiers = splitModifiers(row.class).modifiers.join(':')
+    const group = new Set(entry.classes.filter(cls => splitModifiers(cls).modifiers.join(':') === modifiers && sameProperty(cls, row.class, merge)))
+    const resolved = new Set<string>()
+    for (const list of entry.tokens) {
+      const winner = list.findLast(cls => group.has(cls))
+      if (winner) {
+        resolved.add(winner)
+      }
+    }
+    varies = resolved.size > 1
+    entry.varies.set(row.class, varies)
+  }
+  return varies
 }
 
 /** Every part with its human name and class count for `combo` */
