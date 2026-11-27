@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { findSourceClass } from '../../utils/theme-inspect'
 import type { ClassRow as ThemeRow, SourceMapLike } from '../../utils/theme-inspect'
+import { lockedHint } from '../../utils/locked-class'
 import ClassRow from './ClassRow.vue'
 
 defineProps<{
@@ -11,6 +12,10 @@ defineProps<{
   map?: SourceMapLike
   /** Whether an unsaved edit changed this class of this part */
   edited?: (part: string, cls: string) => boolean
+}>()
+
+const emit = defineEmits<{
+  'open-code': [line: number]
 }>()
 </script>
 
@@ -27,6 +32,8 @@ defineProps<{
       :row="row"
       :source-class="map ? findSourceClass(map, row) : undefined"
       :edited="edited?.(row.part, row.class)"
+      :lock="map ? lockedHint(map, findSourceClass(map, row)) : undefined"
+      @open-code="emit('open-code', $event)"
     />
 
     <p v-if="!rows.length" class="py-2 text-sm text-dimmed">

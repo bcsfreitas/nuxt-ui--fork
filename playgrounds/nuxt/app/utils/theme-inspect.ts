@@ -94,12 +94,27 @@ function valueKey(value: unknown) {
   return value === false ? 'false' : value === true ? 'true' : value === 0 ? '0' : value
 }
 
-/** Slots of the theme (plus `base` when only the top-level `base` holds it); a slotless theme has only `base` */
+const SIZE_TOKEN = /^(?:\d*x[sl]|sm|md|lg)$/
+
+// A `*Size` slot such as Button's `leadingAvatarSize` passes a size (`2xs`) to a child component: every value it gets is a size token
+function holdsSize(theme: InspectableTheme, slot: string) {
+  if (!slot.endsWith('Size')) {
+    return false
+  }
+  const values = [
+    theme.slots![slot],
+    ...Object.values(theme.variants ?? {}).flatMap(values => Object.values(values ?? {}).map(value => partValue(value, slot))),
+    ...(theme.compoundVariants ?? []).flatMap(compound => [partValue(compound.class, slot), partValue(compound.className, slot)])
+  ]
+  return values.every(value => classList(value).every(token => SIZE_TOKEN.test(token)))
+}
+
+/** Slots of the theme (plus `base` when only the top-level `base` holds it), without the slots that hold a size; a slotless theme has only `base` */
 export function themeParts(theme: InspectableTheme): string[] {
   if (isEmpty(theme.slots)) {
     return ['base']
   }
-  const slots = Object.keys(theme.slots!)
+  const slots = Object.keys(theme.slots!).filter(slot => !holdsSize(theme, slot))
   return theme.base && !slots.includes('base') ? ['base', ...slots] : slots
 }
 
