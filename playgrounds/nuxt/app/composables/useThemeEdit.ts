@@ -1,4 +1,4 @@
-import { computed, inject, provide, ref, shallowRef, toValue } from 'vue'
+import { computed, inject, provide, readonly, ref, shallowRef, toValue, watch } from 'vue'
 import type { ComputedRef, InjectionKey, MaybeRefOrGetter, Ref } from 'vue'
 
 /** One class swap at a scope, as `POST /api/theme-edit` takes it */
@@ -42,6 +42,10 @@ export interface AppliedThemeEdit extends ThemeEditRequest {
 }
 
 export interface ThemeEdit {
+  /** The Theme buffer */
+  buffer: Readonly<Ref<string>>
+  /** Whether the buffer differs from the saved file */
+  dirty: ComputedRef<boolean>
   /** Edits applied since the buffer last matched the saved file */
   edits: ComputedRef<AppliedThemeEdit[]>
   /** Unsaved changes: the applied edits, or 1 when the buffer was only edited by hand */
@@ -85,26 +89,34 @@ export async function postThemeEdit(body: ThemeEditBody): Promise<ThemeEditResul
 
 /**
  * Applies class edits to the Theme buffer through `POST /api/theme-edit` and keeps the list of unsaved edits.
- * The list empties as soon as the buffer matches the saved file again (Save, Revert, or undoing by hand).
+ * The list empties as soon as the buffer matches the saved file again (Save, Revert, or undoing by hand),
+ * and when the saved file or the route changes.
  */
 export function createThemeEdit(options: ThemeEditOptions): ThemeEdit {
   const { code, request = postThemeEdit, onError } = options
   const log = shallowRef<AppliedThemeEdit[]>([])
   const pending = ref(false)
   const dirty = computed(() => code.value !== toValue(options.saved))
-  const edits = computed(() => dirty.value ? log.value : [])
+  const edits = computed(() => log.value)
   const count = computed(() => dirty.value ? Math.max(log.value.length, 1) : 0)
   let queue: Promise<unknown> = Promise.resolve()
+
+  // Synchronous, so a later manual edit never finds the log of a saved or reverted buffer
+  const forget = () => {
+    log.value = []
+  }
+  watch(dirty, (value) => {
+    if (!value) {
+      forget()
+    }
+  }, { flush: 'sync' })
+  watch(() => [toValue(options.saved), toValue(options.route)], forget, { flush: 'sync' })
 
   async function run(edit: ThemeEditRequest) {
     const route = toValue(options.route)
     if (!route) {
       return
     }
-    if (!dirty.value) {
-      log.value = []
-    }
-
     const content = code.value
     try {
       const result = await request({ ...edit, route, content })
@@ -113,7 +125,9 @@ export function createThemeEdit(options: ThemeEditOptions): ThemeEdit {
         return
       }
       code.value = result.content
-      log.value = [...log.value, { ...edit, target: result.target, rewritten: result.rewritten }]
+      if (dirty.value) {
+        log.value = [...log.value, { ...edit, target: result.target, rewritten: result.rewritten }]
+      }
       return result
     } catch (error) {
       onError?.(error instanceof Error ? error.message : 'The edit failed')
@@ -135,7 +149,7 @@ export function createThemeEdit(options: ThemeEditOptions): ThemeEdit {
     return edits.value.some(edit => edit.part === part && (edit.from === cls || edit.to === cls))
   }
 
-  return { edits, count, pending, isEdited, applyEdit }
+  return { buffer: readonly(code), dirty, edits, count, pending, isEdited, applyEdit }
 }
 
 const themeEditKey: InjectionKey<ThemeEdit> = Symbol('theme-edit')
