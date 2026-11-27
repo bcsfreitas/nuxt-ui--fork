@@ -106,6 +106,7 @@ onBeforeUnmount(() => context?.preview.clear())
           value-key="label"
           :fuse="{ resultLimit: 100 }"
           placeholder="Search or type a class…"
+          :input="{ 'aria-label': 'Search classes' }"
           size="sm"
           :ui="{ content: 'max-h-64', item: 'py-1', itemLabel: 'font-mono text-xs' }"
           @highlight="onHighlight"

@@ -26,6 +26,7 @@ defineSlots<{
 }>()
 
 const locked = computed(() => !!props.lock)
+const hintId = useId()
 
 defineExpose({ locked })
 </script>
@@ -38,20 +39,25 @@ defineExpose({ locked })
     :close-delay="100"
     :content="{ side: 'top', align: 'end', sideOffset: 4 }"
   >
-    <div
-      class="flex min-h-9 items-center gap-3 border-b border-default py-1.5 last:border-b-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-inverted"
+    <button
+      type="button"
+      class="flex min-h-9 w-full items-center gap-3 border-b border-default py-1.5 text-start last:border-b-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-inverted"
       :data-source="row.source"
       :data-kind="sourceClass?.kind"
       data-locked
-      tabindex="0"
+      :aria-describedby="hintId"
+      @click="emit('open-code', lock.line)"
       @keydown.enter.prevent="emit('open-code', lock.line)"
       @keydown.space.prevent="emit('open-code', lock.line)"
     >
       <span class="w-20 shrink-0 text-sm text-muted">{{ row.label }}</span>
       <span class="min-w-0 flex-1 break-all font-mono text-xs text-toned">{{ row.class }}</span>
       <slot name="badge" />
-      <UIcon name="i-lucide-lock" class="size-3.5 shrink-0 text-dimmed" />
-    </div>
+      <span role="img" aria-label="Locked" class="flex shrink-0">
+        <UIcon name="i-lucide-lock" class="size-3.5 text-dimmed" />
+      </span>
+      <span :id="hintId" class="sr-only">{{ lock.sharedWith.length ? `Shared with ${lock.sharedWith.join(', ')}. ` : '' }}Opens in Code</span>
+    </button>
 
     <template #content>
       <div class="flex flex-col items-start gap-1 px-3 py-2">
@@ -79,7 +85,10 @@ defineExpose({ locked })
       <span class="w-20 shrink-0 text-sm text-muted">{{ row.label }}</span>
       <span class="min-w-0 flex-1 break-all font-mono text-xs text-highlighted">{{ row.class }}</span>
       <slot name="badge" />
-      <span v-if="edited" class="size-1.5 shrink-0 rounded-full bg-warning" aria-label="Unsaved change" />
+      <template v-if="edited">
+        <span class="size-1.5 shrink-0 rounded-full bg-warning" aria-hidden="true" />
+        <span class="sr-only">Unsaved change</span>
+      </template>
     </button>
 
     <template v-if="$slots.warning" #warning="slotProps">

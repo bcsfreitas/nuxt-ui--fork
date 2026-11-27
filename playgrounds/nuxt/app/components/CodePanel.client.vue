@@ -289,11 +289,10 @@ onBeforeUnmount(() => {
             size="sm"
           >
             <template #trailing="{ item }">
-              <span
-                v-if="isModeDirty(item.value as PanelMode)"
-                class="size-1.5 rounded-full bg-warning"
-                aria-label="Unsaved changes"
-              />
+              <template v-if="isModeDirty(item.value as PanelMode)">
+                <span class="size-1.5 rounded-full bg-warning" aria-hidden="true" />
+                <span class="sr-only">Unsaved changes</span>
+              </template>
             </template>
           </UTabs>
         </template>
@@ -368,11 +367,10 @@ onBeforeUnmount(() => {
             class="w-full"
           >
             <template #trailing="{ item }">
-              <span
-                v-if="isDirty(item.value as SourceKind)"
-                class="size-1.5 rounded-full bg-warning"
-                aria-label="Unsaved changes"
-              />
+              <template v-if="isDirty(item.value as SourceKind)">
+                <span class="size-1.5 rounded-full bg-warning" aria-hidden="true" />
+                <span class="sr-only">Unsaved changes</span>
+              </template>
             </template>
           </UTabs>
         </div>

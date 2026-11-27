@@ -9,6 +9,8 @@ const props = defineProps<{
 
 const preview = defineModel<PreviewCombo>({ required: true })
 
+const id = useId()
+
 // Option id for a key left unset (no default): the component gets no class from it
 const UNSET = '__unset'
 
@@ -85,9 +87,11 @@ function tabItems(control: Control): TabsItem[] {
       v-for="control in controls"
       :key="control.key"
       class="flex items-center gap-3"
+      role="group"
+      :aria-labelledby="`${id}-${control.key}`"
       :data-preview-key="control.key"
     >
-      <span class="w-20 shrink-0 truncate text-sm text-muted">{{ control.label }}</span>
+      <span :id="`${id}-${control.key}`" class="w-20 shrink-0 truncate text-sm text-muted">{{ control.label }}</span>
 
       <UTabs
         v-if="control.kind === 'segmented'"
