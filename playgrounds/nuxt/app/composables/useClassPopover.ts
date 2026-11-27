@@ -1,4 +1,4 @@
-import { inject, onScopeDispose, provide, toValue } from 'vue'
+import { inject, onScopeDispose, provide, toValue, watch } from 'vue'
 import type { ComputedRef, InjectionKey, MaybeRefOrGetter } from 'vue'
 import { previewClassName, scopeCovers } from '../utils/class-preview'
 import type { EditScope, ScopeChip } from '../utils/class-preview'
@@ -229,6 +229,13 @@ export function createClassPreview(options: ClassPreviewOptions): ClassPreview {
     pinned = next
     render()
   }
+
+  // The covered instances depend on the theme: a swap pinned before it loaded (Design tab opened again) shows once it does
+  watch(() => [toValue(options.theme), toValue(options.name)], () => {
+    if (pinned.length || shown) {
+      render()
+    }
+  })
 
   onScopeDispose(() => {
     showRequest++

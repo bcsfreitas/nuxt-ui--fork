@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { effectScope } from 'vue'
+import { effectScope, nextTick, shallowRef } from 'vue'
 import button from '../../../../src/theme/button'
 import { getDefaultConfig } from '../../../../src/utils/defaults'
 import { createMerge } from '../utils/theme-inspect'
@@ -87,6 +87,22 @@ describe('createClassPreview', () => {
 
     expect(solid.getAttribute('class')).toBe('inline-flex px-3 rounded-full')
     expect(added.getAttribute('class')).toBe('inline-flex px-2.5 rounded-full')
+  })
+
+  it('shows edits pinned before the theme loaded once it loads (Design → Code → Design)', async () => {
+    document.body.innerHTML = '<div data-copy-element-area></div>'
+    const solid = mountButton(document.querySelector('[data-copy-element-area]')!, { variant: 'solid', color: 'primary' })
+    const loaded = shallowRef<typeof theme>()
+    const scope = effectScope()
+    scopes.push(scope)
+    const preview = scope.run(() => createClassPreview({ theme: loaded, name: 'Button', merge: () => merge }))!
+
+    await preview.pin([{ part: 'base', from: 'rounded-md', to: 'rounded-full', scope: {} }])
+    expect(solid.getAttribute('class')).toBe('inline-flex rounded-md px-2.5')
+
+    loaded.value = theme
+    await nextTick()
+    expect(solid.getAttribute('class')).toBe('inline-flex px-2.5 rounded-full')
   })
 
   it('restores the page when the scope is disposed', async () => {
