@@ -6,6 +6,7 @@ import { classOptions, filterClassOptions } from '../../utils/class-options'
 import type { ClassOption } from '../../utils/class-options'
 import { scopeOf } from '../../utils/class-preview'
 import type { EditScope } from '../../utils/class-preview'
+import { isPlainUtility } from '../../utils/theme-inspect'
 import type { ClassRow } from '../../utils/theme-inspect'
 
 interface OptionItem extends CommandPaletteItem {
@@ -36,8 +37,10 @@ const themeEdit = useThemeEdit()
 
 const chips = computed(() => context?.chips.value ?? [])
 const scope = computed(() => scopeOf(chips.value, selected.value))
-const options = computed(() => classOptions(props.row.label, props.row.class, { colors: context?.colors.value ?? [] }))
-const swatch = computed(() => ['Radius', 'Fill', 'Text'].includes(props.row.label) ? props.row.label : undefined)
+// A custom property or a conditional class gets no list: a plain option would drop its condition
+const listLabel = computed(() => isPlainUtility(props.row.class) ? props.row.label : 'Other')
+const options = computed(() => classOptions(listLabel.value, props.row.class, { colors: context?.colors.value ?? [] }))
+const swatch = computed(() => ['Radius', 'Fill', 'Text'].includes(listLabel.value) ? listLabel.value : undefined)
 
 // The row's class as the page renders it: a class built on variables (`rounded-[var(--x)]`) has no value outside the component
 const rendered = ref<{ radius: string, fill: string, text: string }>()

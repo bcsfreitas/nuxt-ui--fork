@@ -27,6 +27,8 @@ defineSlots<{
 
 const locked = computed(() => !!props.lock)
 const hintId = useId()
+// Line breaks fall between tokens: after `,` `_` `:`
+const pieces = computed(() => props.row.class.split(/(?<=[,_:])/))
 
 defineExpose({ locked })
 </script>
@@ -52,7 +54,7 @@ defineExpose({ locked })
       @keydown.space.prevent="emit('open-code', lock.line)"
     >
       <span class="w-20 shrink-0 text-sm text-muted">{{ row.label }}</span>
-      <span class="min-w-0 flex-1 break-all font-mono text-xs text-toned">{{ row.class }}</span>
+      <span class="min-w-0 flex-1 wrap-break-word font-mono text-xs text-toned"><template v-for="(piece, index) in pieces" :key="index">{{ piece }}<wbr></template></span>
       <slot name="badge" />
       <span role="img" aria-label="Locked" class="flex size-3.5 shrink-0">
         <UIcon name="i-lucide-lock" class="size-3.5 text-dimmed" />
@@ -84,7 +86,7 @@ defineExpose({ locked })
       :data-kind="sourceClass?.kind"
     >
       <span class="w-20 shrink-0 text-sm text-muted">{{ row.label }}</span>
-      <span class="min-w-0 flex-1 break-all font-mono text-xs text-highlighted">{{ row.class }}</span>
+      <span class="min-w-0 flex-1 wrap-break-word font-mono text-xs text-highlighted"><template v-for="(piece, index) in pieces" :key="index">{{ piece }}<wbr></template></span>
       <slot name="badge" />
       <span class="flex size-3.5 shrink-0 items-center justify-center">
         <template v-if="edited">
