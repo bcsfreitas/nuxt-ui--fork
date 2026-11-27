@@ -1,4 +1,6 @@
 <script setup lang="ts" generic="T extends Record<string, string[]>">
+import { registerMatrix } from '../composables/usePlaygroundMatrix'
+
 const props = defineProps<{
   attrs: T
   containerClass?: string
@@ -36,6 +38,13 @@ const combinations = computed(() => {
   generateCombinations(0, {})
   return result
 })
+
+// The Design tab's Preview reads and narrows these attrs
+let unregister: (() => void) | undefined
+onMounted(() => {
+  unregister = registerMatrix(props.attrs)
+})
+onBeforeUnmount(() => unregister?.())
 </script>
 
 <template>

@@ -5,6 +5,8 @@ import { useInspectedTheme } from '../../composables/useInspectedTheme'
 import { provideThemeEdit, useThemeEdit } from '../../composables/useThemeEdit'
 import type { ThemeEdit, ThemeEditRequest } from '../../composables/useThemeEdit'
 import { createClassPreview, provideClassPopover } from '../../composables/useClassPopover'
+import { usePlaygroundMatrix, usePreviewPageSync } from '../../composables/usePlaygroundMatrix'
+import { pageCombo } from '../../utils/matrix-sync'
 import { scopeChips } from '../../utils/class-preview'
 import { createMerge, partLabel, previewCombo, resolvePart, summarizeParts, themeParts, themeVariantKeys } from '../../utils/theme-inspect'
 import type { PreviewCombo } from '../../utils/theme-inspect'
@@ -46,7 +48,9 @@ const appConfig = useAppConfig() as { ui?: { colors?: Record<string, string>, tv
 // The tailwind-merge config the components use (the module's `getDefaultConfig().tv` merged into app.config)
 const merge = computed(() => createMerge(appConfig.ui?.tv?.twMergeConfig))
 
-// A new component starts at its first part (Base) and its defaults; a reload of the same one keeps the selection
+const matrix = usePlaygroundMatrix()
+
+// A new component starts at its first part (Base) and the page's values (its defaults elsewhere); a reload of the same one keeps the selection
 let loaded: string | undefined
 watch(theme, (value) => {
   if (!value) {
@@ -57,10 +61,11 @@ watch(theme, (value) => {
   if (!sameComponent || !themeParts(value).includes(part.value)) {
     part.value = themeParts(value)[0]!
   }
-  preview.value = previewCombo(value, sameComponent ? preview.value : {})
+  preview.value = previewCombo(value, sameComponent ? preview.value : pageCombo(themeVariantKeys(value), matrix.value?.attrs))
 })
 
 const keys = computed(() => theme.value ? themeVariantKeys(theme.value) : [])
+usePreviewPageSync({ theme, keys, preview })
 const parts = computed(() => theme.value ? summarizeParts(theme.value, preview.value, merge.value) : [])
 const rows = computed(() => theme.value ? resolvePart(theme.value, part.value, preview.value, merge.value) : [])
 
