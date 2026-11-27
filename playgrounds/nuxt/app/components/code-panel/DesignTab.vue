@@ -33,7 +33,14 @@ const part = defineModel<string>('part', { default: 'base' })
 const preview = defineModel<PreviewCombo>('preview', { default: () => ({}) })
 
 const target = useDesignTarget()
-const { theme, map } = useInspectedTheme(target, () => props.saved)
+// Provided by CodePanel over the Theme buffer
+const themeEdit = useThemeEdit()
+// Rows, source map, options and warnings follow the unsaved buffer; `path` tells when CodePanel holds this component's file
+const { theme, map } = useInspectedTheme({
+  target,
+  buffer: () => themeEdit && props.path && props.path === target.value?.themePath ? themeEdit.buffer.value : undefined,
+  saved: () => props.saved
+})
 const appConfig = useAppConfig() as { ui?: { colors?: Record<string, string>, tv?: { twMergeConfig?: Record<string, any> } } }
 // The tailwind-merge config the components use (the module's `getDefaultConfig().tv` merged into app.config)
 const merge = computed(() => createMerge(appConfig.ui?.tv?.twMergeConfig))
@@ -63,15 +70,17 @@ provideClassPopover({
   preview: createClassPreview({ theme, name: () => target.value?.name, merge })
 })
 
-// Provided by CodePanel over the Theme buffer; rows show the saved theme until Save, so a dot marks the class edited away
-const themeEdit = useThemeEdit()
 const count = computed(() => themeEdit?.count.value ?? 0)
 const isEdited = (slot: string, cls: string) => themeEdit?.isEdited(slot, cls) ?? false
-// Classes changed per part (a class edited twice counts once)
+// Classes changed per part: a class edited twice counts once, also when the second edit starts from the first one's class
 const changed = computed(() => {
   const classes: Record<string, Set<string>> = {}
+  const origins = new Map<string, string>()
   for (const edit of themeEdit?.edits.value ?? []) {
-    (classes[edit.part] ??= new Set()).add(edit.from)
+    const origin = origins.get(`${edit.part} ${edit.from}`) ?? edit.from
+    origins.set(`${edit.part} ${edit.to}`, origin)
+    classes[edit.part] ??= new Set()
+    classes[edit.part]!.add(origin)
   }
   return Object.fromEntries(Object.entries(classes).map(([part, set]) => [part, set.size]))
 })
