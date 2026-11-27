@@ -1,5 +1,4 @@
 import { extendTailwindMerge, twMerge } from 'tailwind-merge'
-import { getDefaultConfig } from '../../../../src/utils/defaults'
 
 /** Variant value as a component passes it: the value key (`'md'`) or a boolean for `true` / `false` keys */
 export type VariantValue = string | boolean
@@ -51,7 +50,7 @@ function isEmpty(value: unknown) {
   return !value || typeof value !== 'object' || Object.keys(value).length === 0
 }
 
-// Same construction as tailwind-variants' `createTwMerge`, so the merge matches the components'
+// Same construction as tailwind-variants' `createTwMerge`: pass the app's `ui.tv.twMergeConfig` (from `getDefaultConfig` in `src/utils/defaults.ts`) so the merge matches the components'
 export function createMerge(twMergeConfig: TwMergeConfig = {}): MergeClasses {
   if (isEmpty(twMergeConfig)) {
     return twMerge
@@ -68,7 +67,7 @@ export function createMerge(twMergeConfig: TwMergeConfig = {}): MergeClasses {
   })
 }
 
-const defaultMerge = createMerge(getDefaultConfig().tv.twMergeConfig)
+const defaultMerge = createMerge()
 
 // Flattens a class value the way tailwind-variants' `cx` does: arrays, strings, numbers, and class maps
 function classList(value: unknown, out: string[] = []): string[] {
@@ -95,9 +94,13 @@ function valueKey(value: unknown) {
   return value === false ? 'false' : value === true ? 'true' : value === 0 ? '0' : value
 }
 
-/** Slots of the theme; a slotless theme has only `base` */
+/** Slots of the theme (plus `base` when only the top-level `base` holds it); a slotless theme has only `base` */
 export function themeParts(theme: InspectableTheme): string[] {
-  return isEmpty(theme.slots) ? ['base'] : [...new Set(['base', ...Object.keys(theme.slots!)])]
+  if (isEmpty(theme.slots)) {
+    return ['base']
+  }
+  const slots = Object.keys(theme.slots!)
+  return theme.base && !slots.includes('base') ? ['base', ...slots] : slots
 }
 
 export function themeVariantKeys(theme: InspectableTheme): VariantKey[] {
@@ -119,6 +122,18 @@ export function themeVariantKeys(theme: InspectableTheme): VariantKey[] {
 /** The combination a component gets with no props: `defaultVariants`, booleans off */
 export function defaultCombo(theme: InspectableTheme): PreviewCombo {
   return Object.fromEntries(themeVariantKeys(theme).map(({ key, boolean, default: fallback }) => [key, fallback ?? (boolean ? false : undefined)]))
+}
+
+/** A full preview for `theme`: the values of `props` the theme knows (e.g. an instance's props), defaults for the rest */
+export function previewCombo(theme: InspectableTheme, props: Record<string, unknown> = {}): PreviewCombo {
+  const combo = defaultCombo(theme)
+  for (const { key, values, boolean } of themeVariantKeys(theme)) {
+    const value = props[key]
+    if (boolean ? typeof value === 'boolean' : typeof value === 'string' && values.includes(value)) {
+      combo[key] = value as VariantValue
+    }
+  }
+  return combo
 }
 
 // tailwind-variants' `getVariantValue`: the prop, else the default, else the `false` key

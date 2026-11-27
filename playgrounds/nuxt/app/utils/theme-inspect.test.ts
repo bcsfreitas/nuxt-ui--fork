@@ -3,16 +3,19 @@ import { fileURLToPath } from 'node:url'
 import { createTV } from 'tailwind-variants'
 import { describe, expect, it } from 'vitest'
 import button from '../../../../src/theme/button'
+import container from '../../../../src/theme/container'
+import contentNavigation from '../../../../src/theme/content/content-navigation'
 import * as fieldGroup from '../../../../src/theme/field-group'
 import * as controlGeometry from '../../../../src/theme/utils/control-geometry'
 import { getDefaultConfig } from '../../../../src/utils/defaults'
 import { buildThemeSourceMap } from '../../server/utils/theme-source-map'
-import { classLabel, defaultCombo, findSourceClass, resolvePart, summarizeParts, themeParts, themeVariantKeys } from './theme-inspect'
+import { classLabel, createMerge, defaultCombo, findSourceClass, previewCombo, resolvePart, summarizeParts, themeParts, themeVariantKeys } from './theme-inspect'
 import type { PreviewCombo } from './theme-inspect'
 
 const colors = ['primary', 'secondary', 'success', 'info', 'warning', 'error']
 const theme = button({ theme: { colors, transitions: true } } as any)
 const tv = createTV(getDefaultConfig().tv)
+const merge = createMerge(getDefaultConfig().tv.twMergeConfig)
 
 describe('resolvePart', () => {
   it('lists the Base classes of a md solid primary button with their label and source', () => {
@@ -95,7 +98,7 @@ describe('resolvePart', () => {
     for (const combo of combos) {
       const slots = ui(combo) as unknown as Record<string, () => string | undefined>
       for (const part of themeParts(theme)) {
-        expect(resolvePart(theme, part, combo).map(row => row.class).join(' '), `${part} ${JSON.stringify(combo)}`).toBe(slots[part]!() ?? '')
+        expect(resolvePart(theme, part, combo, merge).map(row => row.class).join(' '), `${part} ${JSON.stringify(combo)}`).toBe(slots[part]!() ?? '')
       }
     }
   })
@@ -111,6 +114,17 @@ describe('summarizeParts', () => {
       { part: 'leadingAvatarSize', label: 'Leading avatar size', count: 1 },
       { part: 'trailingIcon', label: 'Trailing icon', count: 6 }
     ])
+  })
+})
+
+describe('themeParts', () => {
+  it('lists the theme slots, without a base slot the theme does not have', () => {
+    expect(themeParts(contentNavigation({ theme: { colors, transitions: true } } as any)).slice(0, 3)).toEqual(['root', 'content', 'list'])
+  })
+
+  it('gives a slotless theme a single base part', () => {
+    expect(themeParts(container)).toEqual(['base'])
+    expect(resolvePart(container, 'base', {}).map(row => row.class)).toContain('max-w-(--ui-container)')
   })
 })
 
@@ -141,6 +155,17 @@ describe('themeVariantKeys', () => {
       trailing: false,
       loading: false,
       active: false
+    })
+  })
+})
+
+describe('previewCombo', () => {
+  it('keeps the props the theme knows and fills the rest from defaults', () => {
+    expect(previewCombo(theme, { color: 'neutral', size: 'xl', loading: true, label: 'Save', variant: 'glass', block: 'yes' })).toEqual({
+      ...defaultCombo(theme),
+      color: 'neutral',
+      size: 'xl',
+      loading: true
     })
   })
 })
