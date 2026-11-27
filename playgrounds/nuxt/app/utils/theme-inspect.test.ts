@@ -1,0 +1,203 @@
+import { readdirSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { createTV } from 'tailwind-variants'
+import { describe, expect, it } from 'vitest'
+import button from '../../../../src/theme/button'
+import * as fieldGroup from '../../../../src/theme/field-group'
+import * as controlGeometry from '../../../../src/theme/utils/control-geometry'
+import { getDefaultConfig } from '../../../../src/utils/defaults'
+import { buildThemeSourceMap } from '../../server/utils/theme-source-map'
+import { classLabel, defaultCombo, findSourceClass, resolvePart, summarizeParts, themeParts, themeVariantKeys } from './theme-inspect'
+import type { PreviewCombo } from './theme-inspect'
+
+const colors = ['primary', 'secondary', 'success', 'info', 'warning', 'error']
+const theme = button({ theme: { colors, transitions: true } } as any)
+const tv = createTV(getDefaultConfig().tv)
+
+describe('resolvePart', () => {
+  it('lists the Base classes of a md solid primary button with their label and source', () => {
+    const rows = resolvePart(theme, 'base', { size: 'md', variant: 'solid', color: 'primary' })
+
+    expect(rows.map(row => [row.label, row.class, row.source])).toEqual([
+      ['Radius', 'rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))]', 'slot'],
+      ['Other', '[--ui-button-radius:var(--radius-md)]', 'slot'],
+      ['Other', 'supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))]', 'slot'],
+      ['Weight', 'font-medium', 'slot'],
+      ['Other', 'inline-flex', 'slot'],
+      ['Other', 'items-center', 'slot'],
+      ['Padding', 'py-(--py)', 'slot'],
+      ['Padding', 'px-(--px)', 'slot'],
+      ['Other', '[--px:calc(var(--py)_+_--spacing(1))]', 'slot'],
+      ['Other', 'supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)]', 'slot'],
+      ['Other', 'disabled:cursor-not-allowed', 'slot'],
+      ['Other', 'aria-disabled:cursor-not-allowed', 'slot'],
+      ['Other', 'disabled:opacity-75', 'slot'],
+      ['Other', 'aria-disabled:opacity-75', 'slot'],
+      ['Motion', 'transition-colors', 'slot'],
+      ['Other', '[--py:--spacing(1.5)]', 'variant:size=md'],
+      ['Other', '[--ui-control-icon-size:--spacing(5)]', 'variant:size=md'],
+      ['Text size', 'text-sm', 'variant:size=md'],
+      ['Gap', 'gap-1.5', 'variant:size=md'],
+      ['Text', 'text-inverted', 'compound:0'],
+      ['Fill', 'bg-primary', 'compound:0'],
+      ['Hover', 'hover:bg-primary/75', 'compound:0'],
+      ['Other', 'active:bg-primary/75', 'compound:0'],
+      ['Other', 'disabled:bg-primary', 'compound:0'],
+      ['Other', 'aria-disabled:bg-primary', 'compound:0'],
+      ['Other', 'outline-primary/25', 'compound:0'],
+      ['Focus', 'focus-visible:outline-3', 'compound:0']
+    ])
+    expect(rows.every(row => row.part === 'base')).toBe(true)
+  })
+
+  it('drops a class a narrower rule overrides and keeps the winner with its source', () => {
+    const classes = resolvePart(theme, 'base', { size: 'md', variant: 'solid', color: 'primary', square: true })
+
+    expect(classes).not.toContainEqual(expect.objectContaining({ class: '[--px:calc(var(--py)_+_--spacing(1))]' }))
+    expect(classes).toContainEqual({ label: 'Other', class: '[--px:var(--py)]', source: 'compound:42', part: 'base' })
+  })
+
+  it('reads a per-slot variant value for its part only', () => {
+    expect(resolvePart(theme, 'trailingIcon', { block: true }).filter(row => row.source !== 'slot')).toEqual([
+      { label: 'Inset', class: 'ms-auto', source: 'variant:block=true', part: 'trailingIcon' }
+    ])
+    expect(resolvePart(theme, 'label', { block: true })).toEqual([
+      { label: 'Other', class: 'truncate', source: 'slot', part: 'label' }
+    ])
+  })
+
+  it('falls back to defaultVariants for keys the combination leaves out', () => {
+    expect(resolvePart(theme, 'base', {})).toEqual(resolvePart(theme, 'base', { size: 'md', variant: 'solid', color: 'primary' }))
+  })
+
+  it('matches boolean compound variants against boolean props', () => {
+    expect(resolvePart(theme, 'leadingIcon', { loading: true, leading: true }).at(-1)).toEqual(
+      { label: 'Motion', class: 'animate-spin', source: 'compound:43', part: 'leadingIcon' }
+    )
+    expect(resolvePart(theme, 'leadingIcon', { loading: true, leading: false }).map(row => row.class)).not.toContain('animate-spin')
+  })
+
+  it('gives every part of every combination the exact classes the component renders', () => {
+    const ui = tv(theme as any)
+    const keys = themeVariantKeys(theme)
+    let combos: PreviewCombo[] = [{}]
+    for (const { key, values } of keys.filter(key => !key.boolean)) {
+      combos = combos.flatMap(combo => [undefined, ...values].map(value => ({ ...combo, [key]: value })))
+    }
+    // Each combination also gets one of the 3^n unset / on / off boolean settings, cycling through all of them
+    const flags = keys.filter(key => key.boolean)
+    combos = combos.map((combo, index) => ({
+      ...combo,
+      ...Object.fromEntries(flags.map((flag, position) => [flag.key, [undefined, true, false][Math.floor(index / 3 ** position) % 3]]))
+    }))
+
+    expect(combos.length).toBe(3 * 8 * 7 * 6)
+    for (const combo of combos) {
+      const slots = ui(combo) as unknown as Record<string, () => string | undefined>
+      for (const part of themeParts(theme)) {
+        expect(resolvePart(theme, part, combo).map(row => row.class).join(' '), `${part} ${JSON.stringify(combo)}`).toBe(slots[part]!() ?? '')
+      }
+    }
+  })
+})
+
+describe('summarizeParts', () => {
+  it('lists every slot with its human name and class count for the combination', () => {
+    expect(summarizeParts(theme, { size: 'md', variant: 'solid', color: 'primary' })).toEqual([
+      { part: 'base', label: 'Base', count: 27 },
+      { part: 'label', label: 'Label', count: 1 },
+      { part: 'leadingIcon', label: 'Leading icon', count: 6 },
+      { part: 'leadingAvatar', label: 'Leading avatar', count: 1 },
+      { part: 'leadingAvatarSize', label: 'Leading avatar size', count: 1 },
+      { part: 'trailingIcon', label: 'Trailing icon', count: 6 }
+    ])
+  })
+})
+
+describe('themeVariantKeys', () => {
+  it('lists each variant key with its values, boolean kind and default', () => {
+    const keys = themeVariantKeys(theme)
+
+    expect(keys.map(key => key.key)).toEqual(['fieldGroup', 'color', 'variant', 'size', 'block', 'square', 'leading', 'trailing', 'loading', 'active'])
+    expect(keys.find(key => key.key === 'color')).toEqual({
+      key: 'color',
+      values: ['primary', 'secondary', 'success', 'info', 'warning', 'error', 'neutral'],
+      boolean: false,
+      default: 'primary'
+    })
+    expect(keys.find(key => key.key === 'fieldGroup')).toEqual({ key: 'fieldGroup', values: ['horizontal', 'vertical'], boolean: false })
+    expect(keys.find(key => key.key === 'active')).toEqual({ key: 'active', values: ['true', 'false'], boolean: true })
+  })
+
+  it('starts the preview at defaultVariants with booleans off', () => {
+    expect(defaultCombo(theme)).toEqual({
+      fieldGroup: undefined,
+      color: 'primary',
+      variant: 'solid',
+      size: 'md',
+      block: false,
+      square: false,
+      leading: false,
+      trailing: false,
+      loading: false,
+      active: false
+    })
+  })
+})
+
+describe('classLabel', () => {
+  it.each([
+    ['bg-primary/10', 'Fill'],
+    ['text-highlighted', 'Text'],
+    ['text-xs', 'Text size'],
+    ['text-2xl', 'Text size'],
+    ['text-center', 'Other'],
+    ['hover:bg-elevated', 'Hover'],
+    ['dark:hover:disabled:bg-transparent', 'Hover'],
+    ['rounded-full', 'Radius'],
+    ['rounded', 'Radius'],
+    ['p-2', 'Padding'],
+    ['px-(--px)', 'Padding'],
+    ['gap-x-2', 'Gap'],
+    ['font-semibold', 'Weight'],
+    ['font-mono', 'Other'],
+    ['focus-visible:ring-2', 'Focus'],
+    ['transition-colors', 'Motion'],
+    ['size-5', 'Size'],
+    ['ms-auto', 'Inset'],
+    ['-me-1', 'Inset'],
+    ['shrink-0', 'Shrink'],
+    ['supports-[height:1lh]:[--x:1px]', 'Other'],
+    ['inline-flex', 'Other'],
+    ['pointer-events-none', 'Other']
+  ])('%s → %s', (cls, label) => {
+    expect(classLabel(cls)).toBe(label)
+  })
+})
+
+describe('findSourceClass', () => {
+  const themeDir = fileURLToPath(new URL('../../../../src/theme/', import.meta.url))
+  const map = buildThemeSourceMap({
+    id: 'button',
+    code: readFileSync(`${themeDir}button.ts`, 'utf8'),
+    evaluated: theme as Record<string, unknown>,
+    modules: { './field-group': fieldGroup, './utils/control-geometry': controlGeometry },
+    themeFiles: readdirSync(themeDir, { recursive: true, encoding: 'utf8' })
+      .filter(file => file.endsWith('.ts'))
+      .map(file => ({ id: file.replaceAll('\\', '/').replace(/\.ts$/, ''), code: readFileSync(themeDir + file, 'utf8') }))
+  })
+  const rows = resolvePart(theme, 'base', { size: 'md', variant: 'solid', color: 'primary' })
+  const row = (cls: string) => rows.find(row => row.class === cls)!
+
+  it('finds a literal class where the theme file writes it', () => {
+    expect(findSourceClass(map, row('font-medium'))).toMatchObject({ kind: 'literal', class: 'font-medium' })
+  })
+
+  it('reports a helper class as locked', () => {
+    expect(findSourceClass(map, row('px-(--px)'))).toMatchObject({ kind: 'locked', helper: 'controlPadding' })
+  })
+
+  it('finds every row of the combination', () => {
+    expect(rows.filter(row => !findSourceClass(map, row))).toEqual([])
+  })
+})
