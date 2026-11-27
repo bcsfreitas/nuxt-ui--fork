@@ -37,6 +37,7 @@
     "oxc-parser": "catalog:",
     "scule": "catalog:",
     "shiki": "catalog:",
+    "tailwind-merge": "catalog:",
     "tailwindcss": "catalog:",
     "vue": "catalog:",
     "zod": "catalog:"
