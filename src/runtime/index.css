@@ -168,7 +168,7 @@
   }
 }
 
-/* Flat candy gradient for buttons, after the "Ask AI" Figma button: diagonal bands of sun, coral and iris with a pale corner */
+/* Flat gradient for buttons, after the "Ask AI" Figma button: diagonal bands of sun, coral and iris with a pale corner */
 /* `mesh` only defines the layers; exactly one paint utility (`mesh-fill`, `mesh-pastel`, `mesh-banded`) draws them, so no two utilities fight over `background-image` */
 /* Each band reads a `--ui-mesh-*` color, so a variant can retint the whole gradient by setting them */
 @utility mesh {
@@ -204,13 +204,14 @@
   --ui-mesh-rose: oklch(from var(--ui-mesh-tint) min(l, 0.6) c calc(h - 30));
   --ui-mesh-base: oklch(from var(--ui-mesh-tint) min(l, 0.62) c h);
   --ui-mesh-deep: oklch(from var(--ui-mesh-tint) min(l, 0.45) c h);
-  --ui-mesh-hint-a: oklch(from var(--ui-mesh-tint) min(l, 0.66) c calc(h + 40) / 0.85);
-  --ui-mesh-hint-b: oklch(from var(--ui-mesh-tint) min(l, 0.6) c calc(h - 40) / 0.85);
+  --ui-mesh-hint-a: oklch(from var(--ui-mesh-tint) min(l, 0.66) c calc(h + var(--ui-mesh-spread, 40)) / var(--ui-mesh-strength, 0.85));
+  --ui-mesh-hint-b: oklch(from var(--ui-mesh-tint) min(l, 0.6) c calc(h - var(--ui-mesh-spread, 40)) / var(--ui-mesh-strength, 0.85));
 }
 
 /* Drifting mesh: the tint as the base with a hint of each neighbouring hue and a deeper pool, after the codefronts oversized-gradient shift */
 /* Each blob has its own size and path, so they move past each other like a mesh instead of sliding as one sheet */
 /* The loop is always attached but paused; hover runs it and leaving pauses it where it is, so it never snaps back */
+/* Tuning: `--ui-mesh-spread` (hue distance of the hints, deg), `--ui-mesh-strength` (hint opacity), `--ui-mesh-travel` (0 to 1, how far blobs move) and `--ui-mesh-duration` */
 @utility mesh-drift {
   background-image:
     radial-gradient(closest-side, var(--ui-mesh-hint-a, #ffc278), transparent),
@@ -220,7 +221,7 @@
   background-size: 90% 220%, 80% 200%, 120% 260%, auto;
   background-repeat: no-repeat;
   background-position: 0% 0%, 100% 100%, 50% 100%, 0 0;
-  animation: mesh-drift 7s ease-in-out infinite alternate paused;
+  animation: mesh-drift var(--ui-mesh-duration, 7s) ease-in-out infinite alternate paused;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
@@ -229,15 +230,15 @@
 
 @keyframes mesh-drift {
   33% {
-    background-position: 60% 20%, 30% 80%, 0% 60%, 0 0;
+    background-position: calc(0% + 60% * var(--ui-mesh-travel, 1)) calc(0% + 20% * var(--ui-mesh-travel, 1)), calc(100% - 70% * var(--ui-mesh-travel, 1)) calc(100% - 20% * var(--ui-mesh-travel, 1)), calc(50% - 50% * var(--ui-mesh-travel, 1)) calc(100% - 40% * var(--ui-mesh-travel, 1)), 0 0;
   }
 
   66% {
-    background-position: 100% 70%, 0% 30%, 90% 40%, 0 0;
+    background-position: calc(0% + 100% * var(--ui-mesh-travel, 1)) calc(0% + 70% * var(--ui-mesh-travel, 1)), calc(100% - 100% * var(--ui-mesh-travel, 1)) calc(100% - 70% * var(--ui-mesh-travel, 1)), calc(50% + 40% * var(--ui-mesh-travel, 1)) calc(100% - 60% * var(--ui-mesh-travel, 1)), 0 0;
   }
 
   100% {
-    background-position: 40% 100%, 70% 0%, 30% 90%, 0 0;
+    background-position: calc(0% + 40% * var(--ui-mesh-travel, 1)) calc(0% + 100% * var(--ui-mesh-travel, 1)), calc(100% - 30% * var(--ui-mesh-travel, 1)) calc(100% - 100% * var(--ui-mesh-travel, 1)), calc(50% - 20% * var(--ui-mesh-travel, 1)) calc(100% - 10% * var(--ui-mesh-travel, 1)), 0 0;
   }
 }
 
