@@ -39,6 +39,34 @@ const scope = computed(() => scopeOf(chips.value, selected.value))
 const options = computed(() => classOptions(props.row.label, props.row.class, { colors: context?.colors.value ?? [] }))
 const swatch = computed(() => ['Radius', 'Fill', 'Text'].includes(props.row.label) ? props.row.label : undefined)
 
+// The row's class as the page renders it: a class built on variables (`rounded-[var(--x)]`) has no value outside the component
+const rendered = ref<{ radius: string, fill: string, text: string }>()
+
+function readRendered() {
+  const element = [...document.querySelectorAll(`[data-copy-element-area] [data-slot="${CSS.escape(props.row.part)}"]`)]
+    .find(element => element.classList.contains(props.row.class))
+  if (!element) {
+    rendered.value = undefined
+    return
+  }
+  const style = getComputedStyle(element)
+  rendered.value = { radius: style.borderTopLeftRadius, fill: style.backgroundColor, text: style.color }
+}
+
+function currentStyle(cls: string) {
+  if (cls !== props.row.class || !rendered.value) {
+    return
+  }
+  return swatch.value === 'Radius' ? { borderRadius: rendered.value.radius } : swatch.value === 'Fill' ? { backgroundColor: rendered.value.fill } : { color: rendered.value.text }
+}
+
+function valueOf(cls: string) {
+  if (cls === props.row.class && swatch.value === 'Radius' && rendered.value) {
+    return `${Math.round(Number.parseFloat(rendered.value.radius))}px`
+  }
+  return optionOf(cls)?.value
+}
+
 const visible = computed(() => filterClassOptions(options.value, query.value))
 const optionOf = (cls: string): ClassOption | undefined => visible.value.find(option => option.class === cls)
 const groups = computed<CommandPaletteGroup<OptionItem>[]>(() => [{
@@ -86,6 +114,7 @@ watch(open, (value) => {
   skipped.value = []
   previewing.value = false
   if (value && swatch.value) {
+    readRendered()
     context?.preview.prepare(options.value.map(option => option.class))
   }
 })
@@ -116,22 +145,25 @@ onBeforeUnmount(() => context?.preview.clear())
               v-if="swatch === 'Radius'"
               class="h-3 w-5 shrink-0 bg-primary"
               :class="item.label"
+              :style="currentStyle(item.label)"
             />
             <span
               v-else-if="swatch === 'Fill'"
               class="h-3 w-5 shrink-0 rounded-sm ring ring-default"
               :class="item.label"
+              :style="currentStyle(item.label)"
             />
             <span
               v-else
-              class="w-5 shrink-0 text-center text-xs font-semibold"
-              :class="item.label"
+              class="w-5 shrink-0 rounded-sm text-center text-xs font-semibold"
+              :class="[item.label === 'text-inverted' ? 'bg-inverted' : 'bg-elevated', item.label]"
+              :style="currentStyle(item.label)"
             >Aa</span>
           </template>
 
           <template #item-trailing="{ item }">
             <span v-if="optionOf(item.label)?.typed" class="text-xs text-muted">Custom</span>
-            <span v-else-if="optionOf(item.label)?.value" class="text-xs text-muted">{{ optionOf(item.label)?.value }}</span>
+            <span v-else-if="valueOf(item.label)" class="text-xs text-muted">{{ valueOf(item.label) }}</span>
           </template>
 
           <template #footer>
