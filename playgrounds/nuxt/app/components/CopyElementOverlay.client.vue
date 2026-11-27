@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useClipboard, useEventListener } from '@vueuse/core'
-import { useColorMode, useRoute } from '#imports'
+import { useColorMode, useRoute, useState } from '#imports'
 import { serializeElementForPaper } from '../utils/paper-serialize'
 
 interface Instance {
@@ -23,7 +23,9 @@ const colorMode = useColorMode()
 const toast = useToast()
 const { copy } = useClipboard({ legacy: true })
 
-const active = computed(() => route.path.startsWith('/components/'))
+// Steps aside while the Design tab picks a part on the page
+const picking = useState('design-tab-picking', () => false)
+const active = computed(() => !picking.value && route.path.startsWith('/components/'))
 const target = shallowRef<Target>()
 const rect = ref<DOMRect>()
 const button = useTemplateRef<{ $el: HTMLElement }>('button')

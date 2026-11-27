@@ -6,14 +6,14 @@ import type { InspectableTheme, SourceMapLike } from '../utils/theme-inspect'
 // The evaluated themes the page imports as `#build/ui/<slug>`, nested ones (`content/content-navigation`) included
 const themes = import.meta.glob<string>('#build/ui/**/*.ts', { query: '?url', import: 'default', eager: true })
 
-// The first load shares the page's instance; later ones add `?t=` to get the module as updated by HMR
-async function loadTheme(slug: string, load: number) {
+/** The evaluated theme `#build/ui/<slug>`; `fresh` adds `?t=` to get the module as updated by HMR instead of the page's first instance */
+export async function loadTheme(slug: string, fresh = false) {
   const suffix = `/ui/${slug}.ts`
   const url = Object.entries(themes).find(([id]) => id.endsWith(suffix))?.[1]
   if (!url) {
     return
   }
-  const module = await import(/* @vite-ignore */ load > 1 ? `${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}` : url)
+  const module = await import(/* @vite-ignore */ fresh ? `${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}` : url)
   return module.default as InspectableTheme
 }
 
@@ -46,7 +46,7 @@ export function useInspectedTheme(target: MaybeRefOrGetter<DesignTarget | undefi
     }
 
     const [loaded, located] = await Promise.all([
-      loadTheme(slug, current).catch(() => undefined),
+      loadTheme(slug, current > 1).catch(() => undefined),
       fetch(`/api/theme-map?route=${encodeURIComponent(`/components/${slug}`)}`)
         .then(response => response.ok ? response.json() as Promise<SourceMapLike> : undefined)
         .catch(() => undefined)
