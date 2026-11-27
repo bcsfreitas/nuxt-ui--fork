@@ -20,10 +20,12 @@ export interface ClassPreviewRequest {
 export interface ClassPreview {
   /** Compiles the classes once and adds their CSS to the page (option swatches, previews) */
   prepare: (classes: string[]) => Promise<void>
-  /** Swaps the class on the page; replaces the previous preview */
+  /** Swaps the class on the page, over the pinned ones; replaces the previous `show` */
   show: (request: ClassPreviewRequest) => Promise<void>
-  /** Puts the page's classes back */
+  /** Puts back what `show` swapped; the pinned swaps stay */
   clear: () => void
+  /** Keeps these swaps on the page, in order, until the next `pin` (the applied but unsaved edits); `[]` removes them */
+  pin: (requests: ClassPreviewRequest[]) => Promise<void>
 }
 
 export interface ClassPreviewOptions {
@@ -60,16 +62,31 @@ function rootElement(instance: Instance) {
   return Array.isArray(children) ? children.map(child => (child as { el?: unknown })?.el).find(child => child instanceof Element) : undefined
 }
 
+function isPageMutation(record: MutationRecord) {
+  const target = record.target as Element
+  if (target.closest?.(AREA_SELECTOR)) {
+    return true
+  }
+  return Array.from(record.addedNodes).some(node => node instanceof Element && (node.matches(AREA_SELECTOR) || !!node.querySelector(AREA_SELECTOR)))
+}
+
 /**
- * Live preview of a class on the page: the class is compiled through `POST /api/paper-css`, its CSS added once,
+ * Live preview of classes on the page: each class is compiled through `POST /api/paper-css`, its CSS added once,
  * and the elements of the part (`[data-slot=<part>]`) of every target instance whose combination the scope covers
- * get the new class. Nothing is written; `clear` restores the page.
+ * get the new class. Two layers: the pinned swaps (applied edits), then the one `show` swap (the highlighted option).
+ * They are put back on again when Vue re-renders an element or mounts a new instance. Nothing is written; `clear`,
+ * `pin([])` and disposing the scope restore the page.
  */
 export function createClassPreview(options: ClassPreviewOptions): ClassPreview {
   const compiled = new Map<string, Promise<void>>()
   let style: HTMLStyleElement | undefined
-  let swapped: Array<{ element: Element, original: string | null, applied: string }> = []
-  let request = 0
+  // The page's own class of each swapped element, and the class the preview put there
+  const swapped = new Map<Element, { original: string | null, applied: string }>()
+  let pinned: ClassPreviewRequest[] = []
+  let shown: ClassPreviewRequest | undefined
+  let showRequest = 0
+  let pinRequest = 0
+  let observer: MutationObserver | undefined
 
   function append(css: string) {
     style ??= Object.assign(document.createElement('style'), { id: 'design-tab-preview' })
@@ -90,21 +107,6 @@ export function createClassPreview(options: ClassPreviewOptions): ClassPreview {
       missing.forEach(cls => compiled.set(cls, batch))
     }
     return Promise.all(unique.map(cls => compiled.get(cls))).then(() => {})
-  }
-
-  function restore() {
-    for (const { element, original, applied } of swapped) {
-      // A re-render since the swap already set the class Vue wants
-      if (element.getAttribute('class') !== applied) {
-        continue
-      }
-      if (original === null) {
-        element.removeAttribute('class')
-      } else {
-        element.setAttribute('class', original)
-      }
-    }
-    swapped = []
   }
 
   function covered({ part, scope }: ClassPreviewRequest) {
@@ -130,36 +132,114 @@ export function createClassPreview(options: ClassPreviewOptions): ClassPreview {
     return elements
   }
 
+  // Vue sets the class it wants when it re-renders an element: put the preview back over it
+  function observe(on: boolean) {
+    if (!on) {
+      observer?.disconnect()
+      observer = undefined
+      return
+    }
+    if (!observer && typeof MutationObserver !== 'undefined') {
+      observer = new MutationObserver((records) => {
+        if (records.some(isPageMutation)) {
+          render()
+        }
+      })
+      observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] })
+    }
+  }
+
+  // The class of the element without the preview: Vue's own class when it re-rendered the element since the swap
+  function baseOf(element: Element) {
+    const entry = swapped.get(element)
+    const current = element.getAttribute('class')
+    return entry && current === entry.applied ? entry.original : current
+  }
+
+  function write(element: Element, value: string | null) {
+    if (element.getAttribute('class') === value) {
+      return
+    }
+    if (value === null) {
+      element.removeAttribute('class')
+    } else {
+      element.setAttribute('class', value)
+    }
+  }
+
+  // Computes the class of every covered element from the page's own class, then writes only what differs, so a render
+  // that changes nothing touches nothing (the observer never feeds itself)
+  function render() {
+    const layers = shown ? [...pinned, shown] : pinned
+    const merge = toValue(options.merge)
+    const next = new Map<Element, { original: string | null, applied: string }>()
+    for (const layer of layers) {
+      for (const element of covered(layer)) {
+        const original = next.get(element)?.original ?? baseOf(element)
+        const from = next.get(element)?.applied ?? original ?? ''
+        next.set(element, { original, applied: previewClassName(from, layer.from, layer.to, merge) })
+      }
+    }
+    for (const element of swapped.keys()) {
+      if (!next.has(element)) {
+        write(element, baseOf(element))
+      }
+    }
+    for (const [element, { applied }] of next) {
+      write(element, applied)
+    }
+    swapped.clear()
+    next.forEach((entry, element) => swapped.set(element, entry))
+    observe(layers.length > 0)
+    observer?.takeRecords()
+  }
+
+  const changes = (request: ClassPreviewRequest) => !!request.to && request.to !== request.from
+
   async function show(preview: ClassPreviewRequest) {
-    const current = ++request
-    restore()
-    if (!preview.to || preview.to === preview.from) {
+    const current = ++showRequest
+    if (!changes(preview)) {
+      shown = undefined
+      render()
       return
     }
     await prepare([preview.to])
-    if (current !== request) {
+    if (current !== showRequest) {
       return
     }
-    const merge = toValue(options.merge)
-    for (const element of covered(preview)) {
-      const original = element.getAttribute('class')
-      const applied = previewClassName(original ?? '', preview.from, preview.to, merge)
-      element.setAttribute('class', applied)
-      swapped.push({ element, original, applied })
-    }
+    shown = preview
+    render()
   }
 
   function clear() {
-    request++
-    restore()
+    showRequest++
+    shown = undefined
+    render()
+  }
+
+  async function pin(requests: ClassPreviewRequest[]) {
+    const current = ++pinRequest
+    const next = requests.filter(changes)
+    if (next.length) {
+      await prepare(next.map(request => request.to))
+      if (current !== pinRequest) {
+        return
+      }
+    }
+    pinned = next
+    render()
   }
 
   onScopeDispose(() => {
-    clear()
+    showRequest++
+    pinRequest++
+    shown = undefined
+    pinned = []
+    render()
     style?.remove()
   })
 
-  return { prepare, show, clear }
+  return { prepare, show, clear, pin }
 }
 
 /** What the class popover needs from the Design tab */

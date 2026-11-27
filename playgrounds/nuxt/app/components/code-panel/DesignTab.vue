@@ -2,7 +2,8 @@
 import { useAppConfig } from '#imports'
 import { useDesignTarget } from '../../composables/useDesignTarget'
 import { useInspectedTheme } from '../../composables/useInspectedTheme'
-import { useThemeEdit } from '../../composables/useThemeEdit'
+import { provideThemeEdit, useThemeEdit } from '../../composables/useThemeEdit'
+import type { ThemeEdit, ThemeEditRequest } from '../../composables/useThemeEdit'
 import { createClassPreview, provideClassPopover } from '../../composables/useClassPopover'
 import { scopeChips } from '../../utils/class-preview'
 import { createMerge, partLabel, previewCombo, resolvePart, summarizeParts, themeParts, themeVariantKeys } from '../../utils/theme-inspect'
@@ -64,11 +65,30 @@ const parts = computed(() => theme.value ? summarizeParts(theme.value, preview.v
 const rows = computed(() => theme.value ? resolvePart(theme.value, part.value, preview.value, merge.value) : [])
 
 // For the class popover: Applies to chips, the colors of the Fill / Text lists, live preview on the page
+const classPreview = createClassPreview({ theme, name: () => target.value?.name, merge })
 provideClassPopover({
   chips: computed(() => scopeChips(keys.value, preview.value)),
   colors: computed(() => Object.keys(appConfig.ui?.colors ?? {})),
-  preview: createClassPreview({ theme, name: () => target.value?.name, merge })
+  preview: classPreview
 })
+
+// The page renders the saved theme: the applied but unsaved edits stay previewed on it until Save, Revert or a route change
+const pinned = (edits: ThemeEditRequest[]) => edits.map(({ part, from, to, scope }) => ({ part, from, to, scope: scope as Record<string, string> }))
+watch(() => themeEdit?.edits.value ?? [], edits => classPreview.pin(pinned(edits)), { immediate: true })
+// An applied option stays on the page while the edit request runs, instead of flashing back to the saved class
+if (themeEdit) {
+  provideThemeEdit({
+    ...themeEdit,
+    applyEdit: async (edit) => {
+      classPreview.pin(pinned([...themeEdit.edits.value, edit]))
+      const result = await themeEdit.applyEdit(edit)
+      if (!result) {
+        classPreview.pin(pinned(themeEdit.edits.value))
+      }
+      return result
+    }
+  } satisfies ThemeEdit)
+}
 
 const count = computed(() => themeEdit?.count.value ?? 0)
 const isEdited = (slot: string, cls: string) => themeEdit?.isEdited(slot, cls) ?? false
