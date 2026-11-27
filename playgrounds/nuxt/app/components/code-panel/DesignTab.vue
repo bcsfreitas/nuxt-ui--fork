@@ -2,7 +2,8 @@
 import { useAppConfig } from '#imports'
 import { useDesignTarget } from '../../composables/useDesignTarget'
 import { useInspectedTheme } from '../../composables/useInspectedTheme'
-import { useThemeEdit } from '../../composables/useThemeEdit'
+import { provideThemeEdit, useThemeEdit } from '../../composables/useThemeEdit'
+import type { ThemeEdit, ThemeEditRequest } from '../../composables/useThemeEdit'
 import { createClassPreview, provideClassPopover } from '../../composables/useClassPopover'
 import { scopeChips } from '../../utils/class-preview'
 import { createMerge, partLabel, previewCombo, resolvePart, summarizeParts, themeParts, themeVariantKeys } from '../../utils/theme-inspect'
@@ -33,7 +34,14 @@ const part = defineModel<string>('part', { default: 'base' })
 const preview = defineModel<PreviewCombo>('preview', { default: () => ({}) })
 
 const target = useDesignTarget()
-const { theme, map } = useInspectedTheme(target, () => props.saved)
+// Provided by CodePanel over the Theme buffer
+const themeEdit = useThemeEdit()
+// Rows, source map, options and warnings follow the unsaved buffer; `path` tells when CodePanel holds this component's file
+const { theme, map } = useInspectedTheme({
+  target,
+  buffer: () => themeEdit && props.path && props.path === target.value?.themePath ? themeEdit.buffer.value : undefined,
+  saved: () => props.saved
+})
 const appConfig = useAppConfig() as { ui?: { colors?: Record<string, string>, tv?: { twMergeConfig?: Record<string, any> } } }
 // The tailwind-merge config the components use (the module's `getDefaultConfig().tv` merged into app.config)
 const merge = computed(() => createMerge(appConfig.ui?.tv?.twMergeConfig))
@@ -57,21 +65,42 @@ const parts = computed(() => theme.value ? summarizeParts(theme.value, preview.v
 const rows = computed(() => theme.value ? resolvePart(theme.value, part.value, preview.value, merge.value) : [])
 
 // For the class popover: Applies to chips, the colors of the Fill / Text lists, live preview on the page
+const classPreview = createClassPreview({ theme, name: () => target.value?.name, merge })
 provideClassPopover({
   chips: computed(() => scopeChips(keys.value, preview.value)),
   colors: computed(() => Object.keys(appConfig.ui?.colors ?? {})),
-  preview: createClassPreview({ theme, name: () => target.value?.name, merge })
+  preview: classPreview
 })
 
-// Provided by CodePanel over the Theme buffer; rows show the saved theme until Save, so a dot marks the class edited away
-const themeEdit = useThemeEdit()
+// The page renders the saved theme: the applied but unsaved edits stay previewed on it until Save, Revert or a route change
+const pinned = (edits: ThemeEditRequest[]) => edits.map(({ part, from, to, scope }) => ({ part, from, to, scope: scope as Record<string, string> }))
+watch(() => themeEdit?.edits.value ?? [], edits => classPreview.pin(pinned(edits)), { immediate: true })
+// An applied option stays on the page while the edit request runs, instead of flashing back to the saved class
+if (themeEdit) {
+  provideThemeEdit({
+    ...themeEdit,
+    applyEdit: async (edit) => {
+      classPreview.pin(pinned([...themeEdit.edits.value, edit]))
+      const result = await themeEdit.applyEdit(edit)
+      if (!result) {
+        classPreview.pin(pinned(themeEdit.edits.value))
+      }
+      return result
+    }
+  } satisfies ThemeEdit)
+}
+
 const count = computed(() => themeEdit?.count.value ?? 0)
 const isEdited = (slot: string, cls: string) => themeEdit?.isEdited(slot, cls) ?? false
-// Classes changed per part (a class edited twice counts once)
+// Classes changed per part: a class edited twice counts once, also when the second edit starts from the first one's class
 const changed = computed(() => {
   const classes: Record<string, Set<string>> = {}
+  const origins = new Map<string, string>()
   for (const edit of themeEdit?.edits.value ?? []) {
-    (classes[edit.part] ??= new Set()).add(edit.from)
+    const origin = origins.get(`${edit.part} ${edit.from}`) ?? edit.from
+    origins.set(`${edit.part} ${edit.to}`, origin)
+    classes[edit.part] ??= new Set()
+    classes[edit.part]!.add(origin)
   }
   return Object.fromEntries(Object.entries(classes).map(([part, set]) => [part, set.size]))
 })

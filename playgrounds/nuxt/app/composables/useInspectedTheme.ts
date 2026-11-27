@@ -1,6 +1,6 @@
-import { onScopeDispose, ref, shallowRef, toValue, watch } from 'vue'
-import type { MaybeRefOrGetter } from 'vue'
-import type { DesignTarget } from '../utils/design-target'
+import { onScopeDispose, ref } from 'vue'
+import { createInspectedTheme } from '../utils/inspected-theme'
+import type { InspectedTheme, InspectedThemeOptions } from '../utils/inspected-theme'
 import type { InspectableTheme, SourceMapLike } from '../utils/theme-inspect'
 
 // The evaluated themes the page imports as `#build/ui/<slug>`, nested ones (`content/content-navigation`) included
@@ -17,15 +17,20 @@ export async function loadTheme(slug: string, fresh = false) {
   return module.default as InspectableTheme
 }
 
-/**
- * The evaluated theme of the Design tab's component and its source map (`GET /api/theme-map`).
- * Both reload when `version` changes (the saved theme text) and after an HMR update of a theme file.
- */
-export function useInspectedTheme(target: MaybeRefOrGetter<DesignTarget | undefined>, version: MaybeRefOrGetter<string>) {
-  const theme = shallowRef<InspectableTheme>()
-  const map = shallowRef<SourceMapLike>()
+/** The theme as built for the page (`#build/ui/<slug>`) and its source map (`GET /api/theme-map`) */
+export async function loadBuiltTheme(slug: string, fresh: boolean): Promise<InspectedTheme> {
+  const [theme, map] = await Promise.all([
+    loadTheme(slug, fresh).catch(() => undefined),
+    fetch(`/api/theme-map?route=${encodeURIComponent(`/components/${slug}`)}`)
+      .then(response => response.ok ? response.json() as Promise<SourceMapLike> : undefined)
+      .catch(() => undefined)
+  ])
+  return { theme, map }
+}
+
+/** `createInspectedTheme` for the Design tab, also reloading after a Vite HMR update of `src/theme/*` or `.nuxt/ui/*` */
+export function useInspectedTheme(options: Omit<InspectedThemeOptions, 'updates' | 'loadBuilt'>) {
   const updates = ref(0)
-  let request = 0
 
   if (import.meta.hot) {
     const onUpdate = (payload: { updates: Array<{ path: string }> }) => {
@@ -37,25 +42,5 @@ export function useInspectedTheme(target: MaybeRefOrGetter<DesignTarget | undefi
     onScopeDispose(() => import.meta.hot?.off('vite:afterUpdate', onUpdate))
   }
 
-  watch(() => [toValue(target)?.slug, toValue(version), updates.value] as const, async ([slug]) => {
-    const current = ++request
-    if (!slug) {
-      theme.value = undefined
-      map.value = undefined
-      return
-    }
-
-    const [loaded, located] = await Promise.all([
-      loadTheme(slug, current > 1).catch(() => undefined),
-      fetch(`/api/theme-map?route=${encodeURIComponent(`/components/${slug}`)}`)
-        .then(response => response.ok ? response.json() as Promise<SourceMapLike> : undefined)
-        .catch(() => undefined)
-    ])
-    if (current === request) {
-      theme.value = loaded
-      map.value = located
-    }
-  }, { immediate: true })
-
-  return { theme, map }
+  return createInspectedTheme({ ...options, updates, loadBuilt: loadBuiltTheme })
 }

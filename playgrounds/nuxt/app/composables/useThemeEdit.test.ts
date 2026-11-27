@@ -129,6 +129,65 @@ describe('createThemeEdit', () => {
     expect(edit.count.value).toBe(1)
   })
 
+  it('does not bring a saved edit back after a manual edit', async () => {
+    const { code, file, edit } = setup(swap)
+
+    await edit.applyEdit(radius)
+    file.value = code.value
+    code.value = `${code.value}// typed in the Code tab\n`
+
+    expect(edit.edits.value).toEqual([])
+    expect(edit.count.value).toBe(1)
+    expect(edit.isEdited('base', 'rounded-md')).toBe(false)
+  })
+
+  it('does not bring a reverted edit back after a manual edit', async () => {
+    const { code, file, edit } = setup(swap)
+
+    await edit.applyEdit(radius)
+    code.value = file.value
+    code.value = `${code.value}// typed in the Code tab\n`
+
+    expect(edit.edits.value).toEqual([])
+    expect(edit.count.value).toBe(1)
+    expect(edit.isEdited('base', 'rounded-full')).toBe(false)
+  })
+
+  it('forgets the edits when the saved file or the route changes', async () => {
+    const code = ref(saved)
+    const file = ref(saved)
+    const route = ref('/components/button')
+    const edit = createThemeEdit({ code, saved: () => file.value, route: () => route.value, request: async body => swap(body) })
+
+    await edit.applyEdit(radius)
+    file.value = `${saved}// saved elsewhere\n`
+    expect(edit.edits.value).toEqual([])
+
+    await edit.applyEdit({ ...radius, from: 'rounded-full', to: 'rounded-none' })
+    expect(edit.edits.value).toHaveLength(1)
+    route.value = '/components/badge'
+    expect(edit.edits.value).toEqual([])
+  })
+
+  it('does not log an edit that brings the buffer back to the saved file', async () => {
+    const { code, file, edit } = setup(body => ({ ...swap(body), content: file.value }))
+
+    code.value = `${saved}// typed\n`
+    await edit.applyEdit(radius)
+    code.value = `${code.value}// typed again\n`
+
+    expect(edit.edits.value).toEqual([])
+  })
+
+  it('exposes the buffer and whether it differs from the saved file', () => {
+    const { code, edit } = setup(swap)
+
+    expect(edit.dirty.value).toBe(false)
+    code.value = `${saved}// typed\n`
+    expect(edit.dirty.value).toBe(true)
+    expect(edit.buffer.value).toBe(code.value)
+  })
+
   it('counts an edit typed in the Code tab as one change', () => {
     const { code, edit } = setup(swap)
 
