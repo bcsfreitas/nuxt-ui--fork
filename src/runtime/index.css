@@ -193,12 +193,12 @@
 }
 
 /* Derives the bands from one tint with neighbouring hues, so each semantic color keeps its identity (error stays red) */
-/* The deepest band is clamped dark enough for white text; the warm bands sit lighter and slightly toward yellow, as in the Figma palette */
+/* The deepest band is clamped dark enough for white text; the light bands step up the hue wheel, as the Figma palette does from its blue toward yellow */
 @utility mesh-tint-from-color {
   --ui-mesh-iris: oklch(from var(--ui-mesh-tint) min(l, 0.6) c h);
-  --ui-mesh-coral: oklch(from var(--ui-mesh-tint) 0.68 c calc(h - 20));
-  --ui-mesh-sun: oklch(from var(--ui-mesh-tint) 0.8 calc(c * 0.85) calc(h - 45));
-  --ui-mesh-rose: oklch(from var(--ui-mesh-tint) 0.8 calc(c * 0.6) calc(h + 30));
+  --ui-mesh-coral: oklch(from var(--ui-mesh-tint) 0.68 c calc(h + 20));
+  --ui-mesh-sun: oklch(from var(--ui-mesh-tint) 0.8 calc(c * 0.85) calc(h + 45));
+  --ui-mesh-rose: oklch(from var(--ui-mesh-tint) 0.8 calc(c * 0.6) calc(h - 30));
   --ui-mesh-mist: oklch(from var(--ui-mesh-tint) 0.93 0.03 h);
 }
 
