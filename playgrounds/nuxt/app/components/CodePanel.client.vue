@@ -5,6 +5,8 @@ import { createHighlighter } from 'shiki'
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript'
 import { useEventListener } from '@vueuse/core'
 import DesignTab from './code-panel/DesignTab.vue'
+import { useDesignTarget } from '../composables/useDesignTarget'
+import { createThemeEdit, provideThemeEdit } from '../composables/useThemeEdit'
 import type { PreviewCombo } from '../utils/theme-inspect'
 
 type PanelMode = 'design' | 'code'
@@ -50,6 +52,15 @@ const picking = useState('design-tab-picking', () => false)
 const part = ref('base')
 const preview = ref<PreviewCombo>({})
 const scroller = useTemplateRef<HTMLElement>('scroller')
+const designTarget = useDesignTarget()
+
+// The Design tab's edit log lives here so it survives a Design → Code → Design trip
+provideThemeEdit(createThemeEdit({
+  code: toRef(files.theme, 'code'),
+  saved: () => files.theme.saved,
+  route: () => designTarget.value && `/components/${designTarget.value.slug}`,
+  onError: message => toast.add({ title: 'Could not apply the change', description: message, color: 'error' })
+}))
 
 const isHome = computed(() => route.path === '/')
 const active = computed(() => isHome.value ? home : files[tab.value])
@@ -324,7 +335,6 @@ onBeforeUnmount(() => {
     <template #body>
       <DesignTab
         v-if="mode === 'design'"
-        v-model:code="files.theme.code"
         v-model:picking="picking"
         v-model:part="part"
         v-model:preview="preview"
