@@ -2,7 +2,7 @@
 import { useAppConfig } from '#imports'
 import { useDesignTarget } from '../../composables/useDesignTarget'
 import { useInspectedTheme } from '../../composables/useInspectedTheme'
-import { createThemeEdit, provideThemeEdit } from '../../composables/useThemeEdit'
+import { useThemeEdit } from '../../composables/useThemeEdit'
 import { createMerge, partLabel, previewCombo, resolvePart, summarizeParts, themeParts, themeVariantKeys } from '../../utils/theme-inspect'
 import type { PreviewCombo } from '../../utils/theme-inspect'
 import PartsList from './PartsList.vue'
@@ -24,8 +24,6 @@ const emit = defineEmits<{
   'revert': []
 }>()
 
-/** Theme file buffer, shared with the Code tab's Theme file */
-const code = defineModel<string>('code', { required: true })
 const picking = defineModel<boolean>('picking', { default: false })
 /** Selected part (theme slot); bind it to select a part from outside */
 const part = defineModel<string>('part', { default: 'base' })
@@ -56,14 +54,18 @@ const keys = computed(() => theme.value ? themeVariantKeys(theme.value) : [])
 const parts = computed(() => theme.value ? summarizeParts(theme.value, preview.value, merge.value) : [])
 const rows = computed(() => theme.value ? resolvePart(theme.value, part.value, preview.value, merge.value) : [])
 
-const toast = useToast()
-// `applyEdit` for the class rows and popover; rows show the saved theme until Save, so a dot marks the class edited away
-const { count, isEdited } = provideThemeEdit(createThemeEdit({
-  code,
-  saved: () => props.saved,
-  route: () => target.value && `/components/${target.value.slug}`,
-  onError: message => toast.add({ title: 'Could not apply the change', description: message, color: 'error' })
-}))
+// Provided by CodePanel over the Theme buffer; rows show the saved theme until Save, so a dot marks the class edited away
+const themeEdit = useThemeEdit()
+const count = computed(() => themeEdit?.count.value ?? 0)
+const isEdited = (slot: string, cls: string) => themeEdit?.isEdited(slot, cls) ?? false
+// Classes changed per part (a class edited twice counts once)
+const changed = computed(() => {
+  const classes: Record<string, Set<string>> = {}
+  for (const edit of themeEdit?.edits.value ?? []) {
+    (classes[edit.part] ??= new Set()).add(edit.from)
+  }
+  return Object.fromEntries(Object.entries(classes).map(([part, set]) => [part, set.size]))
+})
 </script>
 
 <template>
@@ -108,7 +110,7 @@ const { count, isEdited } = provideThemeEdit(createThemeEdit({
     </div>
 
     <div v-if="theme" class="flex flex-1 flex-col overflow-y-auto">
-      <PartsList v-model="part" :parts="parts" />
+      <PartsList v-model="part" :parts="parts" :changed="changed" />
       <PreviewControls v-model="preview" :keys="keys" />
       <ClassList
         :label="partLabel(part)"
