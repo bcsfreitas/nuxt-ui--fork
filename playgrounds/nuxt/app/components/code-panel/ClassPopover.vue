@@ -73,6 +73,9 @@ function valueOf(cls: string) {
   return optionOf(cls)?.value
 }
 
+// A variable, not a literal: the input forwards `aria-label` to the field, which `InputProps` does not list
+const searchInput = { 'variant': 'none' as const, 'aria-label': 'Search classes' }
+
 const visible = computed(() => filterClassOptions(options.value, query.value))
 const optionOf = (cls: string): ClassOption | undefined => visible.value.find(option => option.class === cls)
 const groups = computed<CommandPaletteGroup<OptionItem>[]>(() => [{
@@ -147,7 +150,7 @@ onBeforeUnmount(() => context?.preview.clear())
           value-key="label"
           :fuse="{ resultLimit: 100 }"
           placeholder="Search or type a class…"
-          :input="{ 'aria-label': 'Search classes' }"
+          :input="searchInput"
           size="sm"
           :ui="{ content: 'max-h-64 [scrollbar-width:thin]', item: 'py-1', itemLabel: 'font-mono text-xs' }"
           @highlight="onHighlight"

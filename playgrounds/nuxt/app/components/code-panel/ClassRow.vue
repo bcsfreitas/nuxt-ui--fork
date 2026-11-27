@@ -88,7 +88,7 @@ defineExpose({ locked })
       :data-kind="sourceClass?.kind"
     >
       <span class="w-20 shrink-0 text-sm text-muted">{{ row.label }}</span>
-      <span class="min-w-0 flex-1 wrap-break-word font-mono text-xs text-highlighted"><template v-for="(piece, index) in pieces" :key="index">{{ piece }}<wbr></template></span>
+      <span class="min-w-0 flex-1 wrap-break-word font-mono text-xs" :class="edited ? 'font-semibold text-highlighted' : 'text-default'"><template v-for="(piece, index) in pieces" :key="index">{{ piece }}<wbr></template></span>
       <slot name="badge" />
       <span class="flex size-3.5 shrink-0 items-center justify-center">
         <template v-if="edited">
