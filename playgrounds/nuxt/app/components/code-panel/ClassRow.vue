@@ -53,7 +53,7 @@ defineExpose({ locked })
       <span class="w-20 shrink-0 text-sm text-muted">{{ row.label }}</span>
       <span class="min-w-0 flex-1 break-all font-mono text-xs text-toned">{{ row.class }}</span>
       <slot name="badge" />
-      <span role="img" aria-label="Locked" class="flex shrink-0">
+      <span role="img" aria-label="Locked" class="flex size-3.5 shrink-0">
         <UIcon name="i-lucide-lock" class="size-3.5 text-dimmed" />
       </span>
       <span :id="hintId" class="sr-only">{{ lock.sharedWith.length ? `Shared with ${lock.sharedWith.join(', ')}. ` : '' }}Opens in Code</span>
@@ -85,10 +85,12 @@ defineExpose({ locked })
       <span class="w-20 shrink-0 text-sm text-muted">{{ row.label }}</span>
       <span class="min-w-0 flex-1 break-all font-mono text-xs text-highlighted">{{ row.class }}</span>
       <slot name="badge" />
-      <template v-if="edited">
-        <span class="size-1.5 shrink-0 rounded-full bg-warning" aria-hidden="true" />
-        <span class="sr-only">Unsaved change</span>
-      </template>
+      <span class="flex size-3.5 shrink-0 items-center justify-center">
+        <template v-if="edited">
+          <span class="size-1.5 rounded-full bg-warning" aria-hidden="true" />
+          <span class="sr-only">Unsaved change</span>
+        </template>
+      </span>
     </button>
 
     <template v-if="$slots.warning" #warning="slotProps">
