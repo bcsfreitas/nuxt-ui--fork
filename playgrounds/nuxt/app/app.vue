@@ -64,13 +64,13 @@ const { style: backgroundStyle } = usePlaygroundBackground()
       <NuxtPage v-if="route.path.startsWith('/components/sidebar')" />
       <UDashboardPanel
         v-else
-        :id="showCode ? 'preview' : undefined"
+        :id="showCode ? 'page' : undefined"
         :key="showCode ? 'split' : 'full'"
         :resizable="showCode"
-        :default-size="showCode ? 48 : undefined"
+        :default-size="showCode ? 90 : undefined"
         :min-size="24"
         :max-size="90"
-        class="bg-(--playground-bg-light) dark:bg-(--playground-bg-dark)"
+        class="shrink bg-(--playground-bg-light) dark:bg-(--playground-bg-dark)"
         :style="backgroundStyle"
         :ui="{
           body: [

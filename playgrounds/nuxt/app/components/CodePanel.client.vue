@@ -276,7 +276,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <UDashboardPanel id="code" :ui="{ body: 'p-0 sm:p-0 gap-0 sm:gap-0' }">
+  <UDashboardPanel id="code" class="lg:min-w-[max(21.25rem,25vw)]" :ui="{ body: 'p-0 sm:p-0 gap-0 sm:gap-0' }">
     <template #header>
       <UDashboardNavbar :ui="{ left: 'min-w-0', right: 'shrink-0' }">
         <template #title>
