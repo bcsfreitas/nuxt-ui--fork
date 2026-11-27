@@ -97,7 +97,12 @@ const rows = computed(() => theme.value ? resolvePart(theme.value, part.value, p
     <div v-if="theme" class="flex flex-1 flex-col overflow-y-auto">
       <PartsList v-model="part" :parts="parts" />
       <PreviewControls v-model="preview" :keys="keys" />
-      <ClassList :label="partLabel(part)" :rows="rows" :map="map" />
+      <ClassList
+        :label="partLabel(part)"
+        :rows="rows"
+        :map="map"
+        @open-code="emit('open-code', $event)"
+      />
     </div>
   </template>
 </template>

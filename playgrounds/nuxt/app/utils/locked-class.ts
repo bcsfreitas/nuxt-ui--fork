@@ -1,8 +1,9 @@
 import { pascalCase } from 'scule'
+import type { SourceMapLike } from './theme-inspect'
 
-/** The part of `GET /api/theme-map`'s response a locked row reads (see `server/utils/theme-source-map.ts`) */
-export interface LockedMapLike {
-  helpers: Record<string, { sharedWith: string[] }>
+/** `GET /api/theme-map`'s response with the helpers a locked row reads (see `server/utils/theme-source-map.ts`) */
+export interface LockedMapLike extends SourceMapLike {
+  helpers?: Record<string, { sharedWith: string[] }>
 }
 
 export interface LockedHint {
@@ -17,6 +18,6 @@ export function lockedHint(map: LockedMapLike, cls?: { kind: string, line: numbe
   if (cls?.kind !== 'locked') {
     return
   }
-  const ids = cls.helper ? map.helpers[cls.helper]?.sharedWith ?? [] : []
+  const ids = cls.helper ? map.helpers?.[cls.helper]?.sharedWith ?? [] : []
   return { sharedWith: ids.map(id => pascalCase(id.split('/').pop()!)), line: cls.line }
 }
