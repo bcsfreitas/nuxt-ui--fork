@@ -9,6 +9,8 @@ defineProps<{
   rows: ThemeRow[]
   /** `GET /api/theme-map` of the saved theme, when loaded */
   map?: SourceMapLike
+  /** Whether an unsaved edit changed this class of this part */
+  edited?: (part: string, cls: string) => boolean
 }>()
 </script>
 
@@ -24,6 +26,7 @@ defineProps<{
       :key="`${row.source} ${row.class}`"
       :row="row"
       :source-class="map ? findSourceClass(map, row) : undefined"
+      :edited="edited?.(row.part, row.class)"
     />
 
     <p v-if="!rows.length" class="py-2 text-sm text-dimmed">

@@ -3,6 +3,7 @@ import type { HighlighterGeneric } from 'shiki'
 import type { TabsItem } from '@nuxt/ui'
 import { createHighlighter } from 'shiki'
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript'
+import { useEventListener } from '@vueuse/core'
 import DesignTab from './code-panel/DesignTab.vue'
 
 type PanelMode = 'design' | 'code'
@@ -210,6 +211,14 @@ function onKeydown(event: KeyboardEvent) {
   }
 }
 
+// Ctrl S on the Design tab saves the Theme file; the Code tab's editor handles its own
+useEventListener('keydown', (event: KeyboardEvent) => {
+  if (mode.value === 'design' && !isHome.value && (event.metaKey || event.ctrlKey) && event.key === 's') {
+    event.preventDefault()
+    save('theme')
+  }
+})
+
 watch(() => route.path, load, { immediate: true })
 
 let restoring = false
@@ -308,7 +317,10 @@ onBeforeUnmount(removeGuard)
         :path="isHome ? '' : files.theme.path"
         :saved="files.theme.saved"
         :loading="loading"
+        :saving="saving"
         @open-code="openInCode"
+        @save="save('theme')"
+        @revert="revert('theme')"
       />
 
       <template v-else>

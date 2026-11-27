@@ -5,6 +5,8 @@ defineProps<{
   row: ClassRow
   /** The class in the theme file, from `findSourceClass`; `kind: 'locked'` when a helper produces it */
   sourceClass?: SourceMapLike['layers'][number]['classes'][number]
+  /** Changed by an unsaved edit */
+  edited?: boolean
 }>()
 
 defineSlots<{
@@ -22,5 +24,6 @@ defineSlots<{
     <span class="w-20 shrink-0 text-sm text-muted">{{ row.label }}</span>
     <span class="min-w-0 flex-1 break-all font-mono text-xs text-highlighted">{{ row.class }}</span>
     <slot name="badge" />
+    <span v-if="edited" class="size-1.5 shrink-0 rounded-full bg-warning" aria-label="Unsaved change" />
   </div>
 </template>

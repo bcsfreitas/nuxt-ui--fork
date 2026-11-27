@@ -2,6 +2,7 @@
 import { useAppConfig } from '#imports'
 import { useDesignTarget } from '../../composables/useDesignTarget'
 import { useInspectedTheme } from '../../composables/useInspectedTheme'
+import { createThemeEdit, provideThemeEdit } from '../../composables/useThemeEdit'
 import { createMerge, partLabel, previewCombo, resolvePart, summarizeParts, themeParts, themeVariantKeys } from '../../utils/theme-inspect'
 import type { PreviewCombo } from '../../utils/theme-inspect'
 import PartsList from './PartsList.vue'
@@ -14,14 +15,17 @@ const props = defineProps<{
   /** Theme file content as last loaded or saved */
   saved: string
   loading?: boolean
+  saving?: boolean
 }>()
 
 const emit = defineEmits<{
   'open-code': [line?: number]
+  'save': []
+  'revert': []
 }>()
 
 /** Theme file buffer, shared with the Code tab's Theme file */
-defineModel<string>('code', { required: true })
+const code = defineModel<string>('code', { required: true })
 const picking = defineModel<boolean>('picking', { default: false })
 /** Selected part (theme slot); bind it to select a part from outside */
 const part = defineModel<string>('part', { default: 'base' })
@@ -51,6 +55,15 @@ watch(theme, (value) => {
 const keys = computed(() => theme.value ? themeVariantKeys(theme.value) : [])
 const parts = computed(() => theme.value ? summarizeParts(theme.value, preview.value, merge.value) : [])
 const rows = computed(() => theme.value ? resolvePart(theme.value, part.value, preview.value, merge.value) : [])
+
+const toast = useToast()
+// `applyEdit` for the class rows and popover; rows show the saved theme until Save, so a dot marks the class edited away
+const { count, isEdited } = provideThemeEdit(createThemeEdit({
+  code,
+  saved: () => props.saved,
+  route: () => target.value && `/components/${target.value.slug}`,
+  onError: message => toast.add({ title: 'Could not apply the change', description: message, color: 'error' })
+}))
 </script>
 
 <template>
@@ -97,7 +110,30 @@ const rows = computed(() => theme.value ? resolvePart(theme.value, part.value, p
     <div v-if="theme" class="flex flex-1 flex-col overflow-y-auto">
       <PartsList v-model="part" :parts="parts" />
       <PreviewControls v-model="preview" :keys="keys" />
-      <ClassList :label="partLabel(part)" :rows="rows" :map="map" />
+      <ClassList :label="partLabel(part)" :rows="rows" :map="map" :edited="isEdited" />
+    </div>
+
+    <div v-if="count" class="mt-auto flex items-center gap-2 px-4 py-3 border-t border-default">
+      <span class="text-sm font-medium text-highlighted">{{ count }} {{ count === 1 ? 'change' : 'changes' }}</span>
+      <UButton
+        label="Revert"
+        color="neutral"
+        variant="ghost"
+        size="sm"
+        class="ms-auto"
+        @click="emit('revert')"
+      />
+      <UButton
+        label="Save"
+        size="sm"
+        :loading="saving"
+        @click="emit('save')"
+      >
+        <template #trailing>
+          <UKbd value="meta" size="sm" />
+          <UKbd value="s" size="sm" />
+        </template>
+      </UButton>
     </div>
   </template>
 </template>
