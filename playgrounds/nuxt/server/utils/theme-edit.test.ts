@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { ESLint } from 'eslint'
 import { createJiti } from 'jiti'
+import { tv } from 'tailwind-variants'
 import { describe, expect, it } from 'vitest'
 import * as fieldGroup from '../../../../src/theme/field-group'
 import * as controlGeometry from '../../../../src/theme/utils/control-geometry'
@@ -280,6 +281,67 @@ describe('scope: several keys (compound)', () => {
   })
 })
 
+describe('a class written more than once in the rule', () => {
+  // The classes a pill part renders with, as tailwind-variants merges them
+  function rendered(code: string, part: string, props: Record<string, string | boolean> = {}) {
+    const theme = (jiti.evalModule(code, { filename: `${fixtureDir}pill.ts`, async: false }) as { default: Record<string, any> }).default
+    return (tv(theme) as unknown as (props: Record<string, string | boolean>) => Record<string, () => string>)(props)[part]!().split(' ')
+  }
+
+  it('replaces the last occurrence and drops the others, so the new class wins', () => {
+    const code = fixture('pill').replace(`'rounded-md font-medium'`, `'rounded-md font-medium rounded-md'`)
+    const result = edit('pill', code, { part: 'base', from: 'rounded-md', to: 'rounded-full', scope: {} })
+    expect(changes(code, result.content)).toBe([
+      `-     base: ['rounded-md font-medium rounded-md', pillPadding, 'bg-default'],`,
+      `+     base: ['font-medium rounded-full', pillPadding, 'bg-default'],`
+    ].join('\n'))
+    const classes = rendered(result.content, 'base', { variant: 'outline' })
+    expect(classes).toContain('rounded-full')
+    expect(classes).not.toContain('rounded-md')
+  })
+
+  it('handles three occurrences in a variant value', () => {
+    const code = fixture('pill').replace(`sm: 'text-xs gap-1'`, `sm: 'text-xs gap-1 text-xs text-xs'`)
+    const result = edit('pill', code, { part: 'base', from: 'text-xs', to: 'text-sm', scope: { size: 'sm' } })
+    expect(changes(code, result.content)).toBe([
+      `-       sm: 'text-xs gap-1 text-xs text-xs',`,
+      `+       sm: 'gap-1 text-sm',`
+    ].join('\n'))
+    expect(rendered(result.content, 'base', { size: 'sm' })).toContain('text-sm')
+    expect(rendered(result.content, 'base', { size: 'sm' })).not.toContain('text-xs')
+  })
+
+  it('replaces every class of the same group in a reused compound', () => {
+    const code = fixture('pill').replace(`'bg-primary text-inverted rounded-lg'`, `'rounded-sm bg-primary text-inverted rounded-lg'`)
+    const result = edit('pill', code, { part: 'base', from: 'rounded-md', to: 'rounded-full', scope: { color: 'primary', variant: 'solid' } })
+    expect(result.target).toBe('compound:0')
+    expect(result.content).toContain(`class: 'bg-primary text-inverted rounded-full'`)
+    const classes = rendered(result.content, 'base', { color: 'primary', variant: 'solid' })
+    expect(classes).toContain('rounded-full')
+    expect(classes.filter(name => name.startsWith('rounded-'))).toEqual(['rounded-full'])
+  })
+
+  it('rewrites every occurrence in a narrower rule with replaceToo', () => {
+    const code = fixture('pill').replace(`'bg-primary text-inverted rounded-lg'`, `'rounded-lg bg-primary text-inverted rounded-lg'`)
+    const result = edit('pill', code, { part: 'base', from: 'rounded-md', to: 'rounded-full', scope: { variant: 'solid' }, replaceToo: true })
+    expect(result.rewritten).toContain('compound:0')
+    expect(result.content).toContain(`class: 'bg-primary text-inverted rounded-full'`)
+    const classes = rendered(result.content, 'base', { color: 'primary', variant: 'solid' })
+    expect(classes.filter(name => name.startsWith('rounded-'))).toEqual(['rounded-full'])
+  })
+
+  it('refuses when one of the occurrences is locked', () => {
+    const code = fixture('pill').replace(`'rounded-md font-medium'`, `'rounded-md font-medium px-2'`)
+    expect(refusal(() => edit('pill', code, { part: 'base', from: 'px-2', to: 'px-4', scope: {} }))).toEqual({ status: 400, message: expect.stringContaining('pillPadding') })
+  })
+
+  it('drops a repeat in the static part of a template literal', () => {
+    const code = fixture('pill').replace(`lg: \`\${pillPadding} text-base gap-2\``, `lg: \`\${pillPadding} text-base gap-2 text-base\``)
+    expect(code).toContain('gap-2 text-base`')
+    expect(edit('pill', code, { part: 'base', from: 'text-base', to: 'text-lg', scope: { size: 'lg' } }).content).toContain('`${pillPadding} gap-2 text-lg`')
+  })
+})
+
 describe('replaceToo', () => {
   it('leaves narrower rules alone by default', () => {
     const result = run('pill', { part: 'base', from: 'rounded-md', to: 'rounded-full', scope: {} })
@@ -348,12 +410,21 @@ describe('real Button theme', () => {
   const options = { theme: { colors: ['primary', 'secondary', 'success', 'info', 'warning', 'error'], transitions: true } }
   const eslint = new ESLint({ cwd: rootDir })
 
-  function editButton(request: ThemeEditRequest) {
-    const template = (jiti.evalModule(code, { filename: buttonFile, async: false }) as { default: (options: unknown) => Record<string, any> }).default
-    const theme = template(options)
-    const map = buildThemeSourceMap({ id: 'button', code, evaluated: theme, modules: { './utils/control-geometry': controlGeometry, './field-group': fieldGroup }, themeFiles: [] })
-    const result = applyThemeEdit({ code, map, theme }, request)
-    return { ...result, diff: changes(code, result.content) }
+  function evaluateButton(text: string) {
+    const template = (jiti.evalModule(text, { filename: buttonFile, async: false }) as { default: (options: unknown) => Record<string, any> }).default
+    return template(options)
+  }
+
+  function editButton(request: ThemeEditRequest, text = code) {
+    const theme = evaluateButton(text)
+    const map = buildThemeSourceMap({ id: 'button', code: text, evaluated: theme, modules: { './utils/control-geometry': controlGeometry, './field-group': fieldGroup }, themeFiles: [] })
+    const result = applyThemeEdit({ code: text, map, theme }, request)
+    return { ...result, diff: changes(text, result.content) }
+  }
+
+  // The base classes a Button renders with, as tailwind-variants merges them
+  function renderedBase(text: string, props: Record<string, string>) {
+    return (tv(evaluateButton(text)) as unknown as (props: Record<string, string>) => { base: () => string })(props).base().split(' ')
   }
 
   async function lint(content: string) {
@@ -406,5 +477,56 @@ describe('real Button theme', () => {
 
   it('refuses the locked padding', () => {
     expect(refusal(() => editButton({ part: 'base', from: 'py-(--py)', to: 'py-2', scope: {} }))).toEqual({ status: 400, message: expect.stringContaining('controlPadding') })
+  })
+
+  describe('a class a `.map()` compound builds from its item', () => {
+    const solidPrimary = { variant: 'solid', color: 'primary' }
+
+    it('is overridden by a new literal compound for the scope, the `.map()` untouched', async () => {
+      const result = editButton({ part: 'base', from: 'bg-primary', to: 'bg-success', scope: solidPrimary, source: 'compound:0' })
+      expect(result.target).toBe('compound:new')
+      expect(result.diff).toBe([
+        `+   }, {`,
+        `+     variant: 'solid',`,
+        `+     color: 'primary',`,
+        `+     class: 'bg-success'`
+      ].join('\n'))
+      expect(renderedBase(result.content, solidPrimary)).toContain('bg-success')
+      expect(renderedBase(result.content, solidPrimary)).not.toContain('bg-primary')
+      expect(renderedBase(result.content, { variant: 'solid', color: 'secondary' })).toContain('bg-secondary')
+      expect(await lint(result.content)).toEqual([])
+    }, 60_000)
+
+    it('gets a compound even for a one-key scope, never the variant', () => {
+      const result = editButton({ part: 'base', from: 'text-primary', to: 'text-success', scope: { color: 'primary' }, source: 'compound:12' })
+      expect(result.target).toBe('compound:new')
+      expect(result.diff).toBe([
+        `+   }, {`,
+        `+     color: 'primary',`,
+        `+     class: 'text-success'`
+      ].join('\n'))
+      expect(renderedBase(result.content, { variant: 'soft', color: 'primary' })).toContain('text-success')
+      expect(renderedBase(result.content, { variant: 'soft', color: 'primary' })).not.toContain('text-primary')
+    })
+
+    it('reuses the compound it appended on the next edit of the unsaved buffer', () => {
+      const first = editButton({ part: 'base', from: 'bg-primary', to: 'bg-success', scope: solidPrimary, source: 'compound:0' })
+      const second = editButton({ part: 'base', from: 'bg-success', to: 'bg-info', scope: solidPrimary }, first.content)
+      expect(changes(code, second.content)).toBe([
+        `+   }, {`,
+        `+     variant: 'solid',`,
+        `+     color: 'primary',`,
+        `+     class: 'bg-info'`
+      ].join('\n'))
+      expect(renderedBase(second.content, solidPrimary)).toContain('bg-info')
+    })
+
+    it('stays locked with no scope', () => {
+      expect(refusal(() => editButton({ part: 'base', from: 'bg-primary', to: 'bg-success', scope: {}, source: 'compound:0' }))).toEqual({ status: 400, message: expect.stringContaining('locked') })
+    })
+
+    it('does not unlock a named helper', () => {
+      expect(refusal(() => editButton({ part: 'base', from: 'py-(--py)', to: 'py-2', scope: solidPrimary }))).toEqual({ status: 400, message: expect.stringContaining('controlPadding') })
+    })
   })
 })
