@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const colors = ['primary', 'secondary', 'success', 'info', 'warning', 'error', 'neutral'] as const
-const variants = ['solid', 'candy', 'flow'] as const
+const variants = ['solid', 'candy', 'drift'] as const
 
 // Endless Studios palette (apps/studio-new main.css), scoped to this page so the rest of the playground keeps its theme
 const studioColors = {

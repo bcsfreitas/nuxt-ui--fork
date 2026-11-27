@@ -202,6 +202,43 @@
   --ui-mesh-coral: oklch(from var(--ui-mesh-tint) min(l, 0.62) c calc(h + 20));
   --ui-mesh-sun: oklch(from var(--ui-mesh-tint) clamp(0.55, l, 0.7) c calc(h + 40));
   --ui-mesh-rose: oklch(from var(--ui-mesh-tint) min(l, 0.6) c calc(h - 30));
+  --ui-mesh-base: oklch(from var(--ui-mesh-tint) min(l, 0.62) c h);
+  --ui-mesh-deep: oklch(from var(--ui-mesh-tint) min(l, 0.45) c h);
+  --ui-mesh-hint-a: oklch(from var(--ui-mesh-tint) min(l, 0.66) c calc(h + 40) / 0.85);
+  --ui-mesh-hint-b: oklch(from var(--ui-mesh-tint) min(l, 0.6) c calc(h - 40) / 0.85);
+}
+
+/* Drifting mesh: the tint as the base with a hint of each neighbouring hue and a deeper pool, after the codefronts oversized-gradient shift */
+/* Each blob has its own size and path, so they move past each other like a mesh instead of sliding as one sheet */
+/* The loop is always attached but paused; hover runs it and leaving pauses it where it is, so it never snaps back */
+@utility mesh-drift {
+  background-image:
+    radial-gradient(closest-side, var(--ui-mesh-hint-a, #ffc278), transparent),
+    radial-gradient(closest-side, var(--ui-mesh-hint-b, #f992ab), transparent),
+    radial-gradient(closest-side, var(--ui-mesh-deep, #3b3fbf), transparent),
+    linear-gradient(var(--ui-mesh-base, #5b63ff), var(--ui-mesh-base, #5b63ff));
+  background-size: 90% 220%, 80% 200%, 120% 260%, auto;
+  background-repeat: no-repeat;
+  background-position: 0% 0%, 100% 100%, 50% 100%, 0 0;
+  animation: mesh-drift 7s ease-in-out infinite alternate paused;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes mesh-drift {
+  33% {
+    background-position: 60% 20%, 30% 80%, 0% 60%, 0 0;
+  }
+
+  66% {
+    background-position: 100% 70%, 0% 30%, 90% 40%, 0 0;
+  }
+
+  100% {
+    background-position: 40% 100%, 70% 0%, 30% 90%, 0 0;
+  }
 }
 
 /* Soft lift in the gradient's blue over the card shadow */
