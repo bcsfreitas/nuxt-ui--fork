@@ -281,6 +281,67 @@ describe('scope: several keys (compound)', () => {
   })
 })
 
+describe('a class written more than once in the rule', () => {
+  // The classes a pill part renders with, as tailwind-variants merges them
+  function rendered(code: string, part: string, props: Record<string, string | boolean> = {}) {
+    const theme = (jiti.evalModule(code, { filename: `${fixtureDir}pill.ts`, async: false }) as { default: Record<string, any> }).default
+    return (tv(theme) as unknown as (props: Record<string, string | boolean>) => Record<string, () => string>)(props)[part]!().split(' ')
+  }
+
+  it('replaces the last occurrence and drops the others, so the new class wins', () => {
+    const code = fixture('pill').replace(`'rounded-md font-medium'`, `'rounded-md font-medium rounded-md'`)
+    const result = edit('pill', code, { part: 'base', from: 'rounded-md', to: 'rounded-full', scope: {} })
+    expect(changes(code, result.content)).toBe([
+      `-     base: ['rounded-md font-medium rounded-md', pillPadding, 'bg-default'],`,
+      `+     base: ['font-medium rounded-full', pillPadding, 'bg-default'],`
+    ].join('\n'))
+    const classes = rendered(result.content, 'base', { variant: 'outline' })
+    expect(classes).toContain('rounded-full')
+    expect(classes).not.toContain('rounded-md')
+  })
+
+  it('handles three occurrences in a variant value', () => {
+    const code = fixture('pill').replace(`sm: 'text-xs gap-1'`, `sm: 'text-xs gap-1 text-xs text-xs'`)
+    const result = edit('pill', code, { part: 'base', from: 'text-xs', to: 'text-sm', scope: { size: 'sm' } })
+    expect(changes(code, result.content)).toBe([
+      `-       sm: 'text-xs gap-1 text-xs text-xs',`,
+      `+       sm: 'gap-1 text-sm',`
+    ].join('\n'))
+    expect(rendered(result.content, 'base', { size: 'sm' })).toContain('text-sm')
+    expect(rendered(result.content, 'base', { size: 'sm' })).not.toContain('text-xs')
+  })
+
+  it('replaces every class of the same group in a reused compound', () => {
+    const code = fixture('pill').replace(`'bg-primary text-inverted rounded-lg'`, `'rounded-sm bg-primary text-inverted rounded-lg'`)
+    const result = edit('pill', code, { part: 'base', from: 'rounded-md', to: 'rounded-full', scope: { color: 'primary', variant: 'solid' } })
+    expect(result.target).toBe('compound:0')
+    expect(result.content).toContain(`class: 'bg-primary text-inverted rounded-full'`)
+    const classes = rendered(result.content, 'base', { color: 'primary', variant: 'solid' })
+    expect(classes).toContain('rounded-full')
+    expect(classes.filter(name => name.startsWith('rounded-'))).toEqual(['rounded-full'])
+  })
+
+  it('rewrites every occurrence in a narrower rule with replaceToo', () => {
+    const code = fixture('pill').replace(`'bg-primary text-inverted rounded-lg'`, `'rounded-lg bg-primary text-inverted rounded-lg'`)
+    const result = edit('pill', code, { part: 'base', from: 'rounded-md', to: 'rounded-full', scope: { variant: 'solid' }, replaceToo: true })
+    expect(result.rewritten).toContain('compound:0')
+    expect(result.content).toContain(`class: 'bg-primary text-inverted rounded-full'`)
+    const classes = rendered(result.content, 'base', { color: 'primary', variant: 'solid' })
+    expect(classes.filter(name => name.startsWith('rounded-'))).toEqual(['rounded-full'])
+  })
+
+  it('refuses when one of the occurrences is locked', () => {
+    const code = fixture('pill').replace(`'rounded-md font-medium'`, `'rounded-md font-medium px-2'`)
+    expect(refusal(() => edit('pill', code, { part: 'base', from: 'px-2', to: 'px-4', scope: {} }))).toEqual({ status: 400, message: expect.stringContaining('pillPadding') })
+  })
+
+  it('drops a repeat in the static part of a template literal', () => {
+    const code = fixture('pill').replace(`lg: \`\${pillPadding} text-base gap-2\``, `lg: \`\${pillPadding} text-base gap-2 text-base\``)
+    expect(code).toContain('gap-2 text-base`')
+    expect(edit('pill', code, { part: 'base', from: 'text-base', to: 'text-lg', scope: { size: 'lg' } }).content).toContain('`${pillPadding} gap-2 text-lg`')
+  })
+})
+
 describe('replaceToo', () => {
   it('leaves narrower rules alone by default', () => {
     const result = run('pill', { part: 'base', from: 'rounded-md', to: 'rounded-full', scope: {} })

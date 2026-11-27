@@ -270,6 +270,29 @@ function classEntry(layer: ThemeLayer | undefined, name: string) {
   return layer?.classes.find(entry => entry.class === name)
 }
 
+// A rule can write the same class more than once (`'rounded-md … rounded-md'`)
+function classEntries(layer: ThemeLayer | undefined, name: string) {
+  return layer?.classes.filter(entry => entry.class === name) ?? []
+}
+
+// Drops a class and one space next to it, the following one first so neighbouring removals never overlap
+function removal(code: string, entry: ThemeClass): Splice {
+  if (/[ \t]/.test(code[entry.end] ?? '')) {
+    return { start: entry.start, end: entry.end + 1, text: '' }
+  }
+  if (/[ \t]/.test(code[entry.start - 1] ?? '')) {
+    return { start: entry.start - 1, end: entry.end, text: '' }
+  }
+  return { start: entry.start, end: entry.end, text: '' }
+}
+
+// The new class takes the place of the last entry, the one that wins in tailwind-merge; the others are dropped
+function replaceEntries(code: string, entries: ThemeClass[], to: string): Splice[] {
+  entries.forEach(assertLiteral)
+  const last = entries.at(-1)!
+  return entries.map(entry => entry === last ? { start: entry.start, end: entry.end, text: to } : removal(code, entry))
+}
+
 function assertLiteral(entry: ThemeClass) {
   if (entry.kind === 'locked') {
     fail(400, `The class ${entry.class} is locked: it comes from ${entry.helper ?? entry.expression}`)
@@ -295,7 +318,7 @@ function providerOf(input: ThemeEditInput, request: ThemeEditRequest) {
   }
   const entry = classEntry(provider, request.from)!
   if (!(Object.keys(request.scope).length && isMappedPlaceholder(provider, entry))) {
-    assertLiteral(entry)
+    classEntries(provider, request.from).forEach(assertLiteral)
   }
   return provider
 }
@@ -309,12 +332,13 @@ function targetOf(input: ThemeEditInput, request: ThemeEditRequest, provider: Th
   return slotHolds ? 'slot' : provider.source
 }
 
-// The class of the target rule the new class takes the place of: the row's class, else one in the same group
-function replacedEntry(layer: ThemeLayer | undefined, request: ThemeEditRequest) {
-  return classEntry(layer, request.from) ?? layer?.classes.find(entry => classOverrides(request.to, entry.class))
+// The classes of the target rule the new class takes the place of: the row's class, else those in the same group
+function replacedEntries(layer: ThemeLayer | undefined, request: ThemeEditRequest) {
+  const own = classEntries(layer, request.from)
+  return own.length ? own : layer?.classes.filter(entry => classOverrides(request.to, entry.class)) ?? []
 }
 
-function writeTarget(input: ThemeEditInput, format: Format, root: Node, request: ThemeEditRequest, target: string, after = 0): { splice: Splice, target: string } {
+function writeTarget(input: ThemeEditInput, format: Format, root: Node, request: ThemeEditRequest, target: string, after = 0): { splices: Splice[], target: string } {
   const { map, theme } = input
   const { part, to, scope } = request
 
@@ -326,26 +350,24 @@ function writeTarget(input: ThemeEditInput, format: Format, root: Node, request:
       const property = findProperty(root, 'compoundVariants')
       node = findCompoundNode(property && unwrap(property.value), scope, after)
       if (!node) {
-        return { splice: appendCompound(format, root, part, to, scope), target: 'compound:new' }
+        return { splices: [appendCompound(format, root, part, to, scope)], target: 'compound:new' }
       }
       source = compoundIndexOf(map, node) ?? target
     }
-    const entry = replacedEntry(layerOf(map, source, part), request)
-    if (entry) {
-      assertLiteral(entry)
-      return { splice: { start: entry.start, end: entry.end, text: to }, target: source }
+    const entries = replacedEntries(layerOf(map, source, part), request)
+    if (entries.length) {
+      return { splices: replaceEntries(format.code, entries, to), target: source }
     }
     const classProperty = node && (findProperty(node, 'class') ?? findProperty(node, 'className'))
     if (!classProperty) {
       fail(422, 'The compound has no class to edit')
     }
-    return { splice: writeRuleValue(format, classProperty, part, to), target: source }
+    return { splices: [writeRuleValue(format, classProperty, part, to)], target: source }
   }
 
-  const entry = replacedEntry(layerOf(map, target, part), request)
-  if (entry) {
-    assertLiteral(entry)
-    return { splice: { start: entry.start, end: entry.end, text: to }, target }
+  const entries = replacedEntries(layerOf(map, target, part), request)
+  if (entries.length) {
+    return { splices: replaceEntries(format.code, entries, to), target }
   }
 
   if (target === 'slot') {
@@ -355,7 +377,7 @@ function writeTarget(input: ThemeEditInput, format: Format, root: Node, request:
     if (!property) {
       fail(400, `The ${part} slot is locked: it is not written in this file`)
     }
-    return { splice: appendToValue(format, unwrap(property.value), to), target }
+    return { splices: [appendToValue(format, unwrap(property.value), to)], target }
   }
 
   const [key, value] = target.slice('variant:'.length).split('=') as [string, string]
@@ -367,7 +389,7 @@ function writeTarget(input: ThemeEditInput, format: Format, root: Node, request:
   }
   const property = findProperty(object, value)
   if (property) {
-    return { splice: writeRuleValue(format, property, part, to), target }
+    return { splices: [writeRuleValue(format, property, part, to)], target }
   }
   // A value spread from an expression (`...Object.fromEntries(…)`): a literal key may only shadow an empty one
   const evaluated = theme.variants[key][value]
@@ -375,7 +397,7 @@ function writeTarget(input: ThemeEditInput, format: Format, root: Node, request:
   if (!empty) {
     fail(400, `The ${key}=${value} variant value is locked: it is not written in this file`)
   }
-  return { splice: insertProperty(format, object, value, indent => ruleValueText(format, part, to, indent)), target }
+  return { splices: [insertProperty(format, object, value, indent => ruleValueText(format, part, to, indent))], target }
 }
 
 // Literal tokens of a `.map()` compound are shared by every item: rewrite one only when all its items are in the set
@@ -413,7 +435,7 @@ export function applyThemeEdit(input: ThemeEditInput, request: ThemeEditRequest)
   const written = isMappedPlaceholder(provider, classEntry(provider, request.from)!)
     ? writeTarget(input, format, root, request, 'compound:new', provider.at.end)
     : writeTarget(input, format, root, request, targetOf(input, request, provider))
-  const splices = [written.splice]
+  const splices = [...written.splices]
   const rewritten: string[] = []
   const skipped: string[] = []
 
@@ -422,18 +444,20 @@ export function applyThemeEdit(input: ThemeEditInput, request: ThemeEditRequest)
     const inside = new Set(rules.filter(rule => rule.inside).map(rule => rule.source))
     const locked: string[] = []
     for (const rule of rules) {
-      const entry = classEntry(layerOf(map, rule.source, rule.part), rule.class)
-      if (!rule.inside || !entry || (entry.kind === 'literal' && !sharedBy(map, rule.part, entry.start).every(source => inside.has(source)))) {
+      const entries = classEntries(layerOf(map, rule.source, rule.part), rule.class)
+      const shared = entries.some(entry => entry.kind === 'literal' && !sharedBy(map, rule.part, entry.start).every(source => inside.has(source)))
+      if (!rule.inside || !entries.length || shared) {
         skipped.push(rule.source)
         continue
       }
-      if (entry.kind === 'locked') {
-        locked.push(`${rule.source} (${entry.class})`)
+      if (entries.some(entry => entry.kind === 'locked')) {
+        locked.push(`${rule.source} (${rule.class})`)
         continue
       }
       rewritten.push(rule.source)
-      if (!splices.some(splice => splice.start === entry.start)) {
-        splices.push({ start: entry.start, end: entry.end, text: request.to })
+      // A `.map()` literal is the same text for every item: rewrite it once
+      if (!splices.some(splice => entries.some(entry => splice.start <= entry.start && splice.end >= entry.end))) {
+        splices.push(...replaceEntries(code, entries, request.to))
       }
     }
     if (locked.length) {
