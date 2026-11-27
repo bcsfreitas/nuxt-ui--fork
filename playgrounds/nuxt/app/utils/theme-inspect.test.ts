@@ -10,7 +10,7 @@ import * as fieldGroup from '../../../../src/theme/field-group'
 import * as controlGeometry from '../../../../src/theme/utils/control-geometry'
 import { getDefaultConfig } from '../../../../src/utils/defaults'
 import { buildThemeSourceMap } from '../../server/utils/theme-source-map'
-import { classLabel, createMerge, defaultCombo, findSourceClass, previewCombo, resolvePart, summarizeParts, themeParts, themeVariantKeys } from './theme-inspect'
+import { allCombos, classLabel, createMerge, defaultCombo, findSourceClass, previewCombo, resolvePart, summarizeParts, themeParts, themeVariantKeys, variesFor } from './theme-inspect'
 import type { PreviewCombo } from './theme-inspect'
 
 const colors = ['primary', 'secondary', 'success', 'info', 'warning', 'error']
@@ -235,5 +235,63 @@ describe('themeParts size slots', () => {
 
   it('keeps a slot named like a size when it holds classes', () => {
     expect(themeParts(fileUpload({ theme: { colors, transitions: true } } as any))).toContain('fileSize')
+  })
+})
+
+describe('allCombos', () => {
+  it('crosses every value of the non-boolean keys, unset included for keys without a default', () => {
+    const combos = allCombos(theme)
+
+    expect(new Set(combos.map(combo => combo.fieldGroup))).toEqual(new Set([undefined, 'horizontal', 'vertical']))
+    expect(new Set(combos.map(combo => combo.size))).toEqual(new Set(['xs', 'sm', 'md', 'lg', 'xl']))
+    expect(new Set(combos.map(combo => `${combo.variant} ${combo.color}`)).size).toBe(6 * 7)
+  })
+
+  it('varies only the keys that give the part classes, the others stay at their default', () => {
+    const base = allCombos(theme, 'base')
+    const leadingIcon = allCombos(theme, 'leadingIcon')
+
+    expect(base.length).toBe(3 * 7 * 6 * 5 * 2 * 2)
+    expect(new Set(base.map(combo => `${combo.block} ${combo.square}`))).toEqual(new Set(['false false', 'false true', 'true false', 'true true']))
+    expect(base.every(combo => combo.loading === false && combo.leading === false && combo.active === false)).toBe(true)
+    expect(leadingIcon).toHaveLength(4)
+    expect(leadingIcon).toContainEqual({ fieldGroup: undefined, color: 'primary', variant: 'solid', size: 'md', block: false, square: false, leading: true, trailing: false, loading: true, active: false })
+    expect(allCombos(theme, 'label')).toEqual([defaultCombo(theme)])
+  })
+
+  it('gives a theme without variants its single default combination', () => {
+    expect(allCombos(container)).toEqual([{}])
+  })
+})
+
+describe('variesFor', () => {
+  const rows = resolvePart(theme, 'base', { size: 'md', variant: 'solid', color: 'primary' }, merge)
+  const row = (cls: string) => rows.find(row => row.class === cls)!
+
+  it('marks a property that resolves to another class in some combination', () => {
+    expect(variesFor(theme, 'base', row('text-sm'), merge)).toBe(true)
+    expect(variesFor(theme, 'base', row('bg-primary'), merge)).toBe(true)
+    expect(variesFor(theme, 'base', row('gap-1.5'), merge)).toBe(true)
+  })
+
+  it('leaves a property that every combination resolves to the same class', () => {
+    expect(variesFor(theme, 'base', row('font-medium'), merge)).toBe(false)
+    expect(variesFor(theme, 'base', row('inline-flex'), merge)).toBe(false)
+    expect(variesFor(theme, 'base', row('rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))]'), merge)).toBe(false)
+  })
+
+  it('does not count combinations where the property is absent', () => {
+    const icon = resolvePart(theme, 'leadingIcon', { loading: true, leading: true }, merge).find(row => row.class === 'animate-spin')!
+
+    expect(variesFor(theme, 'leadingIcon', icon, merge)).toBe(false)
+  })
+
+  it('answers from memory for the same theme and part', () => {
+    variesFor(theme, 'base', row('text-sm'), merge)
+    const start = performance.now()
+    for (const each of rows) {
+      variesFor(theme, 'base', each, merge)
+    }
+    expect(performance.now() - start).toBeLessThan(50)
   })
 })

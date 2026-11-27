@@ -59,6 +59,14 @@ describe('createThemeEdit', () => {
     expect(edit.edits.value.map(applied => applied.target)).toEqual(['compound:new', 'compound:new'])
   })
 
+  it('logs the narrower rules a Replace too rewrote', async () => {
+    const { edit } = setup(body => ({ ...swap(body), rewritten: ['compound:36', 'compound:37'] }))
+
+    await edit.applyEdit({ ...radius, replaceToo: true })
+
+    expect(edit.edits.value).toEqual([expect.objectContaining({ replaceToo: true, target: 'compound:new', rewritten: ['compound:36', 'compound:37'] })])
+  })
+
   it('runs edits applied at the same time one after the other', async () => {
     const { code, bodies, edit } = setup(swap)
 

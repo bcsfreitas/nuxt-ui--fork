@@ -125,6 +125,8 @@ const changed = computed(() => {
         :label="partLabel(part)"
         :rows="rows"
         :map="map"
+        :theme="theme"
+        :merge="merge"
         :edited="isEdited"
         @open-code="emit('open-code', $event)"
       />

@@ -37,6 +37,8 @@ export interface ThemeEditResult {
 /** An edit applied to the buffer since the last save */
 export interface AppliedThemeEdit extends ThemeEditRequest {
   target: string
+  /** Narrower rules `replaceToo` rewrote to `to` */
+  rewritten: string[]
 }
 
 export interface ThemeEdit {
@@ -111,7 +113,7 @@ export function createThemeEdit(options: ThemeEditOptions): ThemeEdit {
         return
       }
       code.value = result.content
-      log.value = [...log.value, { ...edit, target: result.target }]
+      log.value = [...log.value, { ...edit, target: result.target, rewritten: result.rewritten }]
       return result
     } catch (error) {
       onError?.(error instanceof Error ? error.message : 'The edit failed')
