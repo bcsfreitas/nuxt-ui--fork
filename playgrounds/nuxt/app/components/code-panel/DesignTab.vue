@@ -3,6 +3,8 @@ import { useAppConfig } from '#imports'
 import { useDesignTarget } from '../../composables/useDesignTarget'
 import { useInspectedTheme } from '../../composables/useInspectedTheme'
 import { useThemeEdit } from '../../composables/useThemeEdit'
+import { createClassPreview, provideClassPopover } from '../../composables/useClassPopover'
+import { scopeChips } from '../../utils/class-preview'
 import { createMerge, partLabel, previewCombo, resolvePart, summarizeParts, themeParts, themeVariantKeys } from '../../utils/theme-inspect'
 import type { PreviewCombo } from '../../utils/theme-inspect'
 import PartsList from './PartsList.vue'
@@ -32,7 +34,7 @@ const preview = defineModel<PreviewCombo>('preview', { default: () => ({}) })
 
 const target = useDesignTarget()
 const { theme, map } = useInspectedTheme(target, () => props.saved)
-const appConfig = useAppConfig() as { ui?: { tv?: { twMergeConfig?: Record<string, any> } } }
+const appConfig = useAppConfig() as { ui?: { colors?: Record<string, string>, tv?: { twMergeConfig?: Record<string, any> } } }
 // The tailwind-merge config the components use (the module's `getDefaultConfig().tv` merged into app.config)
 const merge = computed(() => createMerge(appConfig.ui?.tv?.twMergeConfig))
 
@@ -53,6 +55,13 @@ watch(theme, (value) => {
 const keys = computed(() => theme.value ? themeVariantKeys(theme.value) : [])
 const parts = computed(() => theme.value ? summarizeParts(theme.value, preview.value, merge.value) : [])
 const rows = computed(() => theme.value ? resolvePart(theme.value, part.value, preview.value, merge.value) : [])
+
+// For the class popover: Applies to chips, the colors of the Fill / Text lists, live preview on the page
+provideClassPopover({
+  chips: computed(() => scopeChips(keys.value, preview.value)),
+  colors: computed(() => Object.keys(appConfig.ui?.colors ?? {})),
+  preview: createClassPreview({ theme, name: () => target.value?.name, merge })
+})
 
 // Provided by CodePanel over the Theme buffer; rows show the saved theme until Save, so a dot marks the class edited away
 const themeEdit = useThemeEdit()

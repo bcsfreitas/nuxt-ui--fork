@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { ClassRow, SourceMapLike } from '../../utils/theme-inspect'
 import type { LockedHint } from '../../utils/locked-class'
+import type { EditScope } from '../../utils/class-preview'
+import ClassPopover from './ClassPopover.vue'
 
 const props = defineProps<{
   row: ClassRow
@@ -19,6 +21,8 @@ const emit = defineEmits<{
 defineSlots<{
   /** After the class, e.g. a `varies` badge */
   badge?: () => any
+  /** Inside the popover, below the Applies to chips (see `ClassPopover`) */
+  warning?: (props: { scope: EditScope, to: string | undefined, apply: (to: string, replaceToo?: boolean) => Promise<void> }) => any
 }>()
 
 const locked = computed(() => !!props.lock)
@@ -64,15 +68,21 @@ defineExpose({ locked })
     </template>
   </UPopover>
 
-  <div
-    v-else
-    class="flex min-h-9 items-center gap-3 border-b border-default py-1.5 last:border-b-0"
-    :data-source="row.source"
-    :data-kind="sourceClass?.kind"
-  >
-    <span class="w-20 shrink-0 text-sm text-muted">{{ row.label }}</span>
-    <span class="min-w-0 flex-1 break-all font-mono text-xs text-highlighted">{{ row.class }}</span>
-    <slot name="badge" />
-    <span v-if="edited" class="size-1.5 shrink-0 rounded-full bg-warning" aria-label="Unsaved change" />
-  </div>
+  <ClassPopover v-else :row="row">
+    <button
+      type="button"
+      class="flex min-h-9 w-full items-center gap-3 border-b border-default py-1.5 text-start last:border-b-0 hover:bg-elevated/50 focus-visible:outline-2 focus-visible:outline-primary data-[state=open]:bg-elevated/50"
+      :data-source="row.source"
+      :data-kind="sourceClass?.kind"
+    >
+      <span class="w-20 shrink-0 text-sm text-muted">{{ row.label }}</span>
+      <span class="min-w-0 flex-1 break-all font-mono text-xs text-highlighted">{{ row.class }}</span>
+      <slot name="badge" />
+      <span v-if="edited" class="size-1.5 shrink-0 rounded-full bg-warning" aria-label="Unsaved change" />
+    </button>
+
+    <template v-if="$slots.warning" #warning="slotProps">
+      <slot name="warning" v-bind="slotProps" />
+    </template>
+  </ClassPopover>
 </template>
