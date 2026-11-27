@@ -30,7 +30,7 @@ export default defineEventHandler(async (event) => {
   const code = await readFile(file, 'utf8')
   const [evaluated, modules, themeFiles] = await Promise.all([
     loadEvaluatedTheme(paperCss.buildDir, id),
-    loadRelativeImports(file, code),
+    loadRelativeImports(file, code, config.themeDir),
     loadThemeFiles(config.themeDir)
   ])
 

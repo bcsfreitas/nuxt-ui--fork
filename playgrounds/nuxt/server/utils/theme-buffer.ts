@@ -5,6 +5,7 @@ import { createJiti } from 'jiti'
 import { createError } from 'nuxt/server'
 import { parseSync } from 'oxc-parser'
 import { resolveSourceFile } from './source-file'
+import { forbiddenImports } from './theme-imports'
 import { buildThemeSourceMap } from './theme-source-map'
 import type { ThemeSourceMap } from './theme-source-map'
 
@@ -58,13 +59,18 @@ export async function readModuleOptions(buildDir: string, id: string) {
   throw createError({ status: 404, message: 'Theme not built in --uiDev mode' })
 }
 
-/** The modules a theme's value imports by a relative path (type-only imports left out), keyed by request */
-export async function loadRelativeImports(file: string, code: string) {
+/** The modules a theme's value imports by a relative path (type-only imports left out), keyed by request; only inside `themeDir` */
+export async function loadRelativeImports(file: string, code: string, themeDir: string) {
+  const root = resolve(themeDir)
   const modules: Record<string, Record<string, unknown>> = {}
   for (const statement of parseSync(file, code).module.staticImports) {
     const request = statement.moduleRequest.value
     if (request.startsWith('.') && statement.entries.some(entry => !entry.isType)) {
-      modules[request] = await jiti.import<Record<string, unknown>>(resolve(dirname(file), request))
+      const target = resolve(dirname(file), request)
+      if (!target.startsWith(root + sep)) {
+        throw createError({ status: 400, message: `Import outside src/theme: ${request}` })
+      }
+      modules[request] = await jiti.import<Record<string, unknown>>(target)
     }
   }
   return modules
@@ -102,6 +108,10 @@ export async function evaluateThemeBuffer(body: { route?: unknown, content?: unk
   if (typeof content !== 'string') {
     throw createError({ status: 400, message: 'Content is required' })
   }
+  const forbidden = forbiddenImports(file, content, config.themeDir)
+  if (forbidden.length) {
+    throw createError({ status: 400, message: `Imports not allowed in a theme: ${forbidden.join(', ')}` })
+  }
 
   const id = themeIdOf(relative)
   const [options, themeFiles] = await Promise.all([
@@ -112,7 +122,7 @@ export async function evaluateThemeBuffer(body: { route?: unknown, content?: unk
   try {
     const [theme, modules] = await Promise.all([
       evaluate(file, content, options, config.themeDir),
-      loadRelativeImports(file, content)
+      loadRelativeImports(file, content, config.themeDir)
     ])
     return { id, file, theme, map: buildThemeSourceMap({ id, code: content, evaluated: theme, modules, themeFiles }) }
   } catch (error) {
