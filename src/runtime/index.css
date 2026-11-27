@@ -173,9 +173,11 @@
 /* Each band reads a `--ui-mesh-*` color, so a variant can retint the whole gradient by setting them */
 @utility mesh {
   --ui-mesh-layers:
-    radial-gradient(45% 70% at 95% 0%, var(--ui-mesh-mist, #f4f1f2) 25%, transparent 100%),
-    radial-gradient(35% 60% at 100% 75%, var(--ui-mesh-rose, #f992ab) 0%, transparent 100%),
-    linear-gradient(in oklab 170deg, var(--ui-mesh-sun, #ffc278) 0%, var(--ui-mesh-coral, #ff9f98) 40%, var(--ui-mesh-iris, #5b63ff) 78%);
+    radial-gradient(55% 110% at 0% 0%, var(--ui-mesh-sun, #ffc278), transparent 70%),
+    radial-gradient(50% 100% at 100% 0%, var(--ui-mesh-rose, #f992ab), transparent 70%),
+    radial-gradient(60% 120% at 90% 100%, var(--ui-mesh-coral, #ff9f98), transparent 70%),
+    radial-gradient(70% 120% at 10% 110%, var(--ui-mesh-iris, #5b63ff), transparent 70%),
+    linear-gradient(var(--ui-mesh-mist, #f4f1f2), var(--ui-mesh-mist, #f4f1f2));
 }
 
 @utility mesh-fill {
@@ -192,14 +194,14 @@
   background-image: linear-gradient(170deg, var(--ui-mesh-sun, #ffc278) 0 30%, var(--ui-mesh-coral, #ff9f98) 30% 60%, var(--ui-mesh-iris, #5b63ff) 60% 100%);
 }
 
-/* Derives the bands from one tint with neighbouring hues, so each semantic color keeps its identity (error stays red) */
-/* The deepest band is clamped dark enough for white text; the light bands step up the hue wheel, as the Figma palette does from its blue toward yellow */
+/* Derives a mid-tone mesh from one tint with neighbouring hues, so each semantic color keeps its identity (error stays red) */
+/* Every field stays at or below the tint's own lightness (capped at 0.7), so nothing washes out and white text reads as on the solid button */
 @utility mesh-tint-from-color {
-  --ui-mesh-iris: oklch(from var(--ui-mesh-tint) min(l, 0.6) c h);
-  --ui-mesh-coral: oklch(from var(--ui-mesh-tint) 0.68 c calc(h + 20));
-  --ui-mesh-sun: oklch(from var(--ui-mesh-tint) 0.8 calc(c * 0.85) calc(h + 45));
-  --ui-mesh-rose: oklch(from var(--ui-mesh-tint) 0.8 calc(c * 0.6) calc(h - 30));
-  --ui-mesh-mist: oklch(from var(--ui-mesh-tint) 0.93 0.03 h);
+  --ui-mesh-mist: oklch(from var(--ui-mesh-tint) min(l, 0.6) c h);
+  --ui-mesh-iris: oklch(from var(--ui-mesh-tint) min(l, 0.5) c calc(h - 10));
+  --ui-mesh-coral: oklch(from var(--ui-mesh-tint) min(l, 0.62) c calc(h + 20));
+  --ui-mesh-sun: oklch(from var(--ui-mesh-tint) clamp(0.55, l, 0.7) c calc(h + 40));
+  --ui-mesh-rose: oklch(from var(--ui-mesh-tint) min(l, 0.6) c calc(h - 30));
 }
 
 /* Soft lift in the gradient's blue over the card shadow */

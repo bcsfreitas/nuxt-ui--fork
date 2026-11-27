@@ -27,7 +27,7 @@ export default (options: Required<ModuleOptions>) => ({
       link: '',
       candy: 'mesh mesh-tint-from-color mesh-fill text-white ring-2 ring-inset ring-white dark:ring-white/20 shadow-mesh font-semibold hover:brightness-105 active:brightness-95',
       pastel: 'mesh mesh-pastel text-highlighted dark:text-inverted ring-2 ring-inset ring-white dark:ring-white/20 shadow-mesh font-semibold hover:brightness-105 active:brightness-95',
-      flow: 'mesh mesh-tint-from-color mesh-fill bg-size-[100%_220%] bg-position-[50%_100%] hover:bg-position-[50%_0%] focus-visible:bg-position-[50%_0%] transition-[background-position] duration-500 ease-out motion-reduce:transition-none text-white ring-2 ring-inset ring-white dark:ring-white/20 shadow-mesh font-semibold',
+      flow: 'mesh mesh-tint-from-color mesh-fill bg-size-[180%_180%] bg-position-[100%_100%] hover:bg-position-[0%_0%] focus-visible:bg-position-[0%_0%] transition-[background-position] duration-500 ease-out motion-reduce:transition-none text-white ring-2 ring-inset ring-white dark:ring-white/20 shadow-mesh font-semibold',
       banded: 'mesh-banded text-white ring-2 ring-inset ring-white dark:ring-white/20 shadow-mesh font-semibold hover:brightness-105 active:brightness-95'
     },
     size: {
