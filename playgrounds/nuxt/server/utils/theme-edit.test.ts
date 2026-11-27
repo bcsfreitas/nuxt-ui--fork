@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { ESLint } from 'eslint'
 import { createJiti } from 'jiti'
+import { tv } from 'tailwind-variants'
 import { describe, expect, it } from 'vitest'
 import * as fieldGroup from '../../../../src/theme/field-group'
 import * as controlGeometry from '../../../../src/theme/utils/control-geometry'
@@ -348,12 +349,21 @@ describe('real Button theme', () => {
   const options = { theme: { colors: ['primary', 'secondary', 'success', 'info', 'warning', 'error'], transitions: true } }
   const eslint = new ESLint({ cwd: rootDir })
 
-  function editButton(request: ThemeEditRequest) {
-    const template = (jiti.evalModule(code, { filename: buttonFile, async: false }) as { default: (options: unknown) => Record<string, any> }).default
-    const theme = template(options)
-    const map = buildThemeSourceMap({ id: 'button', code, evaluated: theme, modules: { './utils/control-geometry': controlGeometry, './field-group': fieldGroup }, themeFiles: [] })
-    const result = applyThemeEdit({ code, map, theme }, request)
-    return { ...result, diff: changes(code, result.content) }
+  function evaluateButton(text: string) {
+    const template = (jiti.evalModule(text, { filename: buttonFile, async: false }) as { default: (options: unknown) => Record<string, any> }).default
+    return template(options)
+  }
+
+  function editButton(request: ThemeEditRequest, text = code) {
+    const theme = evaluateButton(text)
+    const map = buildThemeSourceMap({ id: 'button', code: text, evaluated: theme, modules: { './utils/control-geometry': controlGeometry, './field-group': fieldGroup }, themeFiles: [] })
+    const result = applyThemeEdit({ code: text, map, theme }, request)
+    return { ...result, diff: changes(text, result.content) }
+  }
+
+  // The base classes a Button renders with, as tailwind-variants merges them
+  function renderedBase(text: string, props: Record<string, string>) {
+    return (tv(evaluateButton(text)) as unknown as (props: Record<string, string>) => { base: () => string })(props).base().split(' ')
   }
 
   async function lint(content: string) {
@@ -406,5 +416,56 @@ describe('real Button theme', () => {
 
   it('refuses the locked padding', () => {
     expect(refusal(() => editButton({ part: 'base', from: 'py-(--py)', to: 'py-2', scope: {} }))).toEqual({ status: 400, message: expect.stringContaining('controlPadding') })
+  })
+
+  describe('a class a `.map()` compound builds from its item', () => {
+    const solidPrimary = { variant: 'solid', color: 'primary' }
+
+    it('is overridden by a new literal compound for the scope, the `.map()` untouched', async () => {
+      const result = editButton({ part: 'base', from: 'bg-primary', to: 'bg-success', scope: solidPrimary, source: 'compound:0' })
+      expect(result.target).toBe('compound:new')
+      expect(result.diff).toBe([
+        `+   }, {`,
+        `+     variant: 'solid',`,
+        `+     color: 'primary',`,
+        `+     class: 'bg-success'`
+      ].join('\n'))
+      expect(renderedBase(result.content, solidPrimary)).toContain('bg-success')
+      expect(renderedBase(result.content, solidPrimary)).not.toContain('bg-primary')
+      expect(renderedBase(result.content, { variant: 'solid', color: 'secondary' })).toContain('bg-secondary')
+      expect(await lint(result.content)).toEqual([])
+    }, 60_000)
+
+    it('gets a compound even for a one-key scope, never the variant', () => {
+      const result = editButton({ part: 'base', from: 'text-primary', to: 'text-success', scope: { color: 'primary' }, source: 'compound:12' })
+      expect(result.target).toBe('compound:new')
+      expect(result.diff).toBe([
+        `+   }, {`,
+        `+     color: 'primary',`,
+        `+     class: 'text-success'`
+      ].join('\n'))
+      expect(renderedBase(result.content, { variant: 'soft', color: 'primary' })).toContain('text-success')
+      expect(renderedBase(result.content, { variant: 'soft', color: 'primary' })).not.toContain('text-primary')
+    })
+
+    it('reuses the compound it appended on the next edit of the unsaved buffer', () => {
+      const first = editButton({ part: 'base', from: 'bg-primary', to: 'bg-success', scope: solidPrimary, source: 'compound:0' })
+      const second = editButton({ part: 'base', from: 'bg-success', to: 'bg-info', scope: solidPrimary }, first.content)
+      expect(changes(code, second.content)).toBe([
+        `+   }, {`,
+        `+     variant: 'solid',`,
+        `+     color: 'primary',`,
+        `+     class: 'bg-info'`
+      ].join('\n'))
+      expect(renderedBase(second.content, solidPrimary)).toContain('bg-info')
+    })
+
+    it('stays locked with no scope', () => {
+      expect(refusal(() => editButton({ part: 'base', from: 'bg-primary', to: 'bg-success', scope: {}, source: 'compound:0' }))).toEqual({ status: 400, message: expect.stringContaining('locked') })
+    })
+
+    it('does not unlock a named helper', () => {
+      expect(refusal(() => editButton({ part: 'base', from: 'py-(--py)', to: 'py-2', scope: solidPrimary }))).toEqual({ status: 400, message: expect.stringContaining('controlPadding') })
+    })
   })
 })

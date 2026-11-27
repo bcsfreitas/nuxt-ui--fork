@@ -190,13 +190,13 @@ function literalCondition(node: Node, value: string | boolean) {
   return inner.type === 'Literal' && String(inner.value) === String(value)
 }
 
-// A compound written as an object literal with exactly the scope's conditions
-function findCompoundNode(array: Node | undefined, scope: ThemeScope) {
+// A compound written as an object literal with exactly the scope's conditions, at or after `after` in the file
+function findCompoundNode(array: Node | undefined, scope: ThemeScope, after = 0) {
   if (!array || array.type !== 'ArrayExpression') {
     return undefined
   }
   return (array.elements as Array<Node | null>).find((element): element is Node => {
-    if (!element || element.type !== 'ObjectExpression') {
+    if (!element || element.type !== 'ObjectExpression' || element.start < after) {
       return false
     }
     const conditions = (element.properties as Node[]).filter(property => !['class', 'className'].includes(propertyKey(property) ?? ''))
@@ -276,6 +276,14 @@ function assertLiteral(entry: ThemeClass) {
   }
 }
 
+/**
+ * A class a `.map()` compound builds from its item (`bg-${color}` → `bg-primary`), with no named helper: locked in
+ * place, but a scoped edit can override it with a literal compound for the scope placed after it.
+ */
+function isMappedPlaceholder(layer: ThemeLayer, entry: ThemeClass) {
+  return layer.repeat === true && entry.kind === 'locked' && entry.helper === null
+}
+
 // The rule the row's class comes from: the named source, else the slot, else the widest rule that sets it
 function providerOf(input: ThemeEditInput, request: ThemeEditRequest) {
   const layers = input.map.layers.filter(layer => layer.part === request.part && classEntry(layer, request.from))
@@ -285,7 +293,10 @@ function providerOf(input: ThemeEditInput, request: ThemeEditRequest) {
   if (!provider) {
     fail(409, `The class ${request.from} is not in ${request.part}${request.source ? ` (${request.source})` : ''}`)
   }
-  assertLiteral(classEntry(provider, request.from)!)
+  const entry = classEntry(provider, request.from)!
+  if (!(Object.keys(request.scope).length && isMappedPlaceholder(provider, entry))) {
+    assertLiteral(entry)
+  }
   return provider
 }
 
@@ -303,7 +314,7 @@ function replacedEntry(layer: ThemeLayer | undefined, request: ThemeEditRequest)
   return classEntry(layer, request.from) ?? layer?.classes.find(entry => classOverrides(request.to, entry.class))
 }
 
-function writeTarget(input: ThemeEditInput, format: Format, root: Node, request: ThemeEditRequest, target: string): { splice: Splice, target: string } {
+function writeTarget(input: ThemeEditInput, format: Format, root: Node, request: ThemeEditRequest, target: string, after = 0): { splice: Splice, target: string } {
   const { map, theme } = input
   const { part, to, scope } = request
 
@@ -313,7 +324,7 @@ function writeTarget(input: ThemeEditInput, format: Format, root: Node, request:
     // A scoped edit reuses a compound written with exactly the scope's conditions, else appends one; with no scope the target is the rule that provides the class
     if (Object.keys(scope).length) {
       const property = findProperty(root, 'compoundVariants')
-      node = findCompoundNode(property && unwrap(property.value), scope)
+      node = findCompoundNode(property && unwrap(property.value), scope, after)
       if (!node) {
         return { splice: appendCompound(format, root, part, to, scope), target: 'compound:new' }
       }
@@ -398,7 +409,10 @@ export function applyThemeEdit(input: ThemeEditInput, request: ThemeEditRequest)
   }
 
   const provider = providerOf(input, request)
-  const written = writeTarget(input, format, root, request, targetOf(input, request, provider))
+  // A mapped placeholder is overridden by a literal compound for the scope after the `.map()`, never edited in place
+  const written = isMappedPlaceholder(provider, classEntry(provider, request.from)!)
+    ? writeTarget(input, format, root, request, 'compound:new', provider.at.end)
+    : writeTarget(input, format, root, request, targetOf(input, request, provider))
   const splices = [written.splice]
   const rewritten: string[] = []
   const skipped: string[] = []
