@@ -44,6 +44,7 @@ const components = [
   'form-field',
   'form',
   'header',
+  'icon',
   'input-date',
   'input-menu',
   'input-number',
