@@ -25,6 +25,11 @@ const showCode = computed(() => codeOpen.value && (route.path === '/' || (route.
 provide('code-panel', import.meta.dev)
 
 const { style: backgroundStyle } = usePlaygroundBackground()
+
+// What the Design tab's Preview switches on (icons, a description…) reaches the page's instances through UTheme
+const previewContent = usePreviewContent()
+const previewProps = computed(() => showCode.value ? previewContent.props.value : undefined)
+watch(() => route.path, () => previewContent.reset())
 </script>
 
 <template>
@@ -81,7 +86,9 @@ const { style: backgroundStyle } = usePlaygroundBackground()
       >
         <template #body>
           <div class="flex flex-col items-center justify-center min-h-full shrink-0" data-copy-element-area>
-            <NuxtPage />
+            <UTheme :props="previewProps">
+              <NuxtPage />
+            </UTheme>
           </div>
         </template>
       </UDashboardPanel>

@@ -3,9 +3,21 @@ import type { SelectItem, TabsItem } from '@nuxt/ui'
 import { useCookieRef } from '../../composables/useCookieRef'
 import { partLabel, sortVariantKeys } from '../../utils/theme-inspect'
 import type { PreviewCombo, VariantKey, VariantValue } from '../../utils/theme-inspect'
+import type { ContentToggle } from '../../utils/preview-content'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   keys: VariantKey[]
+  /** Content the Preview adds to the page's instances (Leading icon, Description…) */
+  content?: ContentToggle[]
+  /** The content props that are on, by key */
+  contentValues?: Record<string, unknown>
+}>(), {
+  content: () => [],
+  contentValues: () => ({})
+})
+
+const emit = defineEmits<{
+  'update:content': [toggle: ContentToggle, on: boolean]
 }>()
 
 const preview = defineModel<PreviewCombo>({ required: true })
@@ -87,7 +99,8 @@ const summary = computed(() => {
   const values = [...choices.value]
     .sort((a, b) => (order.includes(a.key) ? order.indexOf(a.key) : order.length) - (order.includes(b.key) ? order.indexOf(b.key) : order.length))
     .flatMap(control => control.items.find(item => item.value === idOf(control) && item.value !== UNSET)?.label ?? [])
-  return [...values, ...switches.value.filter(control => preview.value[control.key] === true).map(control => control.label)].join(' · ')
+  const content = props.content.filter(toggle => toggle.key in props.contentValues).map(toggle => toggle.label)
+  return [...values, ...content, ...switches.value.filter(control => preview.value[control.key] === true).map(control => control.label)].join(' · ')
 })
 </script>
 
@@ -150,7 +163,17 @@ const summary = computed(() => {
           </USelect>
         </div>
 
-        <div v-if="switches.length" class="mt-1 grid grid-cols-2 gap-x-4 gap-y-2">
+        <div v-if="switches.length || content.length" class="mt-1 grid grid-cols-2 gap-x-4 gap-y-2">
+          <USwitch
+            v-for="toggle in content"
+            :key="toggle.key"
+            :model-value="toggle.key in contentValues"
+            :label="toggle.label"
+            size="sm"
+            :data-preview-content="toggle.key"
+            :ui="{ label: 'font-normal text-muted' }"
+            @update:model-value="emit('update:content', toggle, $event)"
+          />
           <USwitch
             v-for="control in switches"
             :key="control.key"

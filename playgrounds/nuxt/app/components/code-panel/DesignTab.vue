@@ -7,6 +7,9 @@ import type { ThemeEdit, ThemeEditRequest } from '../../composables/useThemeEdit
 import { createClassPreview, provideClassPopover } from '../../composables/useClassPopover'
 import { useCopyElement } from '../../composables/useCopyElement'
 import { usePlaygroundMatrix, usePreviewPageSync } from '../../composables/usePlaygroundMatrix'
+import { usePreviewContent } from '../../composables/usePreviewContent'
+import { contentCombo, contentToggles, findInstances, instancePropNames, replacedVariants } from '../../utils/preview-content'
+import type { ContentToggle, WalkVNode } from '../../utils/preview-content'
 import { pageCombo } from '../../utils/matrix-sync'
 import { scopeChips } from '../../utils/class-preview'
 import { createMerge, partLabel, previewCombo, resolvePart, summarizeParts, themeParts, themeVariantKeys } from '../../utils/theme-inspect'
@@ -68,6 +71,36 @@ watch(theme, (value) => {
 
 const keys = computed(() => theme.value ? themeVariantKeys(theme.value) : [])
 usePreviewPageSync({ theme, keys, preview })
+
+// Content the Preview adds to the page's instances (icons, avatar, description…): one switch per prop the component has
+const content = usePreviewContent()
+const propNames = ref<string[]>([])
+
+function scanProps() {
+  const area = document.querySelector('[data-copy-element-area]') as (Element & { __vnode?: WalkVNode }) | null
+  propNames.value = target.value ? instancePropNames(findInstances(area?.__vnode, target.value.name)) : []
+  // A remounted tab (Code → Design) starts from the page's values: content still on keeps its variants on
+  if (Object.keys(contentValues.value).length) {
+    preview.value = contentCombo(toggles.value, contentValues.value, preview.value)
+  }
+}
+
+const toggles = computed(() => contentToggles(propNames.value, keys.value))
+const previewKeys = computed(() => {
+  const replaced = replacedVariants(toggles.value)
+  return keys.value.filter(key => !replaced.includes(key.key))
+})
+const contentValues = computed(() => content.name.value === target.value?.name ? content.values.value : {})
+
+function setContent(toggle: ContentToggle, on: boolean) {
+  if (!target.value) {
+    return
+  }
+  content.set(target.value.name, toggle.key, on ? toggle.value : undefined)
+  preview.value = contentCombo(toggles.value, content.values.value, preview.value)
+}
+
+watch([theme, matrix], () => nextTick(scanProps), { immediate: true })
 const parts = computed(() => theme.value ? summarizeParts(theme.value, preview.value, merge.value) : [])
 const rows = computed(() => theme.value ? resolvePart(theme.value, part.value, preview.value, merge.value) : [])
 
@@ -206,7 +239,13 @@ const changed = computed(() => {
       @focusout="focusedPart = undefined"
     >
       <PartsList v-model="part" :parts="parts" :changed="changed" />
-      <PreviewControls v-model="preview" :keys="keys" />
+      <PreviewControls
+        v-model="preview"
+        :keys="previewKeys"
+        :content="toggles"
+        :content-values="contentValues"
+        @update:content="setContent"
+      />
       <ClassList
         :label="partLabel(part)"
         :rows="rows"
