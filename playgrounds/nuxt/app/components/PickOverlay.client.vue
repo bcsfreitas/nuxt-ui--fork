@@ -2,15 +2,11 @@
 import { useEventListener, useRafFn } from '@vueuse/core'
 import { useDesignTarget } from '../composables/useDesignTarget'
 import { loadTheme } from '../composables/useInspectedTheme'
-import { findPick, pickPreview } from '../utils/pick-part'
-import type { PickedPart, PickInstance } from '../utils/pick-part'
+import { findPick, instanceRoot, pickPreview } from '../utils/pick-part'
+import type { PickedPart } from '../utils/pick-part'
 import { partLabel, themeParts } from '../utils/theme-inspect'
 import type { InspectableTheme, PreviewCombo } from '../utils/theme-inspect'
 import PartOutline from './code-panel/PartOutline.vue'
-
-interface Instance extends PickInstance {
-  subTree?: { el?: unknown, children?: unknown }
-}
 
 const AREA_SELECTOR = '[data-copy-element-area]'
 
@@ -35,22 +31,6 @@ watch(() => target.value?.slug, async (slug) => {
     theme.value = loaded
   }
 }, { immediate: true })
-
-function isElement(value: unknown): value is HTMLElement | SVGElement {
-  return value instanceof HTMLElement || value instanceof SVGElement
-}
-
-function rootElement(instance: Instance) {
-  const el = instance.subTree?.el
-  if (isElement(el)) {
-    return el
-  }
-  const children = instance.subTree?.children
-  if (Array.isArray(children)) {
-    return children.map(child => (child as { el?: unknown })?.el).find(isElement)
-  }
-  return undefined
-}
 
 function pickAt(element: EventTarget | null) {
   if (!theme.value || !target.value || !(element instanceof Element)) {
@@ -92,7 +72,7 @@ function onPress(event: Event) {
   // Selects on pointerdown: disabled buttons (e.g. loading) never get a click
   if (event.type === 'pointerdown' && (event as PointerEvent).button === 0 && theme.value) {
     part.value = pick.part
-    preview.value = pickPreview(theme.value, pick.owner, rootElement(pick.owner as Instance))
+    preview.value = pickPreview(theme.value, pick.owner, instanceRoot(pick.owner))
     hovered.value = pick
     measure()
   }

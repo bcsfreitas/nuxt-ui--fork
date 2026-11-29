@@ -1,7 +1,7 @@
 import { scopeCovers } from './class-preview'
 import type { EditScope } from './class-preview'
 import { PANEL_ONLY } from './matrix-sync'
-import { findPick, pickPreview } from './pick-part'
+import { findPick, instanceRoot, pickPreview } from './pick-part'
 import type { PickElement, PickInstance } from './pick-part'
 import { themeParts } from './theme-inspect'
 import type { InspectableTheme, PreviewCombo } from './theme-inspect'
@@ -14,8 +14,8 @@ export interface HighlightOptions {
   theme: InspectableTheme
   /** The Design tab Preview */
   preview: PreviewCombo
-  /** The root element an instance renders, for `pickPreview` */
-  rootOf: (owner: PickInstance) => PickElement | undefined
+  /** The root element an instance renders, for `pickPreview`; defaults to `instanceRoot` */
+  rootOf?: (owner: PickInstance) => PickElement | undefined
 }
 
 export interface HighlightRect {
@@ -34,7 +34,7 @@ export function matchesPreview(preview: PreviewCombo, combo: PreviewCombo): bool
  * The elements of `part` the page's target instances render (`[data-slot=<part>]` inside each area, owned by an
  * instance named `name`): those of the instances that match the Preview, else those of every instance.
  */
-export function highlightElements<Element extends PickElement>(areas: Iterable<Element>, { name, part, theme, preview, rootOf }: HighlightOptions): Element[] {
+export function highlightElements<Element extends PickElement>(areas: Iterable<Element>, { name, part, theme, preview, rootOf = instanceRoot }: HighlightOptions): Element[] {
   const parts = themeParts(theme)
   if (!parts.includes(part)) {
     return []

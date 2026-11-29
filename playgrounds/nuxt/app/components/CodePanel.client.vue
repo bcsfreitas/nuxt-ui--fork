@@ -47,7 +47,7 @@ const home = reactive<SourceFile>({ path: '', code: '', saved: '' })
 const homeFiles = ref<HomeFileItem[]>([])
 const loading = ref(false)
 const saving = ref(false)
-// Shared with CopyElementOverlay, which steps aside while picking
+// Pick mode of the Design tab: reset on route change, mode change and unmount
 const picking = useState('design-tab-picking', () => false)
 const part = ref('base')
 const preview = ref<PreviewCombo>({})
