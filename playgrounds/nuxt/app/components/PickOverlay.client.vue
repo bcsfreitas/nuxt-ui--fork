@@ -6,13 +6,13 @@ import { findPick, pickPreview } from '../utils/pick-part'
 import type { PickedPart, PickInstance } from '../utils/pick-part'
 import { partLabel, themeParts } from '../utils/theme-inspect'
 import type { InspectableTheme, PreviewCombo } from '../utils/theme-inspect'
+import PartOutline from './code-panel/PartOutline.vue'
 
 interface Instance extends PickInstance {
   subTree?: { el?: unknown, children?: unknown }
 }
 
 const AREA_SELECTOR = '[data-copy-element-area]'
-const TAG_HEIGHT = 24
 
 const emit = defineEmits<{
   close: []
@@ -116,43 +116,10 @@ for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click',
 useEventListener(window, 'keydown', onKeydown, { capture: true })
 useEventListener(document.documentElement, 'pointerleave', clear, { passive: true })
 useRafFn(measure)
-
-const outlineStyle = computed(() => rect.value && {
-  top: `${rect.value.top - 2}px`,
-  left: `${rect.value.left - 2}px`,
-  width: `${rect.value.width + 4}px`,
-  height: `${rect.value.height + 4}px`
-})
-
-const tagStyle = computed(() => {
-  if (!rect.value) {
-    return undefined
-  }
-  const above = rect.value.top - TAG_HEIGHT - 4 >= 0
-  const rtl = document.documentElement.dir === 'rtl'
-  return {
-    top: above ? `${rect.value.top - 4}px` : `${rect.value.bottom + 4}px`,
-    left: rtl ? `${rect.value.right + 2}px` : `${rect.value.left - 2}px`,
-    transform: `translate(${rtl ? '-100%' : '0'}, ${above ? '-100%' : '0'})`
-  }
-})
 </script>
 
 <template>
   <Teleport to="body">
-    <template v-if="hovered && rect">
-      <div
-        data-pick-overlay
-        class="fixed z-50 pointer-events-none rounded-xs ring-2 ring-info"
-        :style="outlineStyle"
-      />
-      <span
-        data-pick-overlay
-        class="fixed z-50 pointer-events-none rounded-sm bg-info px-1.5 py-0.5 text-xs font-medium text-inverted whitespace-nowrap"
-        :style="tagStyle"
-      >
-        {{ partLabel(hovered.part) }}
-      </span>
-    </template>
+    <PartOutline v-if="hovered && rect" data-pick-overlay :rect="rect" :label="partLabel(hovered.part)" />
   </Teleport>
 </template>
