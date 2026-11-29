@@ -13,6 +13,7 @@ import type { PreviewCombo } from '../../utils/theme-inspect'
 import PartsList from './PartsList.vue'
 import PreviewControls from './PreviewControls.vue'
 import ClassList from './ClassList.vue'
+import PartHighlight from './PartHighlight.vue'
 
 const props = defineProps<{
   /** Theme file path from `/api/source`, empty when the page has no theme */
@@ -95,6 +96,23 @@ if (themeEdit) {
   } satisfies ThemeEdit)
 }
 
+// The part a Parts item or a class row under the pointer (or keyboard focus) names: outlined on the page
+const hoveredPart = ref<string>()
+const focusedPart = ref<string>()
+const highlighted = computed(() => hoveredPart.value ?? focusedPart.value)
+
+function partAt(event: Event) {
+  return event.target instanceof Element ? event.target.closest<HTMLElement>('[data-part]')?.dataset.part : undefined
+}
+
+function onPointerOver(event: PointerEvent) {
+  hoveredPart.value = event.pointerType === 'touch' ? undefined : partAt(event)
+}
+
+function onFocusIn(event: FocusEvent) {
+  focusedPart.value = event.target instanceof Element && event.target.matches(':focus-visible') ? partAt(event) : undefined
+}
+
 const count = computed(() => themeEdit?.count.value ?? 0)
 const isEdited = (slot: string, cls: string) => themeEdit?.isEdited(slot, cls) ?? false
 // Classes changed per part: a class edited twice counts once, also when the second edit starts from the first one's class
@@ -152,7 +170,14 @@ const changed = computed(() => {
       />
     </div>
 
-    <div v-if="theme" class="flex flex-1 flex-col overflow-y-auto">
+    <div
+      v-if="theme"
+      class="flex flex-1 flex-col overflow-y-auto"
+      @pointerover="onPointerOver"
+      @pointerleave="hoveredPart = undefined"
+      @focusin="onFocusIn"
+      @focusout="focusedPart = undefined"
+    >
       <PartsList v-model="part" :parts="parts" :changed="changed" />
       <PreviewControls v-model="preview" :keys="keys" />
       <ClassList
@@ -165,6 +190,14 @@ const changed = computed(() => {
         @open-code="emit('open-code', $event)"
       />
     </div>
+
+    <PartHighlight
+      :part="highlighted"
+      :theme="theme"
+      :name="target.name"
+      :preview="preview"
+      :picking="picking"
+    />
 
     <div v-if="count" class="mt-auto flex items-center gap-2 px-4 py-3 border-t border-default">
       <span class="text-sm font-medium text-highlighted">{{ count }} {{ count === 1 ? 'change' : 'changes' }}</span>

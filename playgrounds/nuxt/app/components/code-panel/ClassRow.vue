@@ -48,6 +48,7 @@ defineExpose({ locked })
       type="button"
       class="flex min-h-9 w-full items-center gap-3 border-b border-default py-1.5 text-start last:border-b-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-inverted"
       :data-source="row.source"
+      :data-part="row.part"
       :data-kind="sourceClass?.kind"
       data-locked
       :aria-describedby="hintId"
@@ -85,6 +86,7 @@ defineExpose({ locked })
       type="button"
       class="flex min-h-9 w-full items-center gap-3 border-b border-default py-1.5 text-start last:border-b-0 hover:bg-elevated/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-inverted data-[state=open]:bg-elevated/50"
       :data-source="row.source"
+      :data-part="row.part"
       :data-kind="sourceClass?.kind"
     >
       <span class="w-20 shrink-0 text-sm text-muted">{{ row.label }}</span>

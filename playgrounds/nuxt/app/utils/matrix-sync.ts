@@ -15,7 +15,7 @@ export interface AttrsPatch {
 }
 
 /** Variant keys that are not component props: the component gets them from a parent (UFieldGroup) */
-const PANEL_ONLY = ['fieldGroup']
+export const PANEL_ONLY = ['fieldGroup']
 
 function attrValue(key: VariantKey, value: unknown): VariantValue | undefined {
   if (key.boolean) {
