@@ -50,13 +50,14 @@ export const controlPadding = `py-(--py) px-(--px) [--px:calc(var(--py)_+_--spac
 // Adds half the icon trim on each side so a trimmed icon keeps the control square
 export const controlPaddingSquare = `[--px:calc(var(--py)_+_var(--ui-control-icon-trim,0px)_/_2)] ${controlEnhanced}:[--px:calc(var(--py)_+_var(--ui-control-icon-trim,0px)_/_2)]`
 
-// Upstream icon box per size on the Button scale: declare it on the padded element, browsers without `lh` keep it
+// Icon per size on the Button scale, below the line height (14/14/16/16/20 px): the trim off `1lh`, and the same size as a plain
+// value for browsers without `lh`. Declare it on the padded element
 export const controlIconSize = {
-  xs: '[--ui-control-icon-size:--spacing(4)]',
-  sm: '[--ui-control-icon-size:--spacing(4)]',
-  md: '[--ui-control-icon-size:--spacing(5)]',
-  lg: '[--ui-control-icon-size:--spacing(5)]',
-  xl: '[--ui-control-icon-size:--spacing(6)]'
+  xs: '[--ui-control-icon-size:--spacing(3.5)] [--ui-control-icon-trim:--spacing(0.5)]',
+  sm: '[--ui-control-icon-size:--spacing(3.5)] [--ui-control-icon-trim:--spacing(0.5)]',
+  md: '[--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)]',
+  lg: '[--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)]',
+  xl: '[--ui-control-icon-size:--spacing(5)] [--ui-control-icon-trim:--spacing(1)]'
 } as const
 
 // Icon at the line height minus `--ui-control-icon-trim` (0 unless a control sets it), read through `--ui-control-icon-size` so a consumer

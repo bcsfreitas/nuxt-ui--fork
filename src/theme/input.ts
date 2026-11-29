@@ -6,9 +6,9 @@ import { controlEnhanced, controlIcon, controlIconSize, controlPadding, controlP
  * The field frame: the element that holds the size's `--py` and is an ancestor of both the text and the
  * leading/trailing slots (`root`, or `base` in themes without a root). It publishes the growing corner
  * to slot buttons (`--ui-frame-radius`), the slots' inline inset (icon `--py` from the edge, upstream
- * `--py + 1` without `cap` / `lh`) and the text's padding next to an icon (inset, icon at `1lh`, then `--py`).
+ * `--py + 1` without `cap` / `lh`) and the text's padding next to an icon (inset, icon at `1lh` less the size's trim, then `--py`).
  */
-export const fieldFrame = `${controlRadius('--ui-frame-radius')} [--ui-field-inset:calc(var(--py)_+_--spacing(1))] ${controlEnhanced}:[--ui-field-inset:var(--py)] ${controlEnhanced}:[--ui-field-icon-padding:calc(var(--py)_*_2_+_1lh)]`
+export const fieldFrame = `${controlRadius('--ui-frame-radius')} [--ui-field-inset:calc(var(--py)_+_--spacing(1))] ${controlEnhanced}:[--ui-field-inset:var(--py)] ${controlEnhanced}:[--ui-field-icon-padding:calc(var(--py)_*_2_+_1lh_-_var(--ui-control-icon-trim,0px)_/_2)]`
 
 // Per size: `--py`, and the upstream icon box and text padding next to an icon, kept for browsers without `cap` / `lh`
 export const fieldFrameSize = {
@@ -25,11 +25,12 @@ export default (options: Required<ModuleOptions>) => ({
     base: ['w-full rounded-(--ui-frame-radius) border-0 appearance-none placeholder:text-dimmed disabled:cursor-not-allowed disabled:opacity-75', options.theme.transitions && 'transition-colors'],
     // Slot buttons sit closest to the block edge (a button one size smaller leaves 2px), so their curve follows that gap
     leading: 'absolute inset-y-0 start-0 flex items-center ps-(--ui-field-inset) [--ui-frame-inset:--spacing(0.5)] [&_:where(button,a)]:frame-shape-(--ui-button-radius) [&_:where(button,a)]:[--ui-button-frame-radius:var(--ui-frame-shape-radius)]',
-    leadingIcon: `${controlIcon} text-dimmed`,
+    // Half the trim toward the text keeps the icon as far from the side as from the top
+    leadingIcon: `${controlIcon} ms-[calc(var(--ui-control-icon-trim,0px)_/_2)] text-dimmed`,
     leadingAvatar: 'shrink-0',
     leadingAvatarSize: '',
     trailing: 'absolute inset-y-0 end-0 flex items-center pe-(--ui-field-inset) [--ui-frame-inset:--spacing(0.5)] [&_:where(button,a)]:frame-shape-(--ui-button-radius) [&_:where(button,a)]:[--ui-button-frame-radius:var(--ui-frame-shape-radius)]',
-    trailingIcon: `${controlIcon} text-dimmed`
+    trailingIcon: `${controlIcon} me-[calc(var(--ui-control-icon-trim,0px)_/_2)] text-dimmed`
   },
   variants: {
     ...fieldGroupVariantWithRoot,
