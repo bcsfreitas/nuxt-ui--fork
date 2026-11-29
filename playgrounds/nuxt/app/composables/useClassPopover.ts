@@ -2,8 +2,8 @@ import { inject, onScopeDispose, provide, toValue, watch } from 'vue'
 import type { ComputedRef, InjectionKey, MaybeRefOrGetter } from 'vue'
 import { previewClassName, scopeCovers } from '../utils/class-preview'
 import type { EditScope, ScopeChip } from '../utils/class-preview'
-import { findPick, pickPreview } from '../utils/pick-part'
-import type { PickElement, PickInstance } from '../utils/pick-part'
+import { findPick, instanceRoot, pickPreview } from '../utils/pick-part'
+import type { PickElement } from '../utils/pick-part'
 import { themeParts } from '../utils/theme-inspect'
 import type { InspectableTheme, MergeClasses } from '../utils/theme-inspect'
 
@@ -36,10 +36,6 @@ export interface ClassPreviewOptions {
   merge: MaybeRefOrGetter<MergeClasses>
 }
 
-interface Instance extends PickInstance {
-  subTree?: { el?: unknown, children?: unknown }
-}
-
 async function compileCss(candidates: string[]) {
   const response = await fetch('/api/paper-css', {
     method: 'POST',
@@ -51,15 +47,6 @@ async function compileCss(candidates: string[]) {
   }
   const data = await response.json() as { css?: string }
   return data.css ?? ''
-}
-
-function rootElement(instance: Instance) {
-  const el = instance.subTree?.el
-  if (el instanceof Element) {
-    return el
-  }
-  const children = instance.subTree?.children
-  return Array.isArray(children) ? children.map(child => (child as { el?: unknown })?.el).find(child => child instanceof Element) : undefined
 }
 
 function isPageMutation(record: MutationRecord) {
@@ -123,7 +110,7 @@ export function createClassPreview(options: ClassPreviewOptions): ClassPreview {
         if (pick?.element !== (element as unknown as PickElement)) {
           continue
         }
-        const combo = pickPreview(theme, pick.owner, rootElement(pick.owner as Instance) as unknown as PickElement | undefined)
+        const combo = pickPreview(theme, pick.owner, instanceRoot(pick.owner))
         if (scopeCovers(scope, combo)) {
           elements.push(element)
         }

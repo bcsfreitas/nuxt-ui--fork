@@ -92,7 +92,5 @@ const { style: backgroundStyle } = usePlaygroundBackground()
     </UDashboardGroup>
 
     <AlloDials />
-
-    <CopyElementOverlay />
   </UApp>
 </template>

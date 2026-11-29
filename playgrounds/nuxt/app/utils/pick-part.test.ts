@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import button from '../../../../src/theme/button'
-import { findPick, pickPreview } from './pick-part'
+import { findPick, instanceRoot, pickPreview } from './pick-part'
 import type { PickElement, PickInstance } from './pick-part'
 
 const theme = button({ theme: { colors: ['primary', 'secondary', 'success', 'info', 'warning', 'error'], transitions: true } } as any)
@@ -108,5 +108,24 @@ describe('pickPreview', () => {
     const { root, owner } = page({ props: { color: undefined, variant: 'outline', size: undefined, label: 'Button' } })
 
     expect(pickPreview(theme, owner, root)).toMatchObject({ color: 'primary', variant: 'outline', size: 'md', leading: true })
+  })
+})
+
+describe('instanceRoot', () => {
+  it('returns the element of the subtree', () => {
+    const root = new FakeElement(undefined, 'base')
+
+    expect(instanceRoot({ subTree: { el: root } })).toBe(root)
+  })
+
+  it('returns the first element of a fragment, past its text anchor', () => {
+    const root = new FakeElement(undefined, 'base')
+
+    expect(instanceRoot({ subTree: { el: { nodeType: 3 }, children: [{ el: { nodeType: 8 } }, null, { el: root }] } })).toBe(root)
+  })
+
+  it('returns nothing for an instance that renders no element', () => {
+    expect(instanceRoot({})).toBeUndefined()
+    expect(instanceRoot({ subTree: { el: { nodeType: 8 }, children: 'text' } })).toBeUndefined()
   })
 })

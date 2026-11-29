@@ -6,6 +6,8 @@ export interface PickInstance {
   type?: { __name?: string, name?: string, __file?: string }
   props?: Record<string, unknown>
   parent?: PickInstance | null
+  /** The rendered vnode tree: `el` is the root element, or a fragment's anchor with the elements in `children` */
+  subTree?: { el?: unknown, children?: unknown }
 }
 
 /** The part of a DOM element the picker reads */
@@ -31,12 +33,27 @@ export interface PickedPart<Element extends PickElement = PickElement> {
   owner: PickInstance
 }
 
-function isLibraryComponent(instance: PickInstance) {
+export function isLibraryComponent(instance: PickInstance) {
   return /[\\/]runtime[\\/]components[\\/]/.test(instance.type?.__file ?? '')
 }
 
-function instanceName(instance: PickInstance) {
+export function instanceName(instance: PickInstance) {
   return instance.type?.__name || instance.type?.name
+}
+
+// Elements, not the text and comment nodes a fragment starts with
+function isElement(value: unknown): value is PickElement {
+  return typeof (value as PickElement | undefined)?.getAttribute === 'function'
+}
+
+/** The root element an instance renders: its subtree's element, or the first element of a fragment */
+export function instanceRoot<Element extends PickElement = PickElement>(instance: PickInstance): Element | undefined {
+  const el = instance.subTree?.el
+  if (isElement(el)) {
+    return el as Element
+  }
+  const children = instance.subTree?.children
+  return Array.isArray(children) ? children.map(child => (child as { el?: unknown } | null)?.el).find(isElement) as Element | undefined : undefined
 }
 
 // The closest library instance named `name` that renders `element`; none when the playground Navbar is on the way
