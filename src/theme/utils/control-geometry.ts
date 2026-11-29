@@ -46,8 +46,9 @@ export const controlEnhanced = 'supports-[(height:1cap)_and_(height:1lh)]'
 // Optical inline padding `--py + (1lh - 1cap) / 2` centres the cap height; without `cap` / `lh`, `--py + --spacing(1)` is the upstream padding
 export const controlPadding = `py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] ${controlEnhanced}:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)]`
 
-// Square / icon-only control. Repeats the enhanced form: a compound variant is emitted after the base's enhanced `--px` and must override it too
-export const controlPaddingSquare = `[--px:var(--py)] ${controlEnhanced}:[--px:var(--py)]`
+// Square / icon-only control. Repeats the enhanced form: a compound variant is emitted after the base's enhanced `--px` and must override it too.
+// Adds half the icon trim on each side so a trimmed icon keeps the control square
+export const controlPaddingSquare = `[--px:calc(var(--py)_+_var(--ui-control-icon-trim,0px)_/_2)] ${controlEnhanced}:[--px:calc(var(--py)_+_var(--ui-control-icon-trim,0px)_/_2)]`
 
 // Upstream icon box per size on the Button scale: declare it on the padded element, browsers without `lh` keep it
 export const controlIconSize = {
@@ -58,11 +59,12 @@ export const controlIconSize = {
   xl: '[--ui-control-icon-size:--spacing(6)]'
 } as const
 
-// Icon at the line height, read through `--ui-control-icon-size` so a consumer `size-*` still wins and old browsers keep the size's fallback
-export const controlIcon = 'shrink-0 size-(--ui-control-icon-size) supports-[height:1lh]:[--ui-control-icon-size:1lh]'
+// Icon at the line height minus `--ui-control-icon-trim` (0 unless a control sets it), read through `--ui-control-icon-size` so a consumer
+// `size-*` still wins and old browsers keep the size's fallback. Half the trim goes back as block margin, so the line box and the control height don't change
+export const controlIcon = 'shrink-0 size-(--ui-control-icon-size) my-[calc(var(--ui-control-icon-trim,0px)_/_2)] supports-[height:1lh]:[--ui-control-icon-size:calc(1lh_-_var(--ui-control-icon-trim,0px))]'
 
-// Pull-in toward the edge so the icon sits `--py` from every edge, 0 without `cap` / `lh`. Read by a plain margin utility so a consumer `ms-*` / `me-*` still wins
-const controlIconInset = `[--ui-control-icon-inset:0px] ${controlEnhanced}:[--ui-control-icon-inset:calc(var(--py)_-_var(--px))]`
+// Pull-in toward the edge so the icon sits as far from the side as from the top, 0 without `cap` / `lh`. Read by a plain margin utility so a consumer `ms-*` / `me-*` still wins
+const controlIconInset = `[--ui-control-icon-inset:0px] ${controlEnhanced}:[--ui-control-icon-inset:calc(var(--py)_-_var(--px)_+_var(--ui-control-icon-trim,0px)_/_2)]`
 
 export const controlLeadingIcon = `${controlIcon} ms-(--ui-control-icon-inset) ${controlIconInset}`
 
