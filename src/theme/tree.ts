@@ -60,7 +60,7 @@ export default (options: Required<ModuleOptions>) => ({
     },
     selected: {
       true: {
-        link: 'before:bg-elevated'
+        link: 'before:bg-selected'
       }
     },
     disabled: {

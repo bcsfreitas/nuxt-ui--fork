@@ -81,7 +81,7 @@ export default (options: Required<ModuleOptions>) => ({
     },
     active: {
       true: {
-        childLink: 'before:bg-elevated text-highlighted',
+        childLink: 'before:bg-selected text-highlighted',
         childLinkIcon: 'text-default'
       },
       false: {
@@ -204,7 +204,7 @@ export default (options: Required<ModuleOptions>) => ({
     active: true,
     highlight: false,
     class: {
-      link: 'before:bg-elevated'
+      link: 'before:bg-selected'
     }
   }, {
     variant: 'pill',

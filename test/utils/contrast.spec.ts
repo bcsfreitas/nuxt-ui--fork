@@ -303,6 +303,37 @@ describe('menu highlight', () => {
   })
 })
 
+/**
+ * Fill of the selected or active row in Tree, ContentNavigation and NavigationMenu.
+ */
+function selected(mode: string, neutral: typeof NEUTRALS[number]): Oklab {
+  return resolve('--ui-bg-selected', tokensFor(mode), colors[neutral] as Record<string, string>)
+}
+
+describe('selected fill', () => {
+  it.each(['light', 'dark'])('keeps the elevated fill in %s', (mode) => {
+    expect(tokensFor(mode)['--ui-bg-selected']).toBe('var(--ui-bg-elevated)')
+  })
+
+  describe.each(NEUTRALS)('with %s as neutral', (neutral) => {
+    // One step is at least the gap between the selected and the hovered row outside high contrast
+    it.each(HC_PAIRS)('%s and %s: the selected row is one step stronger than the hovered row', (normal, hc) => {
+      const step = ratio(selected(normal, neutral), highlight(normal, '--ui-bg', neutral))
+      const back = resolve('--ui-bg', tokensFor(hc), colors[neutral] as Record<string, string>)
+
+      expect(step).toBeGreaterThan(1.02)
+      expect(ratio(selected(hc, neutral), back)).toBeGreaterThan(highlightOn(hc, '--ui-bg', neutral))
+      expect(ratio(selected(hc, neutral), highlight(hc, '--ui-bg', neutral))).toBeGreaterThanOrEqual(step)
+    })
+
+    it.each(['light-hc', 'dark-hc'])('%s: muted text keeps 4.5:1 on the selected row', (mode) => {
+      const text = resolve('--ui-text-muted', tokensFor(mode), colors[neutral] as Record<string, string>)
+
+      expect(ratio(text, selected(mode, neutral))).toBeGreaterThanOrEqual(4.5)
+    })
+  })
+})
+
 describe('focus ring', () => {
   it.each(['light', 'dark'])('keeps the plain theme color in %s', (mode) => {
     expect(tokensFor(mode)['--ui-focus-ring-mix']).toBe('0%')
