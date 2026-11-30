@@ -79,7 +79,7 @@ export default (options: Required<ModuleOptions>) => ({
   }, {
     color: 'neutral',
     variant: 'outline',
-    class: 'ring ring-inset ring-accented text-default bg-default'
+    class: 'ring ring-inset ring-transparent shadow-(--ui-shadow-control) text-default bg-default'
   }, {
     color: 'neutral',
     variant: 'soft',
@@ -87,7 +87,7 @@ export default (options: Required<ModuleOptions>) => ({
   }, {
     color: 'neutral',
     variant: 'subtle',
-    class: 'ring ring-inset ring-accented text-default bg-elevated'
+    class: 'ring ring-inset ring-transparent shadow-(--ui-shadow-control) text-default bg-elevated'
   }, {
     square: true,
     class: controlPaddingSquare
