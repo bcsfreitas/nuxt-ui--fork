@@ -28,7 +28,7 @@ export default {
     },
     inset: {
       true: {
-        content: 'rounded-lg'
+        content: 'rounded-surface'
       }
     },
     transition: {

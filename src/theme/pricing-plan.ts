@@ -1,6 +1,6 @@
 export default {
   slots: {
-    root: 'relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6',
+    root: 'relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6',
     header: '',
     body: 'flex flex-col min-w-0',
     footer: 'flex flex-col gap-6 items-center',
