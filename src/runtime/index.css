@@ -98,6 +98,8 @@
     --ui-border-control: color-mix(in oklab, var(--ui-color-neutral-400) 25%, var(--ui-color-neutral-500));
     --ui-shadow-control: var(--shadow-control-dark);
     --ui-shadow-control-hover: var(--shadow-control-dark-hover);
+    /* A raised surface in dark mode: the controls' hairline over the light-mode shadow */
+    --ui-shadow-raised: var(--shadow-control-dark), var(--shadow-card);
 
     --ui-chart-1: var(--ui-primary);
     --ui-chart-2: var(--color-blue-400, oklch(70.7% 0.165 254.624));
