@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`BlogPost > renders with as correctly 1`] = `
-"<section data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated/50 has-[>a:focus-visible]:ring-primary"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+"<section data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-elevated)_50%,var(--ui-bg))] dark:hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-accented)_50%,var(--ui-bg-elevated))]"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
   <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
     <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 ring ring-inset ring-transparent shadow-(--ui-shadow-control) text-default bg-elevated"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
@@ -10,7 +10,7 @@ exports[`BlogPost > renders with as correctly 1`] = `
     <h2 data-slot="title" class="text-xl text-pretty font-semibold text-highlighted">Title</h2>
     <div data-slot="description" class="mt-1 text-base text-pretty text-muted">Description</div>
     <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
-      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2.5"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-9 text-lg shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="36" height="36" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
         <div data-slot="wrapper" class="">
           <!--v-if-->
           <p data-slot="name" class="font-medium text-highlighted text-sm">Benjamin Canac</p>
@@ -24,7 +24,7 @@ exports[`BlogPost > renders with as correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with as object correctly 1`] = `
-"<section data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated/50 has-[>a:focus-visible]:ring-primary"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+"<section data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-elevated)_50%,var(--ui-bg))] dark:hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-accented)_50%,var(--ui-bg-elevated))]"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
   <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
     <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 ring ring-inset ring-transparent shadow-(--ui-shadow-control) text-default bg-elevated"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
@@ -33,7 +33,7 @@ exports[`BlogPost > renders with as object correctly 1`] = `
     <h3 data-slot="title" class="text-xl text-pretty font-semibold text-highlighted">Title</h3>
     <div data-slot="description" class="mt-1 text-base text-pretty text-muted">Description</div>
     <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
-      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2.5"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-9 text-lg shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="36" height="36" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
         <div data-slot="wrapper" class="">
           <!--v-if-->
           <p data-slot="name" class="font-medium text-highlighted text-sm">Benjamin Canac</p>
@@ -47,7 +47,7 @@ exports[`BlogPost > renders with as object correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with author correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default">
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <!--v-if-->
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
@@ -55,7 +55,7 @@ exports[`BlogPost > renders with author correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
-      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2.5"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-9 text-lg shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="36" height="36" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
         <div data-slot="wrapper" class="">
           <!--v-if-->
           <p data-slot="name" class="font-medium text-highlighted text-sm">Benjamin Canac</p>
@@ -69,7 +69,7 @@ exports[`BlogPost > renders with author correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with authors correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default">
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <!--v-if-->
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
@@ -78,7 +78,7 @@ exports[`BlogPost > renders with authors correctly 1`] = `
     <!--v-if-->
     <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
       <div data-slot="root" class="inline-flex flex-row-reverse justify-end">
-        <!--v-if--><button type="button" data-slot="base" class="relative rounded-full ring-bg first:me-0 ring-2 -me-1.5"><span data-slot="root" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-elevated size-8 text-base"><img src="https://github.com/atinux.png" alt="atinux" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span></button><button type="button" data-slot="base" class="relative rounded-full ring-bg first:me-0 ring-2 -me-1.5"><span data-slot="root" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-elevated size-8 text-base"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span></button>
+        <!--v-if--><button type="button" data-slot="base" class="relative rounded-full ring-bg first:me-0 ring-2 -me-1.5"><span data-slot="root" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-elevated size-9 text-lg"><img src="https://github.com/atinux.png" alt="atinux" width="36" height="36" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span></button><button type="button" data-slot="base" class="relative rounded-full ring-bg first:me-0 ring-2 -me-1.5"><span data-slot="root" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-elevated size-9 text-lg"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="36" height="36" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span></button>
       </div>
     </div>
   </div>
@@ -87,7 +87,7 @@ exports[`BlogPost > renders with authors correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with authors slot correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated/50 has-[>a:focus-visible]:ring-primary"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-elevated)_50%,var(--ui-bg))] dark:hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-accented)_50%,var(--ui-bg-elevated))]"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
   <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
     <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 ring ring-inset ring-transparent shadow-(--ui-shadow-control) text-default bg-elevated"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
@@ -102,7 +102,7 @@ exports[`BlogPost > renders with authors slot correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with badge correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default">
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <!--v-if-->
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
@@ -119,7 +119,7 @@ exports[`BlogPost > renders with badge correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with badge object correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default">
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <!--v-if-->
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
@@ -136,14 +136,14 @@ exports[`BlogPost > renders with badge object correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with badge slot correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated/50 has-[>a:focus-visible]:ring-primary"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-elevated)_50%,var(--ui-bg))] dark:hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-accented)_50%,var(--ui-bg-elevated))]"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
   <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
     <div data-slot="meta" class="flex items-center gap-2 mb-2">Badge slot<time datetime="2024-01-01T00:00:00.000Z" data-slot="date" class="text-sm text-toned">Jan 1, 2024</time></div>
     <h2 data-slot="title" class="text-xl text-pretty font-semibold text-highlighted">Title</h2>
     <div data-slot="description" class="mt-1 text-base text-pretty text-muted">Description</div>
     <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
-      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2.5"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-9 text-lg shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="36" height="36" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
         <div data-slot="wrapper" class="">
           <!--v-if-->
           <p data-slot="name" class="font-medium text-highlighted text-sm">Benjamin Canac</p>
@@ -157,7 +157,7 @@ exports[`BlogPost > renders with badge slot correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with body slot correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated/50 has-[>a:focus-visible]:ring-primary"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-elevated)_50%,var(--ui-bg))] dark:hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-accented)_50%,var(--ui-bg-elevated))]"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
   <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">Body slot</div>
   <!--v-if-->
@@ -165,7 +165,7 @@ exports[`BlogPost > renders with body slot correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with class correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated/50 has-[>a:focus-visible]:ring-primary absolute"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+"<article data-orientation="vertical" data-slot="root" class="group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-elevated)_50%,var(--ui-bg))] dark:hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-accented)_50%,var(--ui-bg-elevated))] absolute"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
   <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
     <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 ring ring-inset ring-transparent shadow-(--ui-shadow-control) text-default bg-elevated"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
@@ -174,7 +174,7 @@ exports[`BlogPost > renders with class correctly 1`] = `
     <h2 data-slot="title" class="text-xl text-pretty font-semibold text-highlighted">Title</h2>
     <div data-slot="description" class="mt-1 text-base text-pretty text-muted">Description</div>
     <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
-      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2.5"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-9 text-lg shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="36" height="36" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
         <div data-slot="wrapper" class="">
           <!--v-if-->
           <p data-slot="name" class="font-medium text-highlighted text-sm">Benjamin Canac</p>
@@ -188,7 +188,7 @@ exports[`BlogPost > renders with class correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with date correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default">
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <!--v-if-->
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
@@ -204,7 +204,7 @@ exports[`BlogPost > renders with date correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with date slot correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated/50 has-[>a:focus-visible]:ring-primary"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-elevated)_50%,var(--ui-bg))] dark:hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-accented)_50%,var(--ui-bg-elevated))]"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
   <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
     <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 ring ring-inset ring-transparent shadow-(--ui-shadow-control) text-default bg-elevated"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
@@ -213,7 +213,7 @@ exports[`BlogPost > renders with date slot correctly 1`] = `
     <h2 data-slot="title" class="text-xl text-pretty font-semibold text-highlighted">Title</h2>
     <div data-slot="description" class="mt-1 text-base text-pretty text-muted">Description</div>
     <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
-      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2.5"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-9 text-lg shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="36" height="36" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
         <div data-slot="wrapper" class="">
           <!--v-if-->
           <p data-slot="name" class="font-medium text-highlighted text-sm">Benjamin Canac</p>
@@ -227,7 +227,7 @@ exports[`BlogPost > renders with date slot correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with description correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default">
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <!--v-if-->
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
@@ -241,7 +241,7 @@ exports[`BlogPost > renders with description correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with description slot correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated/50 has-[>a:focus-visible]:ring-primary"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-elevated)_50%,var(--ui-bg))] dark:hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-accented)_50%,var(--ui-bg-elevated))]"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
   <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
     <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 ring ring-inset ring-transparent shadow-(--ui-shadow-control) text-default bg-elevated"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
@@ -250,7 +250,7 @@ exports[`BlogPost > renders with description slot correctly 1`] = `
     <h2 data-slot="title" class="text-xl text-pretty font-semibold text-highlighted">Title</h2>
     <div data-slot="description" class="mt-1 text-base text-pretty text-muted">Description slot</div>
     <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
-      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2.5"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-9 text-lg shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="36" height="36" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
         <div data-slot="wrapper" class="">
           <!--v-if-->
           <p data-slot="name" class="font-medium text-highlighted text-sm">Benjamin Canac</p>
@@ -264,7 +264,7 @@ exports[`BlogPost > renders with description slot correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with footer slot correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated/50 has-[>a:focus-visible]:ring-primary"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-elevated)_50%,var(--ui-bg))] dark:hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-accented)_50%,var(--ui-bg-elevated))]"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
   <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
     <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 ring ring-inset ring-transparent shadow-(--ui-shadow-control) text-default bg-elevated"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
@@ -273,7 +273,7 @@ exports[`BlogPost > renders with footer slot correctly 1`] = `
     <h2 data-slot="title" class="text-xl text-pretty font-semibold text-highlighted">Title</h2>
     <div data-slot="description" class="mt-1 text-base text-pretty text-muted">Description</div>
     <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
-      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2.5"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-9 text-lg shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="36" height="36" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
         <div data-slot="wrapper" class="">
           <!--v-if-->
           <p data-slot="name" class="font-medium text-highlighted text-sm">Benjamin Canac</p>
@@ -287,7 +287,7 @@ exports[`BlogPost > renders with footer slot correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with header slot correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated/50 has-[>a:focus-visible]:ring-primary"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-elevated)_50%,var(--ui-bg))] dark:hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-accented)_50%,var(--ui-bg-elevated))]"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
   <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none">Header slot</div>
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
     <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 ring ring-inset ring-transparent shadow-(--ui-shadow-control) text-default bg-elevated"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
@@ -296,7 +296,7 @@ exports[`BlogPost > renders with header slot correctly 1`] = `
     <h2 data-slot="title" class="text-xl text-pretty font-semibold text-highlighted">Title</h2>
     <div data-slot="description" class="mt-1 text-base text-pretty text-muted">Description</div>
     <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
-      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2.5"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-9 text-lg shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="36" height="36" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
         <div data-slot="wrapper" class="">
           <!--v-if-->
           <p data-slot="name" class="font-medium text-highlighted text-sm">Benjamin Canac</p>
@@ -310,7 +310,7 @@ exports[`BlogPost > renders with header slot correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with image correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default">
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" data-slot="image" class="object-cover object-top w-full h-full"></div>
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
@@ -324,7 +324,7 @@ exports[`BlogPost > renders with image correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with orientation horizontal correctly 1`] = `
-"<article data-orientation="horizontal" data-slot="root" class="relative group/blog-post flex flex-col rounded-lg overflow-hidden lg:grid lg:grid-cols-2 lg:items-center gap-x-8 bg-default ring ring-default outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated/50 has-[>a:focus-visible]:ring-primary"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+"<article data-orientation="horizontal" data-slot="root" class="relative group/blog-post flex flex-col rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 lg:grid lg:grid-cols-2 lg:items-center gap-x-8 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-elevated)_50%,var(--ui-bg))] dark:hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-accented)_50%,var(--ui-bg-elevated))]"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
   <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col justify-center p-4 sm:p-6 lg:px-0">
     <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 ring ring-inset ring-transparent shadow-(--ui-shadow-control) text-default bg-elevated"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
@@ -333,7 +333,7 @@ exports[`BlogPost > renders with orientation horizontal correctly 1`] = `
     <h2 data-slot="title" class="text-xl text-pretty font-semibold text-highlighted">Title</h2>
     <div data-slot="description" class="mt-1 text-base text-pretty text-muted">Description</div>
     <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
-      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2.5"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-9 text-lg shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="36" height="36" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
         <div data-slot="wrapper" class="">
           <!--v-if-->
           <p data-slot="name" class="font-medium text-highlighted text-sm">Benjamin Canac</p>
@@ -347,7 +347,7 @@ exports[`BlogPost > renders with orientation horizontal correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with orientation vertical correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated/50 has-[>a:focus-visible]:ring-primary"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-elevated)_50%,var(--ui-bg))] dark:hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-accented)_50%,var(--ui-bg-elevated))]"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
   <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
     <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 ring ring-inset ring-transparent shadow-(--ui-shadow-control) text-default bg-elevated"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
@@ -356,7 +356,7 @@ exports[`BlogPost > renders with orientation vertical correctly 1`] = `
     <h2 data-slot="title" class="text-xl text-pretty font-semibold text-highlighted">Title</h2>
     <div data-slot="description" class="mt-1 text-base text-pretty text-muted">Description</div>
     <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
-      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2.5"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-9 text-lg shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="36" height="36" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
         <div data-slot="wrapper" class="">
           <!--v-if-->
           <p data-slot="name" class="font-medium text-highlighted text-sm">Benjamin Canac</p>
@@ -370,7 +370,7 @@ exports[`BlogPost > renders with orientation vertical correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with title correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default">
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <!--v-if-->
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
@@ -384,7 +384,7 @@ exports[`BlogPost > renders with title correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with title slot correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated/50 has-[>a:focus-visible]:ring-primary"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title slot" class="focus:outline-none absolute inset-0"></a>
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-elevated)_50%,var(--ui-bg))] dark:hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-accented)_50%,var(--ui-bg-elevated))]"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title slot" class="focus:outline-none absolute inset-0"></a>
   <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
     <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 ring ring-inset ring-transparent shadow-(--ui-shadow-control) text-default bg-elevated"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
@@ -393,7 +393,7 @@ exports[`BlogPost > renders with title slot correctly 1`] = `
     <h2 data-slot="title" class="text-xl text-pretty font-semibold text-highlighted">Title slot</h2>
     <div data-slot="description" class="mt-1 text-base text-pretty text-muted">Description</div>
     <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
-      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2.5"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-9 text-lg shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="36" height="36" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
         <div data-slot="wrapper" class="">
           <!--v-if-->
           <p data-slot="name" class="font-medium text-highlighted text-sm">Benjamin Canac</p>
@@ -407,7 +407,7 @@ exports[`BlogPost > renders with title slot correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with to & image correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated/50 has-[>a:focus-visible]:ring-primary"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Post link" class="focus:outline-none absolute inset-0"></a>
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-elevated)_50%,var(--ui-bg))] dark:hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-accented)_50%,var(--ui-bg-elevated))]"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Post link" class="focus:outline-none absolute inset-0"></a>
   <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
     <!--v-if-->
@@ -420,7 +420,7 @@ exports[`BlogPost > renders with to & image correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with to correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated/50 has-[>a:focus-visible]:ring-primary"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Post link" class="focus:outline-none absolute inset-0"></a>
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-elevated)_50%,var(--ui-bg))] dark:hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-accented)_50%,var(--ui-bg-elevated))]"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Post link" class="focus:outline-none absolute inset-0"></a>
   <!--v-if-->
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
     <!--v-if-->
@@ -433,7 +433,7 @@ exports[`BlogPost > renders with to correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with ui correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated/50 has-[>a:focus-visible]:ring-primary"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-elevated)_50%,var(--ui-bg))] dark:hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-accented)_50%,var(--ui-bg-elevated))]"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
   <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
     <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 ring ring-inset ring-transparent shadow-(--ui-shadow-control) text-default bg-elevated"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
@@ -442,7 +442,7 @@ exports[`BlogPost > renders with ui correctly 1`] = `
     <h2 data-slot="title" class="text-xl text-pretty font-semibold text-highlighted">Title</h2>
     <div data-slot="description" class="mt-1 text-base text-pretty text-muted">Description</div>
     <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
-      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2.5"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-9 text-lg shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="36" height="36" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
         <div data-slot="wrapper" class="">
           <!--v-if-->
           <p data-slot="name" class="font-medium text-highlighted text-sm">Benjamin Canac</p>
@@ -456,7 +456,7 @@ exports[`BlogPost > renders with ui correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with variant ghost correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated/50"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated/50"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
   <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none shadow-lg rounded-lg group-hover/blog-post:shadow-none transition-[box-shadow,border-radius] ease-out group-hover/blog-post:rounded-b-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
     <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 ring ring-inset ring-transparent shadow-(--ui-shadow-control) text-default bg-elevated"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
@@ -465,7 +465,7 @@ exports[`BlogPost > renders with variant ghost correctly 1`] = `
     <h2 data-slot="title" class="text-xl text-pretty font-semibold text-highlighted">Title</h2>
     <div data-slot="description" class="mt-1 text-base text-pretty text-muted">Description</div>
     <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
-      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2.5"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-9 text-lg shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="36" height="36" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
         <div data-slot="wrapper" class="">
           <!--v-if-->
           <p data-slot="name" class="font-medium text-highlighted text-sm">Benjamin Canac</p>
@@ -479,7 +479,7 @@ exports[`BlogPost > renders with variant ghost correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with variant naked correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col p-0 sm:p-0 outline-focus-primary has-[>a:focus-visible]:outline-3 transition"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col p-0 sm:p-0 outline-focus-primary has-[>a:focus-visible]:outline-3 transition"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
   <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none shadow-lg rounded-lg"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
     <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 ring ring-inset ring-transparent shadow-(--ui-shadow-control) text-default bg-elevated"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
@@ -488,7 +488,7 @@ exports[`BlogPost > renders with variant naked correctly 1`] = `
     <h2 data-slot="title" class="text-xl text-pretty font-semibold text-highlighted">Title</h2>
     <div data-slot="description" class="mt-1 text-base text-pretty text-muted">Description</div>
     <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
-      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2.5"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-9 text-lg shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="36" height="36" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
         <div data-slot="wrapper" class="">
           <!--v-if-->
           <p data-slot="name" class="font-medium text-highlighted text-sm">Benjamin Canac</p>
@@ -502,7 +502,7 @@ exports[`BlogPost > renders with variant naked correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with variant outline correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-default ring ring-default outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated/50 has-[>a:focus-visible]:ring-primary"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-default ring ring-default outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated/50 has-[>a:focus-visible]:ring-primary"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
   <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
     <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 ring ring-inset ring-transparent shadow-(--ui-shadow-control) text-default bg-elevated"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
@@ -511,7 +511,30 @@ exports[`BlogPost > renders with variant outline correctly 1`] = `
     <h2 data-slot="title" class="text-xl text-pretty font-semibold text-highlighted">Title</h2>
     <div data-slot="description" class="mt-1 text-base text-pretty text-muted">Description</div>
     <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
-      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2.5"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-9 text-lg shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="36" height="36" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+        <div data-slot="wrapper" class="">
+          <!--v-if-->
+          <p data-slot="name" class="font-medium text-highlighted text-sm">Benjamin Canac</p>
+          <p data-slot="description" class="text-muted text-sm">benjamincanac</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--v-if-->
+</article>"
+`;
+
+exports[`BlogPost > renders with variant shaded correctly 1`] = `
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-elevated)_50%,var(--ui-bg))] dark:hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-accented)_50%,var(--ui-bg-elevated))]"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+  <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
+  <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
+    <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 ring ring-inset ring-transparent shadow-(--ui-shadow-control) text-default bg-elevated"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <!--v-if--></span><time datetime="2024-01-01T00:00:00.000Z" data-slot="date" class="text-sm text-toned">Jan 1, 2024</time>
+    </div>
+    <h2 data-slot="title" class="text-xl text-pretty font-semibold text-highlighted">Title</h2>
+    <div data-slot="description" class="mt-1 text-base text-pretty text-muted">Description</div>
+    <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2.5"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-9 text-lg shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="36" height="36" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
         <div data-slot="wrapper" class="">
           <!--v-if-->
           <p data-slot="name" class="font-medium text-highlighted text-sm">Benjamin Canac</p>
@@ -525,7 +548,7 @@ exports[`BlogPost > renders with variant outline correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with variant soft correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-elevated/50 outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-elevated/50 outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
   <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
     <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 ring ring-inset ring-transparent shadow-(--ui-shadow-control) text-default bg-elevated"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
@@ -534,7 +557,7 @@ exports[`BlogPost > renders with variant soft correctly 1`] = `
     <h2 data-slot="title" class="text-xl text-pretty font-semibold text-highlighted">Title</h2>
     <div data-slot="description" class="mt-1 text-base text-pretty text-toned">Description</div>
     <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
-      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2.5"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-9 text-lg shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="36" height="36" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
         <div data-slot="wrapper" class="">
           <!--v-if-->
           <p data-slot="name" class="font-medium text-highlighted text-sm">Benjamin Canac</p>
@@ -548,7 +571,7 @@ exports[`BlogPost > renders with variant soft correctly 1`] = `
 `;
 
 exports[`BlogPost > renders with variant subtle correctly 1`] = `
-"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden flex flex-col bg-elevated/50 ring ring-default outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated hover:ring-accented has-[>a:focus-visible]:ring-primary"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
+"<article data-orientation="vertical" data-slot="root" class="relative group/blog-post rounded-lg overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 flex flex-col bg-elevated/50 ring ring-default outline-focus-primary has-[>a:focus-visible]:outline-3 transition hover:bg-elevated hover:ring-accented has-[>a:focus-visible]:ring-primary"><a href="https://github.com/benjamincanac" rel="noopener noreferrer" aria-label="Title" class="focus:outline-none absolute inset-0"></a>
   <div data-slot="header" class="relative overflow-hidden aspect-[16/9] w-full pointer-events-none"><img src="https://picsum.photos/640/360" alt="Title" data-slot="image" class="object-cover object-top w-full h-full transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110"></div>
   <div data-slot="body" class="min-w-0 flex-1 flex flex-col p-4 sm:p-6">
     <div data-slot="meta" class="flex items-center gap-2 mb-2"><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 ring ring-inset ring-transparent shadow-(--ui-shadow-control) text-default bg-elevated"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
@@ -557,7 +580,7 @@ exports[`BlogPost > renders with variant subtle correctly 1`] = `
     <h2 data-slot="title" class="text-xl text-pretty font-semibold text-highlighted">Title</h2>
     <div data-slot="description" class="mt-1 text-base text-pretty text-toned">Description</div>
     <div data-slot="authors" class="pt-4 mt-auto flex flex-wrap gap-x-3 gap-y-1.5">
-      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+      <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2.5"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-9 text-lg shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="36" height="36" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
         <div data-slot="wrapper" class="">
           <!--v-if-->
           <p data-slot="name" class="font-medium text-highlighted text-sm">Benjamin Canac</p>
