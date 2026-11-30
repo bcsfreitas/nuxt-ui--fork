@@ -98,3 +98,28 @@ describe('ContentNavigation', () => {
     expect(after).not.toBe(before)
   })
 })
+
+describe('ContentNavigation hover highlight', () => {
+  const navigation = [
+    { title: 'Introduction', path: '/introduction', active: true },
+    { title: 'Installation', path: '/installation' }
+  ]
+
+  const hoverSurfaces = (classes: string[]) => classes.filter(c => c.startsWith('hover:before:bg-'))
+
+  it('paints the hover surface of inactive and highlighted active links with the highlight token', async () => {
+    const wrapper = await mountSuspended(ContentNavigation, { props: { navigation, highlight: true } })
+    const [active, inactive] = wrapper.findAll('[data-slot="link"]').map(link => link.classes())
+
+    expect(hoverSurfaces(inactive!)).toEqual(['hover:before:bg-highlight'])
+    expect(hoverSurfaces(active!)).toEqual(['hover:before:bg-highlight'])
+  })
+
+  it('lets a consumer hover surface win over the highlight token', async () => {
+    const wrapper = await mountSuspended(ContentNavigation, { props: { navigation, highlight: true, ui: { link: 'hover:before:bg-accented' } } })
+
+    for (const link of wrapper.findAll('[data-slot="link"]')) {
+      expect(hoverSurfaces(link.classes())).toEqual(['hover:before:bg-accented'])
+    }
+  })
+})

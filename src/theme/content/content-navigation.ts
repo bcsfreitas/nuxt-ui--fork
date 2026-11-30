@@ -70,7 +70,7 @@ export default (options: Required<ModuleOptions>) => ({
     active: false,
     variant: 'pill',
     class: {
-      link: ['hover:text-highlighted hover:before:bg-elevated/50 data-[state=open]:text-highlighted', options.theme.transitions && 'transition-colors before:transition-colors'],
+      link: ['hover:text-highlighted hover:before:bg-highlight data-[state=open]:text-highlighted', options.theme.transitions && 'transition-colors before:transition-colors'],
       linkLeadingIcon: ['group-hover:text-default group-data-[state=open]:text-default', options.theme.transitions && 'transition-colors']
     }
   }, ...(options.theme.colors || []).map((color: string) => ({
@@ -102,7 +102,7 @@ export default (options: Required<ModuleOptions>) => ({
     highlight: true,
     disabled: false,
     class: {
-      link: ['hover:before:bg-elevated/50', options.theme.transitions && 'before:transition-colors']
+      link: ['hover:before:bg-highlight', options.theme.transitions && 'before:transition-colors']
     }
   }, {
     disabled: false,
