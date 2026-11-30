@@ -14,7 +14,7 @@ export interface SliderProps extends Pick<SliderRootProps, 'name' | 'disabled' |
    */
   as?: any
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: Slider['variants']['size']
   /**

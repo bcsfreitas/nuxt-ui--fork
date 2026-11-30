@@ -45,7 +45,7 @@ export interface FileUploadProps<M extends boolean = false, T extends FileUpload
    */
   variant?: FileUpload['variants']['variant']
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: FileUpload['variants']['size']
   /**

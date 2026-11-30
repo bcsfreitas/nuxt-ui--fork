@@ -13,7 +13,7 @@ export interface FieldGroupProps {
    */
   as?: any
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: FieldGroup['variants']['size']
   /**

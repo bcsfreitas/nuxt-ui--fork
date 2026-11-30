@@ -47,7 +47,7 @@ export interface ListboxProps<T extends ArrayOrNested<ListboxItem> = ArrayOrNest
    */
   color?: Listbox['variants']['color']
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: Listbox['variants']['size']
   /**
@@ -209,7 +209,7 @@ const virtualizerProps = toRef(() => {
   if (!props.virtualize) return false
 
   return defu(typeof props.virtualize === 'boolean' ? {} : props.virtualize, {
-    estimateSize: getEstimateSize(filteredItems.value, size.value ?? 'md', props.descriptionKey as string, !!slots['item-description'])
+    estimateSize: getEstimateSize(filteredItems.value, size.value ?? 'lg', props.descriptionKey as string, !!slots['item-description'])
   })
 })
 const inputProps = toRef(() => defu(typeof props.filter === 'object' ? props.filter : {}, { placeholder: t('listbox.search'), variant: 'none' }) as Omit<InputProps, 'modelValue' | 'defaultValue'>)

@@ -20,7 +20,7 @@ export interface UserProps {
   avatar?: Omit<AvatarProps, 'size'> & { [key: string]: any }
   chip?: boolean | Omit<ChipProps, 'size' | 'inset'>
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: User['variants']['size']
   /**

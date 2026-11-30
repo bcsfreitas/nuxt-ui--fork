@@ -54,7 +54,7 @@ export interface SelectProps<T extends ArrayOrNested<SelectItem> = ArrayOrNested
    */
   variant?: Select['variants']['variant']
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: Select['variants']['size']
   /**

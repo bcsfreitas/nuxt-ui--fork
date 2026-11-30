@@ -26,7 +26,7 @@ export interface PinInputProps<T extends PinInputType = 'text'> extends Pick<Pin
    */
   variant?: PinInput['variants']['variant']
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: PinInput['variants']['size']
   /**

@@ -23,7 +23,7 @@ export interface KbdProps {
    */
   variant?: Kbd['variants']['variant']
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: Kbd['variants']['size']
   class?: any

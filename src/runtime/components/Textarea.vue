@@ -31,7 +31,7 @@ export interface TextareaProps<T extends TextareaValue = TextareaValue, Mod exte
    */
   variant?: Textarea['variants']['variant']
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: Textarea['variants']['size']
   required?: boolean

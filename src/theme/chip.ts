@@ -52,7 +52,7 @@ export default (options: Required<ModuleOptions>) => ({
     class: 'translate-y-1/2 -translate-x-1/2 transform'
   }],
   defaultVariants: {
-    size: 'md',
+    size: 'lg',
     color: 'primary',
     position: 'top-right'
   }

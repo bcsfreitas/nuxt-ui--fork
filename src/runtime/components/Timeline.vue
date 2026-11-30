@@ -31,7 +31,7 @@ export interface TimelineProps<T extends TimelineItem = TimelineItem> {
   as?: any
   items: T[]
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: Timeline['variants']['size']
   /**

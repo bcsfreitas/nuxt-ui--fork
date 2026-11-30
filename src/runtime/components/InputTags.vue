@@ -32,7 +32,7 @@ export interface InputTagsProps<T extends InputTagItem = InputTagItem> extends P
    */
   variant?: InputTags['variants']['variant']
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: InputTags['variants']['size']
   autofocus?: boolean

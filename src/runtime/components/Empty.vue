@@ -40,7 +40,7 @@ export interface EmptyProps {
    */
   variant?: Empty['variants']['variant']
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: Empty['variants']['size']
   class?: any

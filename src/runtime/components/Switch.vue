@@ -20,7 +20,7 @@ export interface SwitchProps<T = boolean> extends Pick<SwitchRootProps<T>, 'disa
    */
   color?: Switch['variants']['color']
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: Switch['variants']['size']
   /** Highlight the ring color like a focus state. */

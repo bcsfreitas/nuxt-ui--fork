@@ -210,6 +210,6 @@ export default (options: Required<ModuleOptions>) => ({
   defaultVariants: {
     animation: 'carousel',
     color: 'primary',
-    size: 'md'
+    size: 'lg'
   }
 })

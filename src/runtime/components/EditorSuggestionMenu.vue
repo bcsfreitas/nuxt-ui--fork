@@ -41,7 +41,7 @@ export type EditorSuggestionMenuItem<H extends EditorCustomHandlers = EditorCust
 
 export interface EditorSuggestionMenuProps<T extends EditorSuggestionMenuItem = EditorSuggestionMenuItem> extends Partial<Pick<EditorMenuOptions<T>, 'editor' | 'char' | 'pluginKey' | 'filterFields' | 'limit' | 'options' | 'suggestion' | 'appendTo'>> {
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: EditorSuggestionMenu['variants']['size']
   items?: T[] | T[][]

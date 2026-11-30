@@ -23,7 +23,7 @@ export interface AvatarProps extends /** @vue-ignore */ Omit<ImgHTMLAttributes, 
   icon?: IconProps['name']
   text?: string
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: Avatar['variants']['size']
   /**

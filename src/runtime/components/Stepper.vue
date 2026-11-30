@@ -34,7 +34,7 @@ export interface StepperProps<T extends StepperItem = StepperItem> extends Pick<
   as?: any
   items: T[]
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: Stepper['variants']['size']
   /**

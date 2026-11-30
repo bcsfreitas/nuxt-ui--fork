@@ -33,7 +33,7 @@ export interface InputProps<T extends InputValue = InputValue, Mod extends Model
    */
   variant?: Input['variants']['variant']
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: Input['variants']['size']
   required?: boolean

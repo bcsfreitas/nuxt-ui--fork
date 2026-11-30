@@ -38,7 +38,7 @@ export interface ChatAttachmentProps {
    */
   status?: 'idle' | 'uploading' | 'error'
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: ChatAttachment['variants']['size']
   /**

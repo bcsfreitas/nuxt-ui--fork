@@ -61,7 +61,7 @@ export type ColorPickerProps = {
    */
   format?: 'hex' | 'rgb' | 'hsl' | 'cmyk' | 'lab'
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: ColorPicker['variants']['size']
   class?: any

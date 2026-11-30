@@ -54,7 +54,7 @@ export interface RadioGroupProps<T extends RadioGroupItem[] = RadioGroupItem[], 
   /** The value of the RadioGroup when initially rendered. Use when you do not need to control the state of the RadioGroup. */
   defaultValue?: GetModelValue<T, VK, false>
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: RadioGroup['variants']['size']
   /**

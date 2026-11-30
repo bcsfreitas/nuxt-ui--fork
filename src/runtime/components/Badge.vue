@@ -24,7 +24,7 @@ export interface BadgeProps extends Omit<UseComponentIconsProps, 'loading' | 'lo
    */
   variant?: Badge['variants']['variant']
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: Badge['variants']['size']
   /** Render the badge with equal padding on all sides. */

@@ -18,7 +18,7 @@ export interface EditorEmojiMenuItem {
 
 export interface EditorEmojiMenuProps<T extends EditorEmojiMenuItem = EditorEmojiMenuItem> extends Partial<Pick<EditorMenuOptions<T>, 'editor' | 'char' | 'pluginKey' | 'filterFields' | 'limit' | 'options' | 'suggestion' | 'appendTo'>> {
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: EditorEmojiMenu['variants']['size']
   items?: T[] | T[][]

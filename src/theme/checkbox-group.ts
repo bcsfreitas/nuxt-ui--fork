@@ -128,7 +128,7 @@ export default (options: Required<ModuleOptions>) => ({
   ],
   defaultVariants: {
     highlight: false,
-    size: 'md',
+    size: 'lg',
     variant: 'list',
     color: 'primary'
   }

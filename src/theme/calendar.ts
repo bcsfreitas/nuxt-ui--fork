@@ -174,7 +174,7 @@ export default (options: Required<ModuleOptions>) => ({
     }
   }],
   defaultVariants: {
-    size: 'md',
+    size: 'lg',
     color: 'primary',
     variant: 'solid',
     view: 'day'

@@ -73,7 +73,7 @@ export interface CommandPaletteProps<G extends CommandPaletteGroup<T> = CommandP
    */
   as?: any
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: CommandPalette['variants']['size']
   /**

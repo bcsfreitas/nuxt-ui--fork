@@ -106,7 +106,7 @@ export interface CalendarProps<R extends boolean = false, M extends boolean = fa
    */
   variant?: Calendar['variants']['variant']
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: Calendar['variants']['size']
   /** Whether or not a range of dates can be selected */

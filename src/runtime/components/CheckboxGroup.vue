@@ -55,7 +55,7 @@ export interface CheckboxGroupProps<T extends CheckboxGroupItem[] = CheckboxGrou
   /** The value of the CheckboxGroup when initially rendered. Use when you do not need to control the state of the CheckboxGroup. */
   defaultValue?: GetModelValue<T, VK, true>
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: CheckboxGroup['variants']['size']
   /**

@@ -31,7 +31,7 @@ export interface InputDateProps<R extends boolean = false> extends UseComponentI
    */
   variant?: InputDate['variants']['variant']
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: InputDate['variants']['size']
   /** Highlight the ring color like a focus state. */

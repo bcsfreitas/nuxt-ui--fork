@@ -21,7 +21,7 @@ export interface ProgressProps extends Pick<ProgressRootProps, 'getValueLabel' |
   /** Whether the progress is visually inverted. */
   inverted?: boolean
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: Progress['variants']['size']
   /**

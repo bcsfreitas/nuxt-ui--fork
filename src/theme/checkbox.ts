@@ -205,7 +205,7 @@ export default (options: Required<ModuleOptions>) => ({
   ],
   defaultVariants: {
     highlight: false,
-    size: 'md',
+    size: 'lg',
     color: 'primary',
     variant: 'list',
     indicator: 'start'

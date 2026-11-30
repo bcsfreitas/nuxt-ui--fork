@@ -81,6 +81,6 @@ export default (options: Required<ModuleOptions>) => ({
     }
   },
   defaultVariants: {
-    size: 'md'
+    size: 'lg'
   }
 })

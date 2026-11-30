@@ -85,7 +85,7 @@ export default (options: Required<ModuleOptions>) => ({
     }
   },
   defaultVariants: {
-    size: 'md',
+    size: 'lg',
     orientation: 'horizontal',
     status: 'idle',
     variant: 'card'

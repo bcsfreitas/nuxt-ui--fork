@@ -192,7 +192,7 @@ export default (options: Required<ModuleOptions>) => ({
   defaultVariants: {
     color: 'primary',
     variant: 'pill',
-    size: 'md',
+    size: 'lg',
     background: true
   }
 })

@@ -37,7 +37,7 @@ export interface InputRatingProps extends Pick<RatingRootProps, 'length' | 'step
    */
   color?: InputRating['variants']['color']
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: InputRating['variants']['size']
   /**

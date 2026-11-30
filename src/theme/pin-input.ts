@@ -86,7 +86,7 @@ export default (options: Required<ModuleOptions>) => ({
     class: 'md:text-sm'
   }],
   defaultVariants: {
-    size: 'md',
+    size: 'lg',
     color: 'primary',
     variant: 'outline'
   }

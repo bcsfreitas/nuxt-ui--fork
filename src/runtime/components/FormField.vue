@@ -22,7 +22,7 @@ export interface FormFieldProps {
   error?: boolean | string
   hint?: string
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: FormField['variants']['size']
   required?: boolean

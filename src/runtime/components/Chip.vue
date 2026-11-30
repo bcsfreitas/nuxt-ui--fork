@@ -19,7 +19,7 @@ export interface ChipProps {
    */
   color?: Chip['variants']['color']
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: Chip['variants']['size']
   /**

@@ -26,7 +26,7 @@ export interface CheckboxProps<T = boolean> extends Pick<CheckboxRootProps<T>, '
    */
   variant?: Checkbox['variants']['variant']
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: Checkbox['variants']['size']
   /**

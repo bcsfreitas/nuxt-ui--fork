@@ -22,7 +22,7 @@ export interface ButtonProps extends UseComponentIconsProps, Omit<LinkProps, 'ra
   variant?: Button['variants']['variant']
   activeVariant?: Button['variants']['variant']
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: Button['variants']['size']
   /** Render the button with equal padding on all sides. */

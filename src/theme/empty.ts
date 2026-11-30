@@ -67,6 +67,6 @@ export default {
   },
   defaultVariants: {
     variant: 'outline',
-    size: 'md'
+    size: 'lg'
   }
 }

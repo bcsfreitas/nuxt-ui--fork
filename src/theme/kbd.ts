@@ -57,6 +57,6 @@ export default (options: Required<ModuleOptions>) => ({
   defaultVariants: {
     variant: 'outline',
     color: 'neutral',
-    size: 'md'
+    size: 'lg'
   }
 })

@@ -13,7 +13,7 @@ export interface AvatarGroupProps {
    */
   as?: any
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: AvatarGroup['variants']['size']
   /**

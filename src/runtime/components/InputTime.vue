@@ -36,7 +36,7 @@ export interface InputTimeProps<R extends boolean = false> extends UseComponentI
    */
   variant?: InputTime['variants']['variant']
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: InputTime['variants']['size']
   /** Highlight the ring color like a focus state. */

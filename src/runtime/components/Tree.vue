@@ -42,7 +42,7 @@ export interface TreeProps<T extends TreeItem[] = TreeItem[], M extends boolean 
    */
   color?: Tree['variants']['color']
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: Tree['variants']['size']
   /** This function is passed the index of each item and should return a unique key for that item */
@@ -192,7 +192,7 @@ const virtualizerProps = toRef(() => {
   if (!props.virtualize) return false
 
   return defu(typeof props.virtualize === 'boolean' ? {} : props.virtualize, {
-    estimateSize: getEstimateSize(props.items || [], props.size || 'md')
+    estimateSize: getEstimateSize(props.items || [], props.size || 'lg')
   })
 })
 

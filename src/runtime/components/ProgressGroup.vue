@@ -43,7 +43,7 @@ export interface ProgressGroupProps<T extends ProgressGroupItem = ProgressGroupI
   /** Display the summed progress value. */
   status?: boolean
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: ProgressGroup['variants']['size']
   /**

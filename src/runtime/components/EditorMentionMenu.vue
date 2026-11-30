@@ -23,7 +23,7 @@ export interface EditorMentionMenuItem {
 
 export interface EditorMentionMenuProps<T extends EditorMentionMenuItem = EditorMentionMenuItem> extends Partial<Pick<EditorMenuOptions<T>, 'editor' | 'char' | 'pluginKey' | 'filterFields' | 'limit' | 'options' | 'suggestion' | 'appendTo' | 'ignoreFilter'>> {
   /**
-   * @defaultValue 'md'
+   * @defaultValue 'lg'
    */
   size?: EditorMentionMenu['variants']['size']
   items?: T[] | T[][]
