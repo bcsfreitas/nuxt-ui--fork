@@ -44,7 +44,7 @@ Use it inside a [PageSection](/docs/components/page-section) component or direct
   <UPageSection />
 
   <UPageSection :ui="{ container: 'px-0' }">
-    <UPageCTA class="rounded-none sm:rounded-xl" />
+    <UPageCTA class="rounded-none sm:rounded-surface" />
   </UPageSection>
 
   <UPageSection />

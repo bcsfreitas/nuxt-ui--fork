@@ -2,7 +2,7 @@ import type { ModuleOptions } from '../module'
 
 export default (options: Required<ModuleOptions>) => ({
   slots: {
-    root: 'relative group/blog-post flex flex-col rounded-lg overflow-hidden [&_img]:outline [&_img]:-outline-offset-1 [&_img]:outline-black/10 dark:[&_img]:outline-white/10',
+    root: 'relative group/blog-post flex flex-col rounded-surface overflow-hidden [&_img]:outline [&_img]:-outline-offset-1 [&_img]:outline-black/10 dark:[&_img]:outline-white/10',
     header: 'relative overflow-hidden aspect-[16/9] w-full pointer-events-none',
     body: 'min-w-0 flex-1 flex flex-col',
     footer: '',
@@ -45,13 +45,13 @@ export default (options: Required<ModuleOptions>) => ({
       ghost: {
         date: 'text-toned',
         description: 'text-muted',
-        header: 'shadow-lg rounded-lg'
+        header: 'shadow-lg rounded-surface'
       },
       naked: {
         root: 'p-0 sm:p-0',
         date: 'text-toned',
         description: 'text-muted',
-        header: 'shadow-lg rounded-lg'
+        header: 'shadow-lg rounded-surface'
       },
       shaded: {
         root: 'bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]',

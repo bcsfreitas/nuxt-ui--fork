@@ -20,6 +20,8 @@
   --inset-shadow-tabs-md: inset 0 0.73px 1.96px rgb(0 0 0 / 0.09);
   --inset-shadow-tabs-lg: inset 0 0.81px 2.15px rgb(0 0 0 / 0.09);
   --inset-shadow-tabs-xl: inset 0 0.88px 2.35px rgb(0 0 0 / 0.09);
+  /* Corner of large surfaces (Card, Modal, PageCard, BlogPost, PricingPlan, PageCTA, floating Slideover/Drawer) */
+  --radius-surface: var(--radius-3xl);
 }
 
 @custom-variant light (&:where(.light, .light *));

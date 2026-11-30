@@ -1,6 +1,6 @@
 export default {
   slots: {
-    root: 'rounded-3xl overflow-hidden [&_img]:outline [&_img]:-outline-offset-1 [&_img]:outline-black/10 dark:[&_img]:outline-white/10',
+    root: 'rounded-surface overflow-hidden [&_img]:outline [&_img]:-outline-offset-1 [&_img]:outline-black/10 dark:[&_img]:outline-white/10',
     header: 'p-6 sm:px-6',
     title: 'text-highlighted text-xl text-balance font-semibold',
     description: 'mt-1 text-muted text-sm text-pretty',
