@@ -75,7 +75,7 @@ export default (options: Required<ModuleOptions>) => ({
       sidebar: {},
       floating: {
         container: 'p-4 border-transparent',
-        inner: 'rounded-lg ring ring-default shadow-lg',
+        inner: 'rounded-lg shadow-(--ui-shadow-overlay)',
         rail: 'inset-y-4'
       },
       inset: {

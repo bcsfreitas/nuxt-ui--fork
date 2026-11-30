@@ -12,10 +12,8 @@
   --shadow-control-hover: 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08), 0 2px 4px 0 rgb(0 0 0 / 0.06);
   --shadow-control-dark: 0 0 0 1px rgb(255 255 255 / 0.08);
   --shadow-control-dark-hover: 0 0 0 1px rgb(255 255 255 / 0.12);
-  /* Floating surfaces (menus, popovers, dialogs): a hairline edge over the `shadow-lg` depth */
+  /* Depth of floating surfaces (menus, popovers, dialogs), drawn under the `--ui-overlay-edge` hairline */
   --shadow-overlay-depth: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-overlay: 0 0 0 1px rgb(0 0 0 / 0.08), var(--shadow-overlay-depth);
-  --shadow-overlay-dark: 0 0 0 1px rgb(255 255 255 / 0.08), var(--shadow-overlay-depth);
   /* Pill Tabs track, scaled from the xl list (48px) by list height */
   --inset-shadow-tabs-xs: inset 0 0.59px 1.56px rgb(0 0 0 / 0.09);
   --inset-shadow-tabs-sm: inset 0 0.66px 1.76px rgb(0 0 0 / 0.09);
@@ -74,8 +72,10 @@
     /* Edge of a control (Button outline, Input, Checkbox…): a hairline shadow with depth instead of a border */
     --ui-shadow-control: var(--shadow-control);
     --ui-shadow-control-hover: var(--shadow-control-hover);
-    /* Edge and depth of a floating surface (Popover, menus, Modal…) instead of a border */
-    --ui-shadow-overlay: var(--shadow-overlay);
+    /* Edge line of a floating surface (Popover, menus, Modal…), shared by its shadow and its arrow */
+    --ui-overlay-edge: rgb(0 0 0 / 0.08);
+    /* Edge and depth of a floating surface instead of a border */
+    --ui-shadow-overlay: 0 0 0 1px var(--ui-overlay-edge), var(--shadow-overlay-depth);
     /* How far the focus ring of input-like fields moves toward the main text */
     --ui-focus-ring-mix: 0%;
     /* How far focus outlines move toward the main text, and their opacity */
@@ -115,7 +115,8 @@
     --ui-shadow-control-hover: var(--shadow-control-dark-hover);
     /* A raised surface in dark mode: the controls' hairline over the light-mode shadow */
     --ui-shadow-raised: var(--shadow-control-dark), var(--shadow-card);
-    --ui-shadow-overlay: var(--shadow-overlay-dark);
+    --ui-overlay-edge: rgb(255 255 255 / 0.08);
+    --ui-shadow-overlay: 0 0 0 1px var(--ui-overlay-edge), var(--shadow-overlay-depth);
 
     --ui-chart-1: var(--ui-primary);
     --ui-chart-2: var(--color-blue-400, oklch(70.7% 0.165 254.624));
@@ -143,7 +144,7 @@
       --ui-shadow-raised: var(--shadow-card-raised);
       --ui-shadow-control: 0 0 0 1px var(--ui-border-control);
       --ui-shadow-control-hover: 0 0 0 1px var(--ui-border-control);
-      --ui-shadow-overlay: 0 0 0 1px var(--ui-border-control), var(--shadow-overlay-depth);
+      --ui-overlay-edge: var(--ui-border-control);
       --ui-focus-ring-mix: 60%;
       --ui-focus-outline-mix: 60%;
       --ui-focus-outline-alpha: 100%;
@@ -165,7 +166,7 @@
       --ui-shadow-raised: var(--shadow-card-raised);
       --ui-shadow-control: 0 0 0 1px var(--ui-border-control);
       --ui-shadow-control-hover: 0 0 0 1px var(--ui-border-control);
-      --ui-shadow-overlay: 0 0 0 1px var(--ui-border-control), var(--shadow-overlay-depth);
+      --ui-overlay-edge: var(--ui-border-control);
       --ui-focus-ring-mix: 40%;
       --ui-focus-outline-mix: 40%;
       --ui-focus-outline-alpha: 100%;
