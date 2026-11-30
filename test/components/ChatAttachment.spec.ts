@@ -67,7 +67,7 @@ describe('ChatAttachment', () => {
 describe('ChatAttachment remove button press', () => {
   const image = { name: 'photo.png', type: 'image/png', url: 'https://picsum.photos/200', removable: true }
 
-  it.each(['card', 'thumbnail'])('%s variant transitions the Button press scale', async (variant) => {
+  it.each(['card', 'thumbnail'] as const)('%s variant transitions the Button press scale', async (variant) => {
     const wrapper = await mountSuspended(ChatAttachment, { props: { ...image, variant } })
     const classes = wrapper.find('[data-slot="remove"]').classes()
 
