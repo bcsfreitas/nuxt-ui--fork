@@ -13,8 +13,8 @@ export default (options: Required<ModuleOptions>) => ({
   slots: {
     root: 'relative flex items-start',
     container: 'flex items-center',
-    base: 'rounded-sm ring ring-inset ring-transparent shadow-(--ui-shadow-control) enabled:hover:shadow-(--ui-shadow-control-hover) overflow-hidden focus-visible:outline-none',
-    indicator: 'flex items-center justify-center size-full text-inverted',
+    base: 'rounded-sm ring ring-inset ring-transparent shadow-(--ui-shadow-control) enabled:hover:shadow-(--ui-shadow-control-hover) focus-visible:outline-none',
+    indicator: 'flex items-center justify-center size-full rounded-[inherit] text-inverted',
     icon: 'shrink-0',
     wrapper: 'w-full',
     label: 'block font-medium text-default',
@@ -40,10 +40,12 @@ export default (options: Required<ModuleOptions>) => ({
     indicator: {
       start: {
         root: 'flex-row',
+        base: 'relative before:absolute before:-inset-(--ui-hit-inset) before:content-[""]',
         wrapper: 'ms-2'
       },
       end: {
         root: 'flex-row-reverse',
+        base: 'relative before:absolute before:-inset-(--ui-hit-inset) before:content-[""]',
         wrapper: 'me-2'
       },
       hidden: {
@@ -53,31 +55,31 @@ export default (options: Required<ModuleOptions>) => ({
     },
     size: {
       xs: {
-        base: 'size-3',
+        base: 'size-3 [--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1.5))] pointer-coarse:[--ui-hit-inset:var(--ui-hit-inset-group,--spacing(2.5))]',
         icon: 'size-2.5',
         container: 'h-4',
         wrapper: 'text-xs'
       },
       sm: {
-        base: 'size-3.5',
+        base: 'size-3.5 [--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1.25))] pointer-coarse:[--ui-hit-inset:var(--ui-hit-inset-group,--spacing(2.25))]',
         icon: 'size-3',
         container: 'h-4',
         wrapper: 'text-xs'
       },
       md: {
-        base: 'size-4',
+        base: 'size-4 [--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1))] pointer-coarse:[--ui-hit-inset:var(--ui-hit-inset-group,--spacing(2))]',
         icon: 'size-3.5',
         container: 'h-5',
         wrapper: 'text-sm'
       },
       lg: {
-        base: 'size-4.5',
+        base: 'size-4.5 [--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1))] pointer-coarse:[--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1.75))]',
         icon: 'size-4',
         container: 'h-5',
         wrapper: 'text-sm'
       },
       xl: {
-        base: 'size-5',
+        base: 'size-5 [--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1))] pointer-coarse:[--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1.5))]',
         icon: 'size-4.5',
         container: 'h-6',
         wrapper: 'text-base'
