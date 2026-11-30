@@ -1,6 +1,6 @@
 export default {
   slots: {
-    root: 'rounded-3xl overflow-hidden',
+    root: 'rounded-3xl overflow-hidden [&_img]:outline [&_img]:-outline-offset-1 [&_img]:outline-(--ui-text-highlighted)/10',
     header: 'p-6 sm:px-6',
     title: 'text-highlighted text-xl font-semibold',
     description: 'mt-1 text-muted text-sm',
