@@ -112,17 +112,38 @@ describe('overlay shadow token', () => {
 
   const contrast = css.indexOf('@media (prefers-contrast: more)')
 
-  it('is a hairline shadow plus depth in light mode', () => {
-    expect(block(':root, :host, .light')).toContain('--ui-shadow-overlay: var(--shadow-overlay);')
-    expect(css).toMatch(/--shadow-overlay: 0 0 0 1px rgb\(0 0 0 \/ [\d.]+\), /)
+  const formula = '--ui-shadow-overlay: 0 0 0 1px var(--ui-overlay-edge), var(--shadow-overlay-depth);'
+
+  it('is a black 8% edge plus depth in light mode', () => {
+    expect(block(':root, :host, .light')).toContain('--ui-overlay-edge: rgb(0 0 0 / 0.08);')
+    expect(block(':root, :host, .light')).toContain(formula)
   })
 
-  it('is a white 8% ring plus depth in dark mode', () => {
-    expect(block('.dark')).toContain('--ui-shadow-overlay: var(--shadow-overlay-dark);')
-    expect(css).toMatch(/--shadow-overlay-dark: 0 0 0 1px rgb\(255 255 255 \/ 0\.08\), /)
+  it('is a white 8% edge plus depth in dark mode', () => {
+    expect(block('.dark')).toContain('--ui-overlay-edge: rgb(255 255 255 / 0.08);')
+    expect(block('.dark')).toContain(formula)
   })
 
   it.each([':root, :host, .light', '.dark'])('is a solid control-edge line in high contrast (%s)', (selector) => {
-    expect(block(selector, contrast)).toContain('--ui-shadow-overlay: 0 0 0 1px var(--ui-border-control), var(--shadow-overlay-depth);')
+    expect(block(selector, contrast)).toContain('--ui-overlay-edge: var(--ui-border-control);')
+  })
+})
+
+describe('overlay arrow', () => {
+  const arrows: [string, Parameters<typeof slots>[0], string][] = [
+    ['Popover', popover, 'stroke'],
+    ['Tooltip', tooltip, 'stroke'],
+    ['DropdownMenu', dropdownMenu, 'stroke'],
+    ['Select', select, 'stroke'],
+    ['SelectMenu', selectMenu, 'stroke'],
+    ['InputMenu', inputMenu, 'stroke'],
+    ['NavigationMenu', navigationMenu, 'border']
+  ]
+
+  it.each(arrows)('%s outlines its arrow with the overlay edge color', (_, theme, property) => {
+    const arrow = slots(theme)['arrow']!
+
+    expect(arrow).toContain(`${property}-(--ui-overlay-edge)`)
+    expect(arrow).not.toContain(`${property}-default`)
   })
 })

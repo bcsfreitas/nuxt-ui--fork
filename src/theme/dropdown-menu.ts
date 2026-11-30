@@ -6,7 +6,7 @@ export default (options: Required<ModuleOptions>) => ({
     input: 'border-b border-default',
     empty: 'text-center text-muted',
     viewport: 'relative divide-y divide-default scroll-py-1 overflow-y-auto flex-1',
-    arrow: 'fill-bg stroke-default',
+    arrow: 'fill-bg stroke-(--ui-overlay-edge)',
     group: 'p-1 [--ui-frame-inset:calc(--spacing(1)+1px)] isolate',
     label: 'w-full flex items-center font-semibold text-highlighted',
     separator: '-mx-1 my-1 h-px bg-border',
