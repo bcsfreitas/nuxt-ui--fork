@@ -23,7 +23,13 @@ export function getDefaultConfig(theme?: ModuleOptions['theme']) {
     prefix: theme?.prefix,
     tv: {
       twMergeConfig: {
-        prefix: theme?.prefix
+        prefix: theme?.prefix,
+        // Theme tokens from `src/runtime/index.css` outside the t-shirt scale, so `inset-shadow-none` replaces them
+        extend: {
+          theme: {
+            'inset-shadow': ['tabs-xs', 'tabs-sm', 'tabs-md', 'tabs-lg', 'tabs-xl']
+          }
+        }
       }
     }
   }

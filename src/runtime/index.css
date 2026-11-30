@@ -12,6 +12,12 @@
   --shadow-control-hover: 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08), 0 2px 4px 0 rgb(0 0 0 / 0.06);
   --shadow-control-dark: 0 0 0 1px rgb(255 255 255 / 0.08);
   --shadow-control-dark-hover: 0 0 0 1px rgb(255 255 255 / 0.12);
+  /* Pill Tabs track, scaled from the xl list (48px) by list height */
+  --inset-shadow-tabs-xs: inset 0 0.59px 1.56px rgb(0 0 0 / 0.09);
+  --inset-shadow-tabs-sm: inset 0 0.66px 1.76px rgb(0 0 0 / 0.09);
+  --inset-shadow-tabs-md: inset 0 0.73px 1.96px rgb(0 0 0 / 0.09);
+  --inset-shadow-tabs-lg: inset 0 0.81px 2.15px rgb(0 0 0 / 0.09);
+  --inset-shadow-tabs-xl: inset 0 0.88px 2.35px rgb(0 0 0 / 0.09);
 }
 
 @custom-variant light (&:where(.light, .light *));

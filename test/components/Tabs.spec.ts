@@ -65,55 +65,61 @@ describe('Tabs', () => {
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
 
-  it('gives the pill list a soft inset edge', async () => {
-    const wrapper = await mountSuspended(Tabs, { props: { ...props, variant: 'pill' } })
-    const list = wrapper.find('[data-slot="list"]')
-
-    expect(list.classes()).toEqual(expect.arrayContaining(['ring', 'ring-inset', 'ring-accented']))
-  })
-
-  it('keeps the link list without the pill edge', async () => {
-    const wrapper = await mountSuspended(Tabs, { props: { ...props, variant: 'link' } })
-
-    expect(wrapper.find('[data-slot="list"]').classes()).not.toContain('ring-accented')
-  })
-
-  it('lets ui.list remove the pill edge', async () => {
-    const wrapper = await mountSuspended(Tabs, { props: { ...props, variant: 'pill', ui: { list: 'ring-0' } } })
+  it.each(sizes as string[])('gives the pill list a background with an inset shadow at size %s', async (size) => {
+    const wrapper = await mountSuspended(Tabs, { props: { ...props, variant: 'pill', size: size as any } })
     const classes = wrapper.find('[data-slot="list"]').classes()
 
-    expect(classes).toContain('ring-0')
+    expect(classes).toEqual(expect.arrayContaining(['bg-elevated', `inset-shadow-tabs-${size}`]))
     expect(classes).not.toContain('ring')
   })
 
-  it.each(['pill', 'link'].flatMap(variant => (sizes as string[]).map(size => [variant, size])))('gives %s triggers the Button corner at size %s', async (variant, size) => {
-    const wrapper = await mountSuspended(Tabs, { props: { ...props, variant: variant as any, size: size as any } })
-    const list = wrapper.get('[data-slot="list"]').classes()
+  it('hides the pill list background when background is false', async () => {
+    const wrapper = await mountSuspended(Tabs, { props: { ...props, variant: 'pill', background: false } })
+    const classes = wrapper.find('[data-slot="list"]').classes()
+
+    expect(classes).not.toContain('bg-elevated')
+    expect(classes.some(name => name.startsWith('inset-shadow-'))).toBe(false)
+  })
+
+  it('keeps the link list without the pill background', async () => {
+    const wrapper = await mountSuspended(Tabs, { props: { ...props, variant: 'link' } })
+    const classes = wrapper.find('[data-slot="list"]').classes()
+
+    expect(classes).not.toContain('bg-elevated')
+    expect(classes.some(name => name.startsWith('inset-shadow-'))).toBe(false)
+  })
+
+  it('lets ui.list remove the pill inset shadow', async () => {
+    const wrapper = await mountSuspended(Tabs, { props: { ...props, variant: 'pill', ui: { list: 'inset-shadow-none' } } })
+    const classes = wrapper.find('[data-slot="list"]').classes()
+
+    expect(classes).toContain('inset-shadow-none')
+    expect(classes).not.toContain('inset-shadow-tabs-md')
+  })
+
+  it.each(sizes as string[])('gives link triggers the shared geometry recipe at size %s', async (size) => {
+    const wrapper = await mountSuspended(Tabs, { props: { ...props, variant: 'link', size: size as any } })
     const trigger = wrapper.findAll('[data-slot="trigger"]')[1]!
     const classes = trigger.classes()
 
-    expect(list.some(name => name.startsWith('[--py:'))).toBe(true)
-    expect(list.some(name => name.startsWith('supports-[height:1lh]:[--ui-tabs-trigger-radius:'))).toBe(true)
     expect(classes).toContain('py-(--py)')
     expect(classes).toContain('px-(--px)')
     expect(classes).toContain('rounded-(--ui-tabs-trigger-radius)')
+    expect(classes.some(name => name.startsWith('[--py:'))).toBe(true)
+    expect(classes.some(name => name.startsWith('supports-[height:1lh]:[--ui-tabs-trigger-radius:'))).toBe(true)
     expect(trigger.get('[data-slot="leadingIcon"]').classes()).toContain('size-(--ui-control-icon-size)')
   })
 
-  it('wraps the pill list concentrically around the trigger corner', async () => {
-    const wrapper = await mountSuspended(Tabs, { props: { ...props, variant: 'pill' } })
-    const list = wrapper.get('[data-slot="list"]').classes()
+  it.each(sizes as string[])('keeps the pill trigger on the concentric segment at size %s', async (size) => {
+    const wrapper = await mountSuspended(Tabs, { props: { ...props, variant: 'pill', size: size as any } })
+    const trigger = wrapper.findAll('[data-slot="trigger"]')[1]!
+    const classes = trigger.classes()
 
-    expect(list).toContain('rounded-(--ui-tabs-list-radius)')
-    expect(list.some(name => name.startsWith('[--ui-tabs-list-radius:min(var(--ui-radius)'))).toBe(true)
-  })
-
-  it('lets a `ui.trigger` radius replace the derived corner', async () => {
-    const wrapper = await mountSuspended(Tabs, { props: { ...props, ui: { trigger: 'rounded-full' } } })
-    const classes = wrapper.findAll('[data-slot="trigger"]')[1]!.classes()
-
-    expect(classes).toContain('rounded-full')
+    expect(classes).toContain('rounded-(--ui-frame-shape-radius)')
+    expect(classes).toContain('frame-shape-md')
     expect(classes).not.toContain('rounded-(--ui-tabs-trigger-radius)')
+    expect(classes).toContain('px-(--px)')
+    expect(trigger.get('[data-slot="leadingIcon"]').classes()).toContain('size-(--ui-control-icon-size)')
   })
 
   it.each([['xs', 4], ['sm', 4], ['md', 5], ['lg', 5], ['xl', 6]])('keeps the upstream icon size as the fallback at size %s', async (size, spacing) => {

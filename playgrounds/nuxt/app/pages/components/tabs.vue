@@ -13,6 +13,7 @@ const attrs = reactive({
 })
 
 const orientation = ref('horizontal' as keyof typeof theme.variants.orientation)
+const background = ref(true)
 
 const items = [{
   label: 'Tab1',
@@ -39,11 +40,13 @@ const items = [{
     <USelect v-model="attrs.variant" :items="variants" placeholder="Variant" multiple />
     <USelect v-model="attrs.size" :items="sizes" placeholder="Size" multiple />
     <USelect v-model="orientation" :items="orientations" placeholder="Orientation" />
+    <USwitch v-model="background" label="Background" />
   </Navbar>
 
   <Matrix v-slot="props" :attrs="attrs" container-class="gap-4">
     <UTabs
       :orientation="orientation"
+      :background="background"
       :items="[{ label: 'Monthly' }, { label: 'Yearly' }]"
       :content="false"
       v-bind="props"
@@ -51,6 +54,7 @@ const items = [{
 
     <UTabs
       :orientation="orientation"
+      :background="background"
       :items="items"
       class="w-80"
       v-bind="props"

@@ -63,6 +63,11 @@ export interface TabsProps<T extends TabsItem = TabsItem> extends Pick<TabsRootP
    */
   orientation?: Tabs['variants']['orientation']
   /**
+   * Show the background behind the list of the `pill` variant.
+   * @defaultValue true
+   */
+  background?: boolean
+  /**
    * The content of the tabs, can be disabled to prevent rendering the content.
    * @defaultValue true
    */
@@ -110,6 +115,7 @@ import UBadge from './Badge.vue'
 
 const _props = withDefaults(defineProps<TabsProps<T>>(), {
   content: true,
+  background: true,
   defaultValue: '0',
   orientation: 'horizontal',
   unmountOnHide: true,
@@ -130,7 +136,8 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.tabs || {}) })({
   color: props.color,
   variant: props.variant,
   size: props.size,
-  orientation: props.orientation
+  orientation: props.orientation,
+  background: props.background
 }))
 
 const triggersRef = ref<ComponentPublicInstance[]>([])

@@ -196,6 +196,30 @@ props:
 ---
 ::
 
+### Background :badge{label="Soon" class="align-text-top"}
+
+Use the `background` prop to hide the background behind the list of the `pill` variant. Defaults to `true`.
+
+::component-code
+---
+ignore:
+  - content
+  - items
+  - class
+external:
+  - items
+externalTypes:
+  - TabsItem[]
+props:
+  background: false
+  content: false
+  items:
+    - label: Account
+    - label: Password
+  class: 'w-full'
+---
+::
+
 ### Orientation
 
 Use the `orientation` prop to change the orientation of the Tabs. Defaults to `horizontal`.

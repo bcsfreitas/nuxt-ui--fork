@@ -10,8 +10,8 @@ const ssr = (...classes: string[]) => classes.map(c => `in-[[data-slot=list]:not
 export default (options: Required<ModuleOptions>) => ({
   slots: {
     root: 'flex items-center gap-2',
-    // Sizes set `--py` and the text size on the list, so the triggers and the pill indicator share the Button corner
-    list: ['relative flex p-1 group', controlRadius('--ui-tabs-trigger-radius')],
+    // Sizes set `--py`, the list padding and the text size on the list, so the triggers and the pill indicator share the Button corner
+    list: ['relative flex p-(--ui-tabs-list-p) group', controlRadius('--ui-tabs-trigger-radius')],
     indicator: 'absolute transition-[translate,width] duration-200 ease-out motion-reduce:transition-none',
     trigger: ['group relative inline-flex items-center min-w-0 data-[state=inactive]:text-muted hover:data-[state=inactive]:not-disabled:text-default font-medium rounded-(--ui-tabs-trigger-radius)', controlPadding, 'disabled:cursor-not-allowed disabled:opacity-75', options.theme.transitions && 'transition-colors'],
     leadingIcon: controlLeadingIcon,
@@ -34,7 +34,7 @@ export default (options: Required<ModuleOptions>) => ({
     variant: {
       pill: {
         // Concentric around the triggers: their corner plus the list padding, 0 when `--ui-radius` is 0
-        list: 'bg-elevated ring ring-inset ring-accented rounded-(--ui-tabs-list-radius) [--ui-tabs-list-radius:min(var(--ui-radius)_*_100,_var(--ui-tabs-trigger-radius)_+_--spacing(1))]',
+        list: 'rounded-(--ui-tabs-list-radius) [--ui-tabs-list-radius:min(var(--ui-radius)_*_100,_var(--ui-tabs-trigger-radius)_+_var(--ui-tabs-list-p))]',
         trigger: ['grow', ssr('before:content-[\'\']', 'before:absolute', 'before:inset-0', 'before:rounded-(--ui-tabs-trigger-radius)', 'before:shadow-xs', 'before:-z-10', 'isolate')],
         indicator: 'rounded-(--ui-tabs-trigger-radius) shadow-xs'
       },
@@ -43,6 +43,10 @@ export default (options: Required<ModuleOptions>) => ({
         indicator: 'rounded-full',
         trigger: [ssr('after:content-[\'\']', 'after:absolute', 'after:rounded-full')]
       }
+    },
+    background: {
+      true: '',
+      false: ''
     },
     orientation: {
       horizontal: {
@@ -58,37 +62,78 @@ export default (options: Required<ModuleOptions>) => ({
     },
     size: {
       xs: {
-        list: `${controlPy.xs} text-xs`,
+        list: `${controlPy.xs} [--ui-tabs-list-p:--spacing(1)] text-xs`,
         trigger: `${controlIconSize.xs} gap-1`,
         leadingAvatarSize: '3xs'
       },
       sm: {
-        list: `${controlPy.sm} text-xs`,
+        list: `${controlPy.sm} [--ui-tabs-list-p:--spacing(1.25)] text-xs`,
         trigger: `${controlIconSize.sm} gap-1.5`,
         leadingAvatarSize: '3xs'
       },
       md: {
-        list: `${controlPy.md} text-sm`,
+        list: `${controlPy.md} [--ui-tabs-list-p:--spacing(1.5)] text-sm`,
         trigger: `${controlIconSize.md} gap-1.5`,
         leadingAvatarSize: '2xs'
       },
       lg: {
-        list: `${controlPy.lg} text-sm`,
+        list: `${controlPy.lg} [--ui-tabs-list-p:--spacing(1.75)] text-sm`,
         trigger: `${controlIconSize.lg} gap-2`,
         leadingAvatarSize: '2xs'
       },
       xl: {
-        list: `${controlPy.xl} text-base`,
+        list: `${controlPy.xl} [--ui-tabs-list-p:--spacing(2)] text-base`,
         trigger: `${controlIconSize.xl} gap-2`,
         leadingAvatarSize: 'xs'
       }
     }
   },
   compoundVariants: [{
+    variant: 'pill',
+    background: true,
+    class: {
+      list: 'bg-elevated'
+    }
+  }, {
+    variant: 'pill',
+    background: true,
+    size: 'xs',
+    class: {
+      list: 'inset-shadow-tabs-xs'
+    }
+  }, {
+    variant: 'pill',
+    background: true,
+    size: 'sm',
+    class: {
+      list: 'inset-shadow-tabs-sm'
+    }
+  }, {
+    variant: 'pill',
+    background: true,
+    size: 'md',
+    class: {
+      list: 'inset-shadow-tabs-md'
+    }
+  }, {
+    variant: 'pill',
+    background: true,
+    size: 'lg',
+    class: {
+      list: 'inset-shadow-tabs-lg'
+    }
+  }, {
+    variant: 'pill',
+    background: true,
+    size: 'xl',
+    class: {
+      list: 'inset-shadow-tabs-xl'
+    }
+  }, {
     orientation: 'horizontal',
     variant: 'pill',
     class: {
-      indicator: 'inset-y-1'
+      indicator: 'inset-y-(--ui-tabs-list-p)'
     }
   }, {
     orientation: 'horizontal',
@@ -102,7 +147,7 @@ export default (options: Required<ModuleOptions>) => ({
     orientation: 'vertical',
     variant: 'pill',
     class: {
-      indicator: 'inset-x-1',
+      indicator: 'inset-x-(--ui-tabs-list-p)',
       list: 'items-center',
       trigger: 'w-full justify-center'
     }
@@ -147,6 +192,7 @@ export default (options: Required<ModuleOptions>) => ({
   defaultVariants: {
     color: 'primary',
     variant: 'pill',
-    size: 'md'
+    size: 'md',
+    background: true
   }
 })
