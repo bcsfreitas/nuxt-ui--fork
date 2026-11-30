@@ -31,10 +31,7 @@ export default (options: Required<ModuleOptions>) => ({
       soft: '',
       subtle: '',
       ghost: '',
-      link: '',
-      pastel: 'mesh mesh-pastel text-highlighted dark:text-inverted ring-2 ring-inset ring-white dark:ring-white/20 shadow-mesh font-semibold hover:brightness-105 active:brightness-95',
-      drift: 'mesh-tint-from-color mesh-drift hover:not-disabled:not-aria-disabled:[animation-play-state:running] focus-visible:[animation-play-state:running] text-white ring-2 ring-inset ring-white dark:ring-white/20 shadow-mesh font-semibold hover:brightness-105 active:brightness-95',
-      banded: 'mesh-banded text-white ring-2 ring-inset ring-white dark:ring-white/20 shadow-mesh font-semibold hover:brightness-105 active:brightness-95'
+      link: ''
     },
     size: {
       xs: {
@@ -133,7 +130,7 @@ export default (options: Required<ModuleOptions>) => ({
     color: 'neutral',
     variant: 'link',
     class: 'text-muted hover:text-default active:text-default disabled:text-muted aria-disabled:text-muted outline-inverted/25 focus-visible:outline-3'
-  }, { color: 'primary', variant: 'drift', class: '[--ui-mesh-tint:var(--ui-primary)] outline-primary/40 focus-visible:outline-3' }, { color: 'primary', variant: 'pastel', class: '[--ui-mesh-tint:var(--ui-primary)] outline-primary/40 focus-visible:outline-3' }, { color: 'primary', variant: 'banded', class: '[--ui-mesh-tint:var(--ui-primary)] outline-primary/40 focus-visible:outline-3' }, { color: 'secondary', variant: 'drift', class: '[--ui-mesh-tint:var(--ui-secondary)] outline-secondary/40 focus-visible:outline-3' }, { color: 'secondary', variant: 'pastel', class: '[--ui-mesh-tint:var(--ui-secondary)] outline-secondary/40 focus-visible:outline-3' }, { color: 'secondary', variant: 'banded', class: '[--ui-mesh-tint:var(--ui-secondary)] outline-secondary/40 focus-visible:outline-3' }, { color: 'success', variant: 'drift', class: '[--ui-mesh-tint:var(--ui-success)] outline-success/40 focus-visible:outline-3' }, { color: 'success', variant: 'pastel', class: '[--ui-mesh-tint:var(--ui-success)] outline-success/40 focus-visible:outline-3' }, { color: 'success', variant: 'banded', class: '[--ui-mesh-tint:var(--ui-success)] outline-success/40 focus-visible:outline-3' }, { color: 'info', variant: 'drift', class: '[--ui-mesh-tint:var(--ui-info)] outline-info/40 focus-visible:outline-3' }, { color: 'info', variant: 'pastel', class: '[--ui-mesh-tint:var(--ui-info)] outline-info/40 focus-visible:outline-3' }, { color: 'info', variant: 'banded', class: '[--ui-mesh-tint:var(--ui-info)] outline-info/40 focus-visible:outline-3' }, { color: 'warning', variant: 'drift', class: '[--ui-mesh-tint:var(--ui-warning)] outline-warning/40 focus-visible:outline-3' }, { color: 'warning', variant: 'pastel', class: '[--ui-mesh-tint:var(--ui-warning)] outline-warning/40 focus-visible:outline-3' }, { color: 'warning', variant: 'banded', class: '[--ui-mesh-tint:var(--ui-warning)] outline-warning/40 focus-visible:outline-3' }, { color: 'error', variant: 'drift', class: '[--ui-mesh-tint:var(--ui-error)] outline-error/40 focus-visible:outline-3' }, { color: 'error', variant: 'pastel', class: '[--ui-mesh-tint:var(--ui-error)] outline-error/40 focus-visible:outline-3' }, { color: 'error', variant: 'banded', class: '[--ui-mesh-tint:var(--ui-error)] outline-error/40 focus-visible:outline-3' }, { color: 'neutral', variant: 'drift', class: '[--ui-mesh-tint:var(--ui-color-neutral-700)] outline-inverted/40 focus-visible:outline-3' }, { color: 'neutral', variant: 'pastel', class: '[--ui-mesh-tint:var(--ui-color-neutral-700)] outline-inverted/40 focus-visible:outline-3' }, { color: 'neutral', variant: 'banded', class: '[--ui-mesh-tint:var(--ui-color-neutral-700)] outline-inverted/40 focus-visible:outline-3' }, {
+  }, {
     square: true,
     class: controlPaddingSquare
   }, {
