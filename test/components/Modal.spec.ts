@@ -77,3 +77,29 @@ describe('Modal', () => {
     })
   })
 })
+
+describe('Modal softer exits', () => {
+  const props = { open: true, portal: false }
+
+  it('closes in 150ms and opens in 200ms, both ease-out', async () => {
+    const wrapper = await mountSuspended(Modal, { props })
+
+    expect(wrapper.get('[data-slot="overlay"]').classes()).toEqual(expect.arrayContaining([
+      'data-[state=open]:animate-[fade-in_200ms_var(--ease-out)]',
+      'data-[state=closed]:animate-[fade-out_150ms_var(--ease-out)]'
+    ]))
+    expect(wrapper.get('[data-slot="content"]').classes()).toEqual(expect.arrayContaining([
+      'data-[state=open]:animate-[scale-in_200ms_var(--ease-out)]',
+      'data-[state=closed]:animate-[scale-out_150ms_var(--ease-out)]'
+    ]))
+  })
+
+  it('lets a consumer exit animation win', async () => {
+    const wrapper = await mountSuspended(Modal, { props: { ...props, ui: { overlay: 'data-[state=closed]:animate-[fade-out_300ms_linear]', content: 'data-[state=closed]:animate-none' } } })
+
+    const overlay = wrapper.get('[data-slot="overlay"]').classes().filter(c => c.startsWith('data-[state=closed]:animate-'))
+    const content = wrapper.get('[data-slot="content"]').classes().filter(c => c.startsWith('data-[state=closed]:animate-'))
+    expect(overlay).toEqual(['data-[state=closed]:animate-[fade-out_300ms_linear]'])
+    expect(content).toEqual(['data-[state=closed]:animate-none'])
+  })
+})

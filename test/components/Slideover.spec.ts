@@ -77,3 +77,34 @@ describe('Slideover', () => {
     })
   })
 })
+
+describe('Slideover softer exits', () => {
+  const props = { open: true, portal: false }
+
+  it('closes the overlay in 150ms and opens it in 200ms, both ease-out', async () => {
+    const wrapper = await mountSuspended(Slideover, { props })
+
+    expect(wrapper.get('[data-slot="overlay"]').classes()).toEqual(expect.arrayContaining([
+      'data-[state=open]:animate-[fade-in_200ms_var(--ease-out)]',
+      'data-[state=closed]:animate-[fade-out_150ms_var(--ease-out)]'
+    ]))
+  })
+
+  it.each(['top', 'right', 'bottom', 'left'])('closes the %s side in 150ms and opens it in 200ms, both ease-out', async (side) => {
+    const wrapper = await mountSuspended(Slideover, { props: { ...props, side: side as any } })
+
+    expect(wrapper.get('[data-slot="content"]').classes()).toEqual(expect.arrayContaining([
+      `data-[state=open]:animate-[slide-in-from-${side}_200ms_var(--ease-out)]`,
+      `data-[state=closed]:animate-[slide-out-to-${side}_150ms_var(--ease-out)]`
+    ]))
+  })
+
+  it('lets a consumer exit animation win', async () => {
+    const wrapper = await mountSuspended(Slideover, { props: { ...props, ui: { overlay: 'data-[state=closed]:animate-[fade-out_300ms_linear]', content: 'data-[state=closed]:animate-none' } } })
+
+    const overlay = wrapper.get('[data-slot="overlay"]').classes().filter(c => c.startsWith('data-[state=closed]:animate-'))
+    const content = wrapper.get('[data-slot="content"]').classes().filter(c => c.startsWith('data-[state=closed]:animate-'))
+    expect(overlay).toEqual(['data-[state=closed]:animate-[fade-out_300ms_linear]'])
+    expect(content).toEqual(['data-[state=closed]:animate-none'])
+  })
+})
