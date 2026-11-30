@@ -83,7 +83,7 @@ export interface PricingPlanProps {
    */
   orientation?: PricingPlan['variants']['orientation']
   /**
-   * @defaultValue 'outline'
+   * @defaultValue 'shaded'
    */
   variant?: PricingPlan['variants']['variant']
   /** Display a ring around the pricing plan to highlight it. */

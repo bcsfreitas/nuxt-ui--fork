@@ -294,9 +294,9 @@ props:
 Use the `onClick` field to add a click handler to trigger the plan purchase.
 ::
 
-### Variant
+### Variant :badge{label="Soon" class="align-text-top"}
 
-Use the `variant` prop to change the variant of the PricingPlan.
+Use the `variant` prop to change the variant of the PricingPlan. Defaults to `shaded`, the same surface as the [Card](/docs/components/card): lifted off the page by a soft shadow instead of a border, and on the elevated background with a hairline edge in dark mode.
 
 ::component-code
 ---

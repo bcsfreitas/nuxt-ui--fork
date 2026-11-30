@@ -82,4 +82,25 @@ describe('PricingPlan', () => {
     })
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
+
+  describe('shaded surface', () => {
+    const surface = (wrapper: any): string[] => (wrapper.find('[data-slot="root"]').element.className as string).split(' ')
+
+    it('is the default surface', async () => {
+      const wrapper = await mountSuspended(PricingPlan, { props: { title: 'Title' } })
+      const classes = surface(wrapper)
+
+      expect(classes).toContain('bg-(--ui-card-bg)')
+      expect(classes).toContain('shadow-(--ui-card-shadow)')
+      expect(classes.filter(c => /^ring(?:-|$)/.test(c))).toEqual([])
+    })
+
+    it('lets a consumer surface win over the shaded surface in every color mode', async () => {
+      const wrapper = await mountSuspended(PricingPlan, { props: { title: 'Title', class: 'bg-accented shadow-lg' } })
+      const classes = surface(wrapper)
+
+      expect(classes.filter(c => /^(?:dark:)?(?:hover:)?bg-/.test(c))).toEqual(['bg-accented'])
+      expect(classes.filter(c => /^(?:dark:)?(?:hover:)?(?:shadow|ring)(?:-|$)/.test(c))).toEqual(['shadow-lg'])
+    })
+  })
 })

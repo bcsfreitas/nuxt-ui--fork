@@ -2,7 +2,7 @@ import type { ModuleOptions } from '../module'
 
 export default (options: Required<ModuleOptions>) => ({
   slots: {
-    root: 'relative group/blog-post flex flex-col rounded-lg overflow-hidden',
+    root: 'relative group/blog-post flex flex-col rounded-lg overflow-hidden [&_img]:outline [&_img]:-outline-offset-1 [&_img]:outline-black/10 dark:[&_img]:outline-white/10',
     header: 'relative overflow-hidden aspect-[16/9] w-full pointer-events-none',
     body: 'min-w-0 flex-1 flex flex-col',
     footer: '',
@@ -52,6 +52,11 @@ export default (options: Required<ModuleOptions>) => ({
         date: 'text-toned',
         description: 'text-muted',
         header: 'shadow-lg rounded-lg'
+      },
+      shaded: {
+        root: 'bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]',
+        date: 'text-toned',
+        description: 'text-muted'
       }
     },
     to: {
@@ -97,6 +102,12 @@ export default (options: Required<ModuleOptions>) => ({
       header: ['group-hover/blog-post:shadow-none', options.theme.transitions && 'transition-[box-shadow,border-radius] ease-out']
     }
   }, {
+    variant: 'shaded',
+    to: true,
+    class: {
+      root: 'hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-elevated)_50%,var(--ui-bg))] dark:hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-accented)_50%,var(--ui-bg-elevated))]'
+    }
+  }, {
     variant: 'ghost',
     to: true,
     orientation: 'vertical',
@@ -119,6 +130,6 @@ export default (options: Required<ModuleOptions>) => ({
     }
   }],
   defaultVariants: {
-    variant: 'outline'
+    variant: 'shaded'
   }
 })
