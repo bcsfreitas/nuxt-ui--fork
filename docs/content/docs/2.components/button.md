@@ -308,6 +308,21 @@ slots:
 Button
 ::
 
+### Press feedback :badge{label="Soon" class="align-text-top"}
+
+Every variant except `link` scales down to `0.96` while pressed. Disabled and loading Buttons don't scale, and neither does any Button when the user prefers reduced motion. Add `active:scale-100` to the `class` prop to turn it off.
+
+::component-code
+---
+props:
+  class: 'active:scale-100'
+slots:
+  default: Button
+---
+
+Button
+::
+
 ## Examples
 
 ### `class` prop
