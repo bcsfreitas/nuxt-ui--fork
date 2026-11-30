@@ -76,4 +76,23 @@ describe('Modal', () => {
       expect(await renderSSR({ open: true, unmountOnHide: false, title: TITLE })).not.toContain(TITLE)
     })
   })
+
+  describe('text wrapping', () => {
+    const wrapClasses = (classes: string[]) => classes.filter(c => /^text-(?:wrap|nowrap|balance|pretty)$/.test(c))
+
+    it('balances the title and keeps orphans out of the description', async () => {
+      const wrapper = await mountSuspended(Modal, { props: { open: true, portal: false, title: 'Title', description: 'Description' } })
+
+      expect(wrapClasses(wrapper.find('[data-slot="title"]').classes())).toEqual(['text-balance'])
+      expect(wrapClasses(wrapper.find('[data-slot="description"]').classes())).toEqual(['text-pretty'])
+    })
+
+    it('lets a consumer ui.title and ui.description win', async () => {
+      const wrapper = await mountSuspended(Modal, { props: { open: true, portal: false, title: 'Title', description: 'Description', ui: { title: 'text-pretty text-lg', description: 'text-balance' } } })
+
+      expect(wrapClasses(wrapper.find('[data-slot="title"]').classes())).toEqual(['text-pretty'])
+      expect(wrapper.find('[data-slot="title"]').classes()).toContain('text-lg')
+      expect(wrapClasses(wrapper.find('[data-slot="description"]').classes())).toEqual(['text-balance'])
+    })
+  })
 })

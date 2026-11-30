@@ -6,8 +6,8 @@ export default {
     wrapper: '',
     body: 'flex-1 p-4 sm:p-6',
     footer: 'flex items-center gap-1.5 p-4 sm:px-6',
-    title: 'text-highlighted font-semibold',
-    description: 'mt-1 text-muted text-sm',
+    title: 'text-highlighted text-balance font-semibold',
+    description: 'mt-1 text-muted text-sm text-pretty',
     close: 'absolute top-4 end-4'
   },
   variants: {
