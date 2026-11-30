@@ -80,7 +80,7 @@ exports[`Slideover > renders with bottom side inset correctly 1`] = `
 
 
 <div data-state="open" style="pointer-events: auto;" data-slot="overlay" class="fixed inset-0 bg-elevated/75 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_150ms_var(--ease-out)]"></div>
-<div data-dismissable-layer="" style="pointer-events: auto;" tabindex="-1" data-side="bottom" data-slot="content" class="fixed bg-default divide-y divide-default shadow-(--ui-slideover-shadow) [--ui-slideover-shadow:0_0_#0000] sm:[--ui-slideover-shadow:var(--ui-shadow-overlay)] flex flex-col focus:outline-none rounded-lg max-h-[calc(100%-2rem)] inset-x-4 bottom-4 data-[state=open]:animate-[slide-in-from-bottom_200ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-bottom_150ms_var(--ease-out)]" id="" role="dialog" aria-describedby="reka-dialog-description-v-0-0-1" aria-labelledby="reka-dialog-title-v-0-0-0" data-state="open">
+<div data-dismissable-layer="" style="pointer-events: auto;" tabindex="-1" data-side="bottom" data-slot="content" class="fixed bg-default divide-y divide-default shadow-(--ui-slideover-shadow) [--ui-slideover-shadow:0_0_#0000] sm:[--ui-slideover-shadow:var(--ui-shadow-overlay)] flex flex-col focus:outline-none rounded-surface max-h-[calc(100%-2rem)] inset-x-4 bottom-4 data-[state=open]:animate-[slide-in-from-bottom_200ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-bottom_150ms_var(--ease-out)]" id="" role="dialog" aria-describedby="reka-dialog-description-v-0-0-1" aria-labelledby="reka-dialog-title-v-0-0-0" data-state="open">
   <!--v-if-->
   <div data-slot="header" class="flex items-center gap-1.5 p-4 sm:px-6 min-h-(--ui-header-height)">
     <div data-slot="wrapper" class="">
@@ -331,7 +331,7 @@ exports[`Slideover > renders with left side inset correctly 1`] = `
 
 
 <div data-state="open" style="pointer-events: auto;" data-slot="overlay" class="fixed inset-0 bg-elevated/75 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_150ms_var(--ease-out)]"></div>
-<div data-dismissable-layer="" style="pointer-events: auto;" tabindex="-1" data-side="left" data-slot="content" class="fixed bg-default divide-y divide-default shadow-(--ui-slideover-shadow) [--ui-slideover-shadow:0_0_#0000] sm:[--ui-slideover-shadow:var(--ui-shadow-overlay)] flex flex-col focus:outline-none sm:max-w-md rounded-lg w-[calc(100%-2rem)] inset-y-4 left-4 data-[state=open]:animate-[slide-in-from-left_200ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-left_150ms_var(--ease-out)]" id="" role="dialog" aria-describedby="reka-dialog-description-v-0-0-1" aria-labelledby="reka-dialog-title-v-0-0-0" data-state="open">
+<div data-dismissable-layer="" style="pointer-events: auto;" tabindex="-1" data-side="left" data-slot="content" class="fixed bg-default divide-y divide-default shadow-(--ui-slideover-shadow) [--ui-slideover-shadow:0_0_#0000] sm:[--ui-slideover-shadow:var(--ui-shadow-overlay)] flex flex-col focus:outline-none sm:max-w-md rounded-surface w-[calc(100%-2rem)] inset-y-4 left-4 data-[state=open]:animate-[slide-in-from-left_200ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-left_150ms_var(--ease-out)]" id="" role="dialog" aria-describedby="reka-dialog-description-v-0-0-1" aria-labelledby="reka-dialog-title-v-0-0-0" data-state="open">
   <!--v-if-->
   <div data-slot="header" class="flex items-center gap-1.5 p-4 sm:px-6 min-h-(--ui-header-height)">
     <div data-slot="wrapper" class="">
@@ -408,7 +408,7 @@ exports[`Slideover > renders with right side inset correctly 1`] = `
 
 
 <div data-state="open" style="pointer-events: auto;" data-slot="overlay" class="fixed inset-0 bg-elevated/75 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_150ms_var(--ease-out)]"></div>
-<div data-dismissable-layer="" style="pointer-events: auto;" tabindex="-1" data-side="right" data-slot="content" class="fixed bg-default divide-y divide-default shadow-(--ui-slideover-shadow) [--ui-slideover-shadow:0_0_#0000] sm:[--ui-slideover-shadow:var(--ui-shadow-overlay)] flex flex-col focus:outline-none sm:max-w-md rounded-lg w-[calc(100%-2rem)] inset-y-4 right-4 data-[state=open]:animate-[slide-in-from-right_200ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-right_150ms_var(--ease-out)]" id="" role="dialog" aria-describedby="reka-dialog-description-v-0-0-1" aria-labelledby="reka-dialog-title-v-0-0-0" data-state="open">
+<div data-dismissable-layer="" style="pointer-events: auto;" tabindex="-1" data-side="right" data-slot="content" class="fixed bg-default divide-y divide-default shadow-(--ui-slideover-shadow) [--ui-slideover-shadow:0_0_#0000] sm:[--ui-slideover-shadow:var(--ui-shadow-overlay)] flex flex-col focus:outline-none sm:max-w-md rounded-surface w-[calc(100%-2rem)] inset-y-4 right-4 data-[state=open]:animate-[slide-in-from-right_200ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-right_150ms_var(--ease-out)]" id="" role="dialog" aria-describedby="reka-dialog-description-v-0-0-1" aria-labelledby="reka-dialog-title-v-0-0-0" data-state="open">
   <!--v-if-->
   <div data-slot="header" class="flex items-center gap-1.5 p-4 sm:px-6 min-h-(--ui-header-height)">
     <div data-slot="wrapper" class="">
@@ -514,7 +514,7 @@ exports[`Slideover > renders with top side inset correctly 1`] = `
 
 
 <div data-state="open" style="pointer-events: auto;" data-slot="overlay" class="fixed inset-0 bg-elevated/75 data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_150ms_var(--ease-out)]"></div>
-<div data-dismissable-layer="" style="pointer-events: auto;" tabindex="-1" data-side="top" data-slot="content" class="fixed bg-default divide-y divide-default shadow-(--ui-slideover-shadow) [--ui-slideover-shadow:0_0_#0000] sm:[--ui-slideover-shadow:var(--ui-shadow-overlay)] flex flex-col focus:outline-none rounded-lg max-h-[calc(100%-2rem)] inset-x-4 top-4 data-[state=open]:animate-[slide-in-from-top_200ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-top_150ms_var(--ease-out)]" id="" role="dialog" aria-describedby="reka-dialog-description-v-0-0-1" aria-labelledby="reka-dialog-title-v-0-0-0" data-state="open">
+<div data-dismissable-layer="" style="pointer-events: auto;" tabindex="-1" data-side="top" data-slot="content" class="fixed bg-default divide-y divide-default shadow-(--ui-slideover-shadow) [--ui-slideover-shadow:0_0_#0000] sm:[--ui-slideover-shadow:var(--ui-shadow-overlay)] flex flex-col focus:outline-none rounded-surface max-h-[calc(100%-2rem)] inset-x-4 top-4 data-[state=open]:animate-[slide-in-from-top_200ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-top_150ms_var(--ease-out)]" id="" role="dialog" aria-describedby="reka-dialog-description-v-0-0-1" aria-labelledby="reka-dialog-title-v-0-0-0" data-state="open">
   <!--v-if-->
   <div data-slot="header" class="flex items-center gap-1.5 p-4 sm:px-6 min-h-(--ui-header-height)">
     <div data-slot="wrapper" class="">

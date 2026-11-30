@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`PricingPlan > renders with as correctly 1`] = `
-"<section data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<section data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -32,7 +32,7 @@ exports[`PricingPlan > renders with as correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with as object correctly 1`] = `
-"<section data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<section data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -63,7 +63,7 @@ exports[`PricingPlan > renders with as object correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with badge correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -79,7 +79,7 @@ exports[`PricingPlan > renders with badge correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with badge object correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -95,7 +95,7 @@ exports[`PricingPlan > renders with badge object correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with badge slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -125,7 +125,7 @@ exports[`PricingPlan > renders with badge slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with billing cycle correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -145,7 +145,7 @@ exports[`PricingPlan > renders with billing cycle correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with billing period correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -167,7 +167,7 @@ exports[`PricingPlan > renders with billing period correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with billing slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -198,7 +198,7 @@ exports[`PricingPlan > renders with billing slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with body slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">Body slot</div>
   <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
@@ -213,7 +213,7 @@ exports[`PricingPlan > renders with body slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with button correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -236,7 +236,7 @@ exports[`PricingPlan > renders with button correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with button slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -294,7 +294,7 @@ exports[`PricingPlan > renders with class correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with description correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -310,7 +310,7 @@ exports[`PricingPlan > renders with description correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with description slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -341,7 +341,7 @@ exports[`PricingPlan > renders with description slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with discount correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -361,7 +361,7 @@ exports[`PricingPlan > renders with discount correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with discount slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -392,7 +392,7 @@ exports[`PricingPlan > renders with discount slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with features correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -412,7 +412,7 @@ exports[`PricingPlan > renders with features correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with features object correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -432,7 +432,7 @@ exports[`PricingPlan > renders with features object correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with features slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -459,7 +459,7 @@ exports[`PricingPlan > renders with features slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with footer slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -483,7 +483,7 @@ exports[`PricingPlan > renders with footer slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with header slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <div data-slot="header" class="">Header slot</div>
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -514,7 +514,7 @@ exports[`PricingPlan > renders with header slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with highlight correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] ring-2 ring-inset ring-primary">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] ring-2 ring-inset ring-primary">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -545,7 +545,7 @@ exports[`PricingPlan > renders with highlight correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with orientation horizontal correctly 1`] = `
-"<div data-slot="root" data-orientation="horizontal" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 grid-cols-1 lg:grid-cols-3 justify-between divide-y lg:divide-y-0 lg:divide-x divide-default bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] dark:divide-accented">
+"<div data-slot="root" data-orientation="horizontal" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 grid-cols-1 lg:grid-cols-3 justify-between divide-y lg:divide-y-0 lg:divide-x divide-default bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] dark:divide-accented">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0 lg:col-span-2 pb-6 lg:pb-0 lg:pe-6 justify-center">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -576,7 +576,7 @@ exports[`PricingPlan > renders with orientation horizontal correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with orientation vertical correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -607,7 +607,7 @@ exports[`PricingPlan > renders with orientation vertical correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with price correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -627,7 +627,7 @@ exports[`PricingPlan > renders with price correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with price slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -658,7 +658,7 @@ exports[`PricingPlan > renders with price slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with scale correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] lg:scale-[1.1] lg:z-[1]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] lg:scale-[1.1] lg:z-[1]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -689,7 +689,7 @@ exports[`PricingPlan > renders with scale correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with tagline correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -710,7 +710,7 @@ exports[`PricingPlan > renders with tagline correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with tagline slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -741,7 +741,7 @@ exports[`PricingPlan > renders with tagline slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with terms correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -762,7 +762,7 @@ exports[`PricingPlan > renders with terms correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with terms slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -793,7 +793,7 @@ exports[`PricingPlan > renders with terms slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with title correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -809,7 +809,7 @@ exports[`PricingPlan > renders with title correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with title slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -840,7 +840,7 @@ exports[`PricingPlan > renders with title slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with ui correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -871,7 +871,7 @@ exports[`PricingPlan > renders with ui correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with variant outline correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -902,7 +902,7 @@ exports[`PricingPlan > renders with variant outline correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with variant shaded correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -933,7 +933,7 @@ exports[`PricingPlan > renders with variant shaded correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with variant soft correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-elevated/50">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-elevated/50">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -964,7 +964,7 @@ exports[`PricingPlan > renders with variant soft correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with variant solid correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-inverted">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-inverted">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -995,7 +995,7 @@ exports[`PricingPlan > renders with variant solid correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with variant subtle correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-elevated/50 ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6 bg-elevated/50 ring ring-default">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
