@@ -27,9 +27,9 @@ export default (options: Required<ModuleOptions>) => ({
       }
     },
     variant: {
-      outline: 'text-highlighted bg-default ring ring-inset ring-control',
+      outline: 'text-highlighted bg-default ring ring-inset ring-transparent shadow-(--ui-shadow-control) enabled:hover:shadow-(--ui-shadow-control-hover)',
       soft: 'text-highlighted bg-elevated/50 hover:bg-elevated focus:bg-elevated disabled:bg-elevated/50',
-      subtle: 'text-highlighted bg-elevated ring ring-inset ring-control',
+      subtle: 'text-highlighted bg-elevated ring ring-inset ring-transparent shadow-(--ui-shadow-control) enabled:hover:shadow-(--ui-shadow-control-hover)',
       ghost: 'text-highlighted bg-transparent hover:bg-elevated focus:bg-elevated disabled:bg-transparent dark:disabled:bg-transparent',
       none: 'text-highlighted bg-transparent focus:outline-none'
     },
