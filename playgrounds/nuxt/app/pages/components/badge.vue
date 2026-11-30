@@ -13,17 +13,9 @@ const attrs = reactive({
 </script>
 
 <template>
-  <Navbar>
-    <USelect v-model="attrs.color" :items="colors" multiple />
-    <USelect v-model="attrs.variant" :items="variants" multiple />
-    <USelect v-model="attrs.size" :items="sizes" multiple />
-  </Navbar>
+  <Navbar />
 
   <Matrix v-slot="props" :attrs="attrs">
     <UBadge label="Badge" v-bind="props" />
-    <UBadge icon="i-lucide-rocket" label="Icon" v-bind="props" />
-    <UBadge :avatar="{ src: 'https://github.com/benjamincanac.png' }" label="Avatar" v-bind="props" />
-    <UBadge icon="i-lucide-rocket" v-bind="props" />
-    <UBadge :avatar="{ src: 'https://github.com/benjamincanac.png' }" v-bind="props" />
   </Matrix>
 </template>

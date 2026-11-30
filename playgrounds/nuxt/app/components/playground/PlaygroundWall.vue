@@ -64,11 +64,12 @@ function fileOf(name: string) {
        follow this box through container queries, not the viewport. -->
   <div class="@container">
     <div class="columns-1 gap-4 p-4 *:mb-4 *:break-inside-avoid @min-[600px]:columns-2 @min-[600px]:p-6 @min-[900px]:columns-3 @min-[1200px]:columns-4">
-      <PlaygroundCard
+      <!-- Each tile owns its UCard root, so "Edit code" reaches the card's props and slots -->
+      <div
         v-for="tile in tiles"
         :key="tile.name"
         :data-tile="tile.name"
-        class="group/tile"
+        class="group/tile relative"
       >
         <UButton
           v-if="editable"
@@ -81,7 +82,7 @@ function fileOf(name: string) {
           @click="openFile(fileOf(tile.name))"
         />
         <component :is="tile.component" />
-      </PlaygroundCard>
+      </div>
     </div>
   </div>
 </template>

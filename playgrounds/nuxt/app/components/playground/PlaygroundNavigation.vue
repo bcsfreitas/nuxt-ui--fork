@@ -19,7 +19,12 @@ const items = computed<NavigationMenuItem[][]>(() => [
 </script>
 
 <template>
-  <div class="p-2">
-    <UNavigationMenu orientation="vertical" :items="items" class="w-full" />
-  </div>
+  <UCard
+    class="relative isolate overflow-hidden"
+    :ui="{ body: 'p-0 sm:p-0' }"
+  >
+    <div class="p-2">
+      <UNavigationMenu orientation="vertical" :items="items" class="w-full" />
+    </div>
+  </UCard>
 </template>

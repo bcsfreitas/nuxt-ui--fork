@@ -45,14 +45,19 @@ function onSubmit(payload: FormSubmitEvent<Schema>) {
 </script>
 
 <template>
-  <div class="p-6">
-    <UAuthForm
-      :schema="schema"
-      title="Login"
-      description="Enter your credentials to access your account."
-      :fields="fields"
-      :providers="providers"
-      @submit="onSubmit"
-    />
-  </div>
+  <UCard
+    class="relative isolate overflow-hidden"
+    :ui="{ body: 'p-0 sm:p-0' }"
+  >
+    <div class="p-6">
+      <UAuthForm
+        :schema="schema"
+        title="Login"
+        description="Enter your credentials to access your account."
+        :fields="fields"
+        :providers="providers"
+        @submit="onSubmit"
+      />
+    </div>
+  </UCard>
 </template>

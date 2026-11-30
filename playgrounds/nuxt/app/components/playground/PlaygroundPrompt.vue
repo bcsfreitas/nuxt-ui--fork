@@ -163,70 +163,75 @@ function onSubmit() {
 </script>
 
 <template>
-  <UChatPrompt
-    ref="prompt"
-    v-model="input"
-    v-model:files="files"
-    variant="naked"
-    :rows="3"
-    autoresize
-    :autofocus="false"
-    placeholder="Paste a doc, an email, or a question to get started"
-    :ui="{ root: 'rounded-none p-2.5 backdrop-filter-none', body: 'p-1.5', base: 'p-0' }"
-    @submit="onSubmit"
+  <UCard
+    class="relative isolate overflow-hidden"
+    :ui="{ body: 'p-0 sm:p-0' }"
   >
-    <template #footer>
-      <div class="flex items-center justify-between gap-1.5 w-full">
-        <div class="flex items-center gap-1">
-          <UDropdownMenu :items="items" :content="{ align: 'start', side: 'top' }" :modal="false">
-            <template #default="{ open }">
-              <UButton
-                :icon="appConfig.ui.icons.plus"
-                color="neutral"
-                variant="ghost"
-                aria-label="Add content"
-                :class="[open && 'bg-elevated']"
-              />
-            </template>
+    <UChatPrompt
+      ref="prompt"
+      v-model="input"
+      v-model:files="files"
+      variant="naked"
+      :rows="3"
+      autoresize
+      :autofocus="false"
+      placeholder="Paste a doc, an email, or a question to get started"
+      :ui="{ root: 'rounded-none p-2.5 backdrop-filter-none', body: 'p-1.5', base: 'p-0' }"
+      @submit="onSubmit"
+    >
+      <template #footer>
+        <div class="flex items-center justify-between gap-1.5 w-full">
+          <div class="flex items-center gap-1">
+            <UDropdownMenu :items="items" :content="{ align: 'start', side: 'top' }" :modal="false">
+              <template #default="{ open }">
+                <UButton
+                  :icon="appConfig.ui.icons.plus"
+                  color="neutral"
+                  variant="ghost"
+                  aria-label="Add content"
+                  :class="[open && 'bg-elevated']"
+                />
+              </template>
 
-            <template #switch-trailing="{ item }">
-              <USwitch :model-value="(item as DropdownMenuItem).checked" tabindex="-1" />
-            </template>
-          </UDropdownMenu>
+              <template #switch-trailing="{ item }">
+                <USwitch :model-value="(item as DropdownMenuItem).checked" tabindex="-1" />
+              </template>
+            </UDropdownMenu>
 
-          <UDropdownMenu :items="modelItems" :content="{ align: 'start', side: 'top' }" :modal="false">
-            <template #default="{ open }">
-              <UButton
-                color="neutral"
-                variant="ghost"
-                :trailing-icon="appConfig.ui.icons.chevronDown"
-                :class="['group', open && 'bg-elevated']"
-                :ui="{ trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200' }"
-              >
-                {{ activeModel?.label }} <span class="text-muted">{{ effort }}</span>
-              </UButton>
-            </template>
+            <UDropdownMenu :items="modelItems" :content="{ align: 'start', side: 'top' }" :modal="false">
+              <template #default="{ open }">
+                <UButton
+                  color="neutral"
+                  variant="ghost"
+                  :trailing-icon="appConfig.ui.icons.chevronDown"
+                  :class="['group', open && 'bg-elevated']"
+                  :ui="{ trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200' }"
+                >
+                  {{ activeModel?.label }} <span class="text-muted">{{ effort }}</span>
+                </UButton>
+              </template>
 
-            <template #effort-trailing="{ ui }">
-              <span class="text-muted">{{ effort }}</span>
-              <UIcon :name="appConfig.ui.icons.chevronRight" :class="ui.itemTrailingIcon()" />
-            </template>
-          </UDropdownMenu>
+              <template #effort-trailing="{ ui }">
+                <span class="text-muted">{{ effort }}</span>
+                <UIcon :name="appConfig.ui.icons.chevronRight" :class="ui.itemTrailingIcon()" />
+              </template>
+            </UDropdownMenu>
+          </div>
+
+          <div class="flex items-center gap-1">
+            <UButton :icon="studioIcons.mic" color="neutral" variant="ghost" square aria-label="Dictate" />
+            <UChatPromptSubmit v-if="input.trim() || files.length" />
+            <UButton
+              v-else
+              :icon="studioIcons.audioLines"
+              color="neutral"
+              variant="ghost"
+              square
+              aria-label="Voice mode"
+            />
+          </div>
         </div>
-
-        <div class="flex items-center gap-1">
-          <UButton :icon="studioIcons.mic" color="neutral" variant="ghost" square aria-label="Dictate" />
-          <UChatPromptSubmit v-if="input.trim() || files.length" />
-          <UButton
-            v-else
-            :icon="studioIcons.audioLines"
-            color="neutral"
-            variant="ghost"
-            square
-            aria-label="Voice mode"
-          />
-        </div>
-      </div>
-    </template>
-  </UChatPrompt>
+      </template>
+    </UChatPrompt>
+  </UCard>
 </template>

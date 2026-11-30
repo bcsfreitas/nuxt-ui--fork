@@ -8,7 +8,6 @@ const SLUG = /^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/
 const PLAYGROUND_FILE = /^Playground[A-Za-z]+\.vue$/
 const HOME_PAGE = 'pages/index.vue'
 const HOME_WALL = 'PlaygroundWall.vue'
-const HOME_CARD = 'PlaygroundCard.vue'
 
 interface SourceDirs {
   pagesDir: string
@@ -102,7 +101,7 @@ export async function listHomeFiles(dirs: SourceDirs) {
 
   const entries = await readdir(resolve(dirs.playgroundDir))
   const tiles = entries
-    .filter(file => PLAYGROUND_FILE.test(file) && file !== HOME_WALL && file !== HOME_CARD)
+    .filter(file => PLAYGROUND_FILE.test(file) && file !== HOME_WALL)
     .sort()
     .map(file => ({ label: tileLabel(file), value: file }))
 

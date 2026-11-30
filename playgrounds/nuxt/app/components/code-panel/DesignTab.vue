@@ -5,7 +5,7 @@ import { useInspectedTheme } from '../../composables/useInspectedTheme'
 import { provideThemeEdit, useThemeEdit } from '../../composables/useThemeEdit'
 import type { ThemeEdit, ThemeEditRequest } from '../../composables/useThemeEdit'
 import { createClassPreview, provideClassPopover } from '../../composables/useClassPopover'
-import { useCopyElement } from '../../composables/useCopyElement'
+import { useCopyHighlight } from '../../composables/useDesignShared'
 import { usePlaygroundMatrix, usePreviewPageSync } from '../../composables/usePlaygroundMatrix'
 import { usePreviewContent } from '../../composables/usePreviewContent'
 import { contentCombo, contentToggles, findInstances, instancePropNames, replacedVariants } from '../../utils/preview-content'
@@ -147,14 +147,8 @@ function onFocusIn(event: FocusEvent) {
   focusedPart.value = event.target instanceof Element && event.target.matches(':focus-visible') ? partAt(event) : undefined
 }
 
-// "Copy element" copies the instance matching the Preview; pointer over (or keyboard focus on) the button outlines it
-const copyElement = useCopyElement({ theme, name: () => target.value?.name, preview })
-const copyHovered = ref(false)
-const copyFocused = ref(false)
-
-function onCopyFocus(event: FocusEvent) {
-  copyFocused.value = event.target instanceof Element && event.target.matches(':focus-visible')
-}
+// The Navbar's "Copy element" outlines the instance it copies; the part highlight steps aside meanwhile
+const copyHighlight = useCopyHighlight()
 
 const count = computed(() => themeEdit?.count.value ?? 0)
 const isEdited = (slot: string, cls: string) => themeEdit?.isEdited(slot, cls) ?? false
@@ -202,23 +196,6 @@ const changed = computed(() => {
         class="ms-auto"
         @click="picking = !picking"
       />
-      <UTooltip text="Copy element">
-        <UButton
-          icon="i-lucide-copy"
-          color="neutral"
-          variant="ghost"
-          size="xs"
-          square
-          aria-label="Copy element"
-          :disabled="!copyElement.available.value"
-          data-copy-element
-          @click="copyElement.copy()"
-          @pointerenter="copyHovered = $event.pointerType !== 'touch'"
-          @pointerleave="copyHovered = false"
-          @focus="onCopyFocus"
-          @blur="copyFocused = false"
-        />
-      </UTooltip>
       <UButton
         label="Open in Code"
         trailing-icon="i-lucide-chevron-right"
@@ -258,8 +235,7 @@ const changed = computed(() => {
     </div>
 
     <PartHighlight
-      :part="copyHovered || copyFocused ? undefined : highlighted"
-      :instance="copyHovered || copyFocused"
+      :part="copyHighlight ? undefined : highlighted"
       :theme="theme"
       :name="target.name"
       :preview="preview"

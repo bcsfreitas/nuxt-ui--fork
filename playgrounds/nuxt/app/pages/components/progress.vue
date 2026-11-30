@@ -41,12 +41,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <Navbar>
-    <USelect v-model="attrs.color" :items="colors" multiple />
-    <USelect v-model="attrs.size" :items="sizes" multiple />
-    <USelect v-model="attrs.animation" :items="animations" multiple />
-    <USelect v-model="orientation" :items="orientations" />
-  </Navbar>
+  <Navbar />
 
   <Matrix
     v-slot="props"
@@ -55,14 +50,6 @@ onMounted(() => {
     container-class="gap-4 data-[orientation=horizontal]:w-48 data-[orientation=vertical]:h-48 data-[orientation=vertical]:flex-row"
   >
     <UProgress :orientation="orientation" v-bind="props" />
-    <UProgress v-model="value2" :max="max" status :orientation="orientation" v-bind="props" />
-    <UProgress
-      v-model="value2"
-      :max="max"
-      status
-      inverted
-      :orientation="orientation"
-      v-bind="props"
-    />
+
   </Matrix>
 </template>

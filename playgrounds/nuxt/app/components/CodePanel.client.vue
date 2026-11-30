@@ -7,7 +7,7 @@ import { useEventListener } from '@vueuse/core'
 import DesignTab from './code-panel/DesignTab.vue'
 import { useDesignTarget } from '../composables/useDesignTarget'
 import { createThemeEdit, provideThemeEdit } from '../composables/useThemeEdit'
-import type { PreviewCombo } from '../utils/theme-inspect'
+import { useDesignPreview } from '../composables/useDesignShared'
 
 type PanelMode = 'design' | 'code'
 type SourceKind = 'page' | 'component' | 'theme'
@@ -50,7 +50,7 @@ const saving = ref(false)
 // Pick mode of the Design tab: reset on route change, mode change and unmount
 const picking = useState('design-tab-picking', () => false)
 const part = ref('base')
-const preview = ref<PreviewCombo>({})
+const preview = useDesignPreview()
 const scroller = useTemplateRef<HTMLElement>('scroller')
 const designTarget = useDesignTarget()
 

@@ -6,25 +6,30 @@ const targets = [
 </script>
 
 <template>
-  <div class="p-4 space-y-4">
-    <div>
-      <p class="font-semibold text-highlighted">
-        Savings targets
-      </p>
-      <p class="text-sm text-muted">
-        Active milestones for 2026.
-      </p>
-    </div>
-
-    <div v-for="target in targets" :key="target.label" class="space-y-2">
-      <div class="flex items-baseline justify-between">
-        <span class="text-xs uppercase tracking-wide text-muted">{{ target.label }}</span>
-        <span class="text-xs text-muted">{{ target.value }}% achieved</span>
+  <UCard
+    class="relative isolate overflow-hidden"
+    :ui="{ body: 'p-0 sm:p-0' }"
+  >
+    <div class="p-4 space-y-4">
+      <div>
+        <p class="font-semibold text-highlighted">
+          Savings targets
+        </p>
+        <p class="text-sm text-muted">
+          Active milestones for 2026.
+        </p>
       </div>
-      <p class="text-xl font-semibold text-highlighted">
-        {{ target.amount }}
-      </p>
-      <UProgress :model-value="target.value" size="sm" />
+
+      <div v-for="target in targets" :key="target.label" class="space-y-2">
+        <div class="flex items-baseline justify-between">
+          <span class="text-xs uppercase tracking-wide text-muted">{{ target.label }}</span>
+          <span class="text-xs text-muted">{{ target.value }}% achieved</span>
+        </div>
+        <p class="text-xl font-semibold text-highlighted">
+          {{ target.amount }}
+        </p>
+        <UProgress :model-value="target.value" size="sm" />
+      </div>
     </div>
-  </div>
+  </UCard>
 </template>

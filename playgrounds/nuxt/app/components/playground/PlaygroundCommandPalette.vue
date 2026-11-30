@@ -63,11 +63,16 @@ const groups = computed<CommandPaletteGroup<CommandPaletteItem>[]>(() => [
 </script>
 
 <template>
-  <UCommandPalette
-    :groups="groups"
-    placeholder="Search users and actions..."
-    :autofocus="false"
-    class="h-71.5"
-    :ui="{ itemLabelSuffix: 'text-muted' }"
-  />
+  <UCard
+    class="relative isolate overflow-hidden"
+    :ui="{ body: 'p-0 sm:p-0' }"
+  >
+    <UCommandPalette
+      :groups="groups"
+      placeholder="Search users and actions..."
+      :autofocus="false"
+      class="h-71.5"
+      :ui="{ itemLabelSuffix: 'text-muted' }"
+    />
+  </UCard>
 </template>

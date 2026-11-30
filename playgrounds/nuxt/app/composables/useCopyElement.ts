@@ -16,6 +16,8 @@ export interface CopyElementOptions {
   /** Component name of the Design target, e.g. `Button` */
   name: MaybeRefOrGetter<string | undefined>
   preview: MaybeRefOrGetter<PreviewCombo>
+  /** Copies this element instead of a Design target instance, e.g. a home tile */
+  element?: () => CopyTarget<HTMLElement | SVGElement> | undefined
 }
 
 /**
@@ -29,6 +31,9 @@ export function useCopyElement(options: CopyElementOptions) {
   const available = ref(false)
 
   function find() {
+    if (options.element) {
+      return options.element()
+    }
     const theme = toValue(options.theme)
     const name = toValue(options.name)
     if (!theme || !name) {
@@ -49,7 +54,7 @@ export function useCopyElement(options: CopyElementOptions) {
 
   const observer = new MutationObserver(refresh)
   observer.observe(document.body, { childList: true, subtree: true })
-  watch(() => [toValue(options.theme), toValue(options.name)], refresh, { immediate: true })
+  watch(() => [toValue(options.theme), toValue(options.name), options.element?.()], refresh, { immediate: true })
 
   onScopeDispose(() => {
     observer.disconnect()

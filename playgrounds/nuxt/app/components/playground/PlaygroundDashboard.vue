@@ -20,52 +20,57 @@ const progress = ref(75)
 </script>
 
 <template>
-  <div class="flex flex-col gap-4 p-4">
-    <div class="flex items-start justify-between">
-      <div>
-        <p class="text-sm text-muted">
-          Total revenue
-        </p>
-        <p class="text-2xl font-semibold text-highlighted">
-          $48,200
-        </p>
+  <UCard
+    class="relative isolate overflow-hidden"
+    :ui="{ body: 'p-0 sm:p-0' }"
+  >
+    <div class="flex flex-col gap-4 p-4">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="text-sm text-muted">
+            Total revenue
+          </p>
+          <p class="text-2xl font-semibold text-highlighted">
+            $48,200
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <UBadge color="success" variant="subtle" size="sm" :icon="studioIcons.trendingUp">
+            +12.5%
+          </UBadge>
+
+          <UDropdownMenu :items="items" :ui="{ content: 'w-44' }">
+            <UButton
+              :icon="appConfig.ui.icons.ellipsis"
+              color="neutral"
+              variant="ghost"
+              size="sm"
+              square
+              aria-label="Actions"
+            />
+          </UDropdownMenu>
+        </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <UBadge color="success" variant="subtle" size="sm" :icon="studioIcons.trendingUp">
-          +12.5%
-        </UBadge>
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-muted">Monthly goal</span>
+          <span class="font-medium text-highlighted">{{ progress }}%</span>
+        </div>
+        <UProgress v-model="progress" size="sm" />
+      </div>
 
-        <UDropdownMenu :items="items" :ui="{ content: 'w-44' }">
-          <UButton
-            :icon="appConfig.ui.icons.ellipsis"
-            color="neutral"
-            variant="ghost"
-            size="sm"
-            square
-            aria-label="Actions"
-          />
-        </UDropdownMenu>
+      <USeparator />
+
+      <div class="flex items-center justify-between">
+        <UAvatarGroup size="sm">
+          <UAvatar src="https://github.com/benjamincanac.png" alt="Benjamin Canac" loading="lazy" />
+          <UAvatar src="https://github.com/HugoRCD.png" alt="Hugo Richard" loading="lazy" />
+          <UAvatar src="https://github.com/atinux.png" alt="Sébastien Chopin" loading="lazy" />
+        </UAvatarGroup>
+        <span class="text-[13px] italic text-muted">+8 active now</span>
       </div>
     </div>
-
-    <div class="space-y-1.5">
-      <div class="flex items-center justify-between text-sm">
-        <span class="text-muted">Monthly goal</span>
-        <span class="font-medium text-highlighted">{{ progress }}%</span>
-      </div>
-      <UProgress v-model="progress" size="sm" />
-    </div>
-
-    <USeparator />
-
-    <div class="flex items-center justify-between">
-      <UAvatarGroup size="sm">
-        <UAvatar src="https://github.com/benjamincanac.png" alt="Benjamin Canac" loading="lazy" />
-        <UAvatar src="https://github.com/HugoRCD.png" alt="Hugo Richard" loading="lazy" />
-        <UAvatar src="https://github.com/atinux.png" alt="Sébastien Chopin" loading="lazy" />
-      </UAvatarGroup>
-      <span class="text-[13px] italic text-muted">+8 active now</span>
-    </div>
-  </div>
+  </UCard>
 </template>

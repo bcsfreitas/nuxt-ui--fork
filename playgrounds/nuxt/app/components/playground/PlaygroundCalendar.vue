@@ -8,7 +8,12 @@ const modelValue = shallowRef(new CalendarDate(2026, 7, 6))
 </script>
 
 <template>
-  <div class="flex items-center justify-center p-4">
-    <UCalendar v-model="modelValue" :week-starts-on="1" class="w-full" />
-  </div>
+  <UCard
+    class="relative isolate overflow-hidden"
+    :ui="{ body: 'p-0 sm:p-0' }"
+  >
+    <div class="flex items-center justify-center p-4">
+      <UCalendar v-model="modelValue" :week-starts-on="1" class="w-full" />
+    </div>
+  </UCard>
 </template>

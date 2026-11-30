@@ -9,25 +9,30 @@ const shortcuts = [
 </script>
 
 <template>
-  <div>
-    <div class="p-4">
-      <p class="font-semibold text-highlighted">
-        Shortcuts
-      </p>
-      <p class="text-sm text-muted">
-        Work faster with the keyboard.
-      </p>
+  <UCard
+    class="relative isolate overflow-hidden"
+    :ui="{ body: 'p-0 sm:p-0' }"
+  >
+    <div>
+      <div class="p-4">
+        <p class="font-semibold text-highlighted">
+          Shortcuts
+        </p>
+        <p class="text-sm text-muted">
+          Work faster with the keyboard.
+        </p>
+      </div>
+
+      <USeparator />
+
+      <ul class="divide-y divide-default">
+        <li v-for="shortcut in shortcuts" :key="shortcut.label" class="flex items-center justify-between px-4 py-2.5">
+          <span class="text-sm text-default">{{ shortcut.label }}</span>
+          <div class="flex gap-1">
+            <UKbd v-for="key in shortcut.keys" :key="key" :value="key" />
+          </div>
+        </li>
+      </ul>
     </div>
-
-    <USeparator />
-
-    <ul class="divide-y divide-default">
-      <li v-for="shortcut in shortcuts" :key="shortcut.label" class="flex items-center justify-between px-4 py-2.5">
-        <span class="text-sm text-default">{{ shortcut.label }}</span>
-        <div class="flex gap-1">
-          <UKbd v-for="key in shortcut.keys" :key="key" :value="key" />
-        </div>
-      </li>
-    </ul>
-  </div>
+  </UCard>
 </template>

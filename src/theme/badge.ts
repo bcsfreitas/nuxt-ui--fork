@@ -48,7 +48,7 @@ export default (options: Required<ModuleOptions>) => ({
       },
       xl: {
         base: '[--py:--spacing(1)] [--px:--spacing(2.5)] [--ui-control-icon-size:--spacing(5)] [--ui-control-icon-trim:--spacing(1)] text-base/6 gap-1.5',
-        leadingAvatar: '[--ui-badge-avatar-size:--spacing(5)]',
+        leadingAvatar: '[--ui-badge-avatar-size:--spacing(4)]',
         leadingAvatarSize: '2xs'
       }
     },

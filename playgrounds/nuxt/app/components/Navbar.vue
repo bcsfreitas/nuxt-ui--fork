@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useRoute, useRouter } from '#imports'
 import { upperName } from '../utils'
+import CopyElementButton from './code-panel/CopyElementButton.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -15,6 +16,12 @@ const title = computed(() => upperName(name.value))
 const components = inject<{ to: string, label: string }[]>('components')
 
 const { open: codeOpen, toggle: toggleCode } = useCodePanel()
+// "Copy element" reads the page's DOM and the code panel's routes: client only, Nuxt playground in dev only
+const editable = inject('code-panel', false)
+const mounted = ref(false)
+onMounted(() => {
+  mounted.value = true
+})
 
 const index = computed(() => components?.findIndex(component => component.to === route.path) ?? -1)
 
@@ -75,6 +82,7 @@ defineShortcuts({
         aria-label="Edit page code"
         @click="toggleCode"
       />
+      <CopyElementButton v-if="editable && mounted" />
 
       <slot name="trailing">
         <UButton

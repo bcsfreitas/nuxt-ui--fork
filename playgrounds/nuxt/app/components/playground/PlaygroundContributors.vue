@@ -6,30 +6,35 @@ const usernames = [
 </script>
 
 <template>
-  <div class="p-4 space-y-4">
-    <div class="flex items-start justify-between">
-      <div>
-        <p class="font-semibold text-highlighted">
-          Contributors
-        </p>
-        <p class="text-sm text-muted">
-          Built by the community.
-        </p>
+  <UCard
+    class="relative isolate overflow-hidden"
+    :ui="{ body: 'p-0 sm:p-0' }"
+  >
+    <div class="p-4 space-y-4">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="font-semibold text-highlighted">
+            Contributors
+          </p>
+          <p class="text-sm text-muted">
+            Built by the community.
+          </p>
+        </div>
+        <UBadge color="neutral" variant="subtle">
+          312
+        </UBadge>
       </div>
-      <UBadge color="neutral" variant="subtle">
-        312
-      </UBadge>
-    </div>
 
-    <div class="flex flex-wrap gap-1.5">
-      <UAvatar
-        v-for="username in usernames"
-        :key="username"
-        :src="`https://github.com/${username}.png`"
-        :alt="username"
-        loading="lazy"
-      />
-      <UAvatar text="+300" class="text-xs" />
+      <div class="flex flex-wrap gap-1.5">
+        <UAvatar
+          v-for="username in usernames"
+          :key="username"
+          :src="`https://github.com/${username}.png`"
+          :alt="username"
+          loading="lazy"
+        />
+        <UAvatar text="+300" class="text-xs" />
+      </div>
     </div>
-  </div>
+  </UCard>
 </template>

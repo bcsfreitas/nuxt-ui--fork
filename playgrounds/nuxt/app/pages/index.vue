@@ -1,5 +1,13 @@
 <script setup lang="ts">
+import CopyElementButton from '../components/code-panel/CopyElementButton.vue'
+
 const { open: codeOpen, toggle: toggleCode } = useCodePanel()
+// "Copy element" reads the page's DOM and the code panel's state: client only, Nuxt playground in dev only
+const editable = inject('code-panel', false)
+const mounted = ref(false)
+onMounted(() => {
+  mounted.value = true
+})
 </script>
 
 <template>
@@ -14,6 +22,7 @@ const { open: codeOpen, toggle: toggleCode } = useCodePanel()
         aria-label="Edit page code"
         @click="toggleCode"
       />
+      <CopyElementButton v-if="editable && mounted" />
     </template>
   </UDashboardNavbar>
 

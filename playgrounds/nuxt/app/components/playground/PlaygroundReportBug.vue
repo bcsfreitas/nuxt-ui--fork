@@ -22,47 +22,53 @@ const file = ref<File | null>(null)
 </script>
 
 <template>
-  <div>
-    <div class="p-4 space-y-4">
-      <div>
-        <p class="font-semibold text-highlighted">
-          Report a bug
-        </p>
-        <p class="text-sm text-muted">
-          Help us fix issues faster.
-        </p>
+  <UCard
+    class="relative isolate overflow-hidden"
+    :ui="{ body: 'p-0 sm:p-0' }"
+  >
+    <div>
+      <div class="p-6 space-y-4">
+        <div>
+          <p class="font-semibold text-highlighted">
+            Report a bug
+          </p>
+          <p class="text-sm text-muted">
+            Help us fix issues faster.
+          </p>
+        </div>
+
+        <UFormField label="Title">
+          <UInput v-model="title" placeholder="Brief description of the issue" class="w-full" />
+        </UFormField>
+
+        <div class="grid grid-cols-2 gap-3">
+          <UFormField label="Severity">
+            <USelect v-model="severity" :items="severities" :content="{ position: 'item-aligned' }" class="w-full" />
+          </UFormField>
+          <UFormField label="Component">
+            <USelect v-model="component" :items="components" :content="{ position: 'item-aligned' }" class="w-full" />
+          </UFormField>
+        </div>
+
+        <UFormField label="Steps to reproduce">
+          <UTextarea v-model="steps" :rows="3" placeholder="1. Go to… 2. Click on… 3. See error" class="w-full" />
+        </UFormField>
       </div>
 
-      <UFormField label="Title">
-        <UInput v-model="title" placeholder="Brief description of the issue" class="w-full" />
-      </UFormField>
-
-      <div class="grid grid-cols-2 gap-3">
-        <UFormField label="Severity">
-          <USelect v-model="severity" :items="severities" :content="{ position: 'item-aligned' }" class="w-full" />
-        </UFormField>
-        <UFormField label="Component">
-          <USelect v-model="component" :items="components" :content="{ position: 'item-aligned' }" class="w-full" />
-        </UFormField>
+      <div class="flex items-center justify-between border-t border-default px-6 py-6">
+        <UFileUpload v-slot="{ open }" v-model="file" class="min-w-0">
+          <UButton
+            :label="file?.name ?? 'Attach file'"
+            :icon="studioIcons.paperclip"
+            color="neutral"
+            variant="soft"
+            size="xl"
+            class="max-w-full"
+            @click="open()"
+          />
+        </UFileUpload>
+        <UButton label="Submit bug" variant="subtle" @click="toast.add({ title: 'Bug reported' })" />
       </div>
-
-      <UFormField label="Steps to reproduce">
-        <UTextarea v-model="steps" :rows="3" placeholder="1. Go to… 2. Click on… 3. See error" class="w-full" />
-      </UFormField>
     </div>
-
-    <div class="flex items-center justify-between border-t border-default px-4 py-3">
-      <UFileUpload v-slot="{ open }" v-model="file" class="min-w-0">
-        <UButton
-          :label="file?.name ?? 'Attach file'"
-          :icon="studioIcons.paperclip"
-          color="neutral"
-          variant="soft"
-          class="max-w-full"
-          @click="open()"
-        />
-      </UFileUpload>
-      <UButton label="Submit bug" variant="subtle" @click="toast.add({ title: 'Bug reported' })" />
-    </div>
-  </div>
+  </UCard>
 </template>
