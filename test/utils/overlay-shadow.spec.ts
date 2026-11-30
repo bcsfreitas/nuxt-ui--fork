@@ -29,6 +29,14 @@ const surfaces: [string, Parameters<typeof slots>[0], string, Record<string, unk
   ['Drawer', drawer, 'content', {}]
 ]
 
+const overridable: typeof surfaces = [
+  ...surfaces,
+  ['Slideover', slideover, 'content', {}]
+]
+
+// A shadow utility at any breakpoint or state
+const shadowClass = (c: string) => /(?:^|:)shadow-/.test(c)
+
 describe('overlay shadow', () => {
   it.each(surfaces)('%s draws its edge and depth with the overlay token', (_, theme, slot, variants) => {
     const classes = slots(theme, variants)[slot]!
@@ -38,22 +46,28 @@ describe('overlay shadow', () => {
     expect(classes).not.toContain('shadow-lg')
   })
 
-  it('Slideover draws the overlay token from `sm` up, without a ring', () => {
+  it('Slideover draws the overlay token from `sm` up through one plain shadow utility, without a ring', () => {
     const content = slots(slideover)['content']!
 
-    expect(content).toContain('sm:shadow-(--ui-shadow-overlay)')
+    expect(content).toEqual(expect.arrayContaining(['shadow-(--ui-slideover-shadow)', '[--ui-slideover-shadow:0_0_#0000]', 'sm:[--ui-slideover-shadow:var(--ui-shadow-overlay)]']))
+    expect(content.filter(c => /:shadow-/.test(c))).toEqual([])
     expect(content).not.toContain('ring-default')
     expect(content).not.toContain('sm:ring')
   })
 
-  it.each(surfaces)('%s lets a consumer `shadow-none` drop the overlay token', (_, theme, slot, variants) => {
+  it.each(overridable)('%s lets a consumer `shadow-none` drop the overlay shadow', (_, theme, slot, variants) => {
     const classes = slots(theme, variants, { [slot]: 'shadow-none' })[slot]!
 
-    expect(classes).toContain('shadow-none')
-    expect(classes).not.toContain('shadow-(--ui-shadow-overlay)')
+    expect(classes.filter(shadowClass)).toEqual(['shadow-none'])
   })
 
-  it.each(surfaces)('%s keeps a consumer `ring` with its color', (_, theme, slot, variants) => {
+  it.each(overridable)('%s lets a consumer `shadow-xl` replace the overlay shadow', (_, theme, slot, variants) => {
+    const classes = slots(theme, variants, { [slot]: 'shadow-xl' })[slot]!
+
+    expect(classes.filter(shadowClass)).toEqual(['shadow-xl'])
+  })
+
+  it.each(overridable)('%s keeps a consumer `ring` with its color', (_, theme, slot, variants) => {
     const classes = slots(theme, variants, { [slot]: 'ring ring-primary' })[slot]!
 
     expect(classes).toEqual(expect.arrayContaining(['ring', 'ring-primary']))
