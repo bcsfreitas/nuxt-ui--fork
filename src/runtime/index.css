@@ -60,6 +60,8 @@
     --ui-bg-inverted: var(--ui-color-neutral-900);
     /* Hovered or highlighted menu item */
     --ui-bg-highlight: color-mix(in oklab, var(--ui-bg-elevated) 50%, transparent);
+    /* Selected or active row of a list (Tree, ContentNavigation, NavigationMenu), one step above the hovered row */
+    --ui-bg-selected: var(--ui-bg-elevated);
 
     --ui-border: var(--ui-color-neutral-200);
     --ui-border-muted: var(--ui-color-neutral-200);
@@ -105,6 +107,7 @@
     --ui-bg-accented: var(--ui-color-neutral-700);
     --ui-bg-inverted: white;
     --ui-bg-highlight: color-mix(in oklab, var(--ui-bg-elevated) 50%, transparent);
+    --ui-bg-selected: var(--ui-bg-elevated);
 
     --ui-border: var(--ui-color-neutral-800);
     --ui-border-muted: var(--ui-color-neutral-700);
@@ -126,7 +129,7 @@
     --ui-chart-6: var(--color-cyan-400, oklch(78.9% 0.154 211.53));
   }
 
-  /* When the OS asks for more contrast: control edges become a solid line at about 4.5:1, borders become visible, raised surfaces move one step and gain a hairline, secondary text moves one step toward the main text, menu highlights reach 1.3:1 and focus rings beat the control edge and focus outlines become opaque */
+  /* When the OS asks for more contrast: control edges become a solid line at about 4.5:1, borders become visible, raised surfaces move one step and gain a hairline, secondary text moves one step toward the main text, menu highlights reach 1.3:1, selected rows stay one step above them and focus rings beat the control edge and focus outlines become opaque */
   @media (prefers-contrast: more) {
     :root, :host, .light {
       --ui-text-dimmed: var(--ui-color-neutral-500);
@@ -135,6 +138,7 @@
       --ui-bg-elevated: var(--ui-color-neutral-200);
       --ui-bg-accented: var(--ui-color-neutral-300);
       --ui-bg-highlight: var(--ui-bg-accented);
+      --ui-bg-selected: color-mix(in oklab, var(--ui-color-neutral-300) 80%, var(--ui-color-neutral-400));
 
       --ui-border: var(--ui-color-neutral-300);
       --ui-border-muted: var(--ui-color-neutral-300);
@@ -157,6 +161,7 @@
       --ui-bg-elevated: var(--ui-color-neutral-700);
       --ui-bg-accented: var(--ui-color-neutral-600);
       --ui-bg-highlight: var(--ui-bg-accented);
+      --ui-bg-selected: color-mix(in oklab, var(--ui-color-neutral-600) 75%, var(--ui-color-neutral-500));
 
       --ui-border: var(--ui-color-neutral-700);
       --ui-border-muted: var(--ui-color-neutral-600);

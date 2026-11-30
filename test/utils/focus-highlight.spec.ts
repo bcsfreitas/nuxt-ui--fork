@@ -5,6 +5,7 @@ import blogPost from '../../src/theme/blog-post'
 import button from '../../src/theme/button'
 import checkbox from '../../src/theme/checkbox'
 import commandPalette from '../../src/theme/command-palette'
+import contentNavigation from '../../src/theme/content/content-navigation'
 import contextMenu from '../../src/theme/context-menu'
 import dropdownMenu from '../../src/theme/dropdown-menu'
 import editorSuggestionMenu from '../../src/theme/editor-suggestion-menu'
@@ -22,6 +23,7 @@ import selectMenu from '../../src/theme/select-menu'
 import switchTheme from '../../src/theme/switch'
 import tabs from '../../src/theme/tabs'
 import textarea from '../../src/theme/textarea'
+import tree from '../../src/theme/tree'
 import { themeSlots as slots } from './theme-slots'
 
 describe('menu highlight', () => {
@@ -57,6 +59,26 @@ describe('menu highlight', () => {
   it('NavigationMenu hovers links with the token', () => {
     expect(slots(navigationMenu, { orientation: 'horizontal' }).link).toContain('hover:before:bg-highlight')
     expect(slots(navigationMenu, { orientation: 'horizontal' }).childLink).toContain('hover:before:bg-highlight')
+  })
+})
+
+describe('selected fill', () => {
+  const fills = (classes: string[]) => classes.filter(cls => cls.startsWith('before:bg-'))
+
+  it.each([
+    ['Tree', tree, { selected: true }, 'link'],
+    ['ContentNavigation', contentNavigation, { variant: 'pill', active: true, highlight: false }, 'link'],
+    ['NavigationMenu link', navigationMenu, { variant: 'pill', active: true, highlight: false }, 'link'],
+    ['NavigationMenu child link', navigationMenu, { active: true }, 'childLink']
+  ] as const)('%s paints the selected row with the selected token', (_, theme, variants, slot) => {
+    expect(fills(slots(theme, variants)[slot]!)).toEqual(['before:bg-selected'])
+  })
+
+  it.each([
+    ['Tree', tree, { selected: true }, 'link'],
+    ['NavigationMenu child link', navigationMenu, { active: true }, 'childLink']
+  ] as const)('%s lets a consumer fill win over the selected token', (_, theme, variants, slot) => {
+    expect(fills(slots(theme, variants, { [slot]: 'before:bg-accented' })[slot]!)).toEqual(['before:bg-accented'])
   })
 })
 

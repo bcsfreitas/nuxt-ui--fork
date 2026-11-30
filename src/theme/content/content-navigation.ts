@@ -94,7 +94,7 @@ export default (options: Required<ModuleOptions>) => ({
     active: true,
     highlight: false,
     class: {
-      link: 'before:bg-elevated'
+      link: 'before:bg-selected'
     }
   }, {
     variant: 'pill',
