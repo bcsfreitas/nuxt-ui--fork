@@ -1,7 +1,7 @@
 import type { ModuleOptions } from '../module'
 
 export default (options: Required<ModuleOptions>) => ({
-  base: 'outline-primary/25 focus-visible:outline-3 rounded-md',
+  base: 'outline-focus-primary focus-visible:outline-3 rounded-md',
   variants: {
     active: {
       true: 'text-primary',

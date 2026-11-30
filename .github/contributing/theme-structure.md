@@ -176,6 +176,16 @@ Usage in compoundVariants:
 `ring-${color}/50` // with opacity
 ```
 
+### Focus
+Draw focus with the focus utilities from `src/runtime/index.css`, never a raw `/25` color: they keep the plain look by default and strengthen under `prefers-contrast: more`.
+- Outline form, for the `focus-visible` outline of every interactive element: `outline-focus-${color}` (or `outline-focus-inverted` for `neutral`) plus `focus-visible:outline-3`. It is the color at 25% opacity, and becomes opaque and pulled toward the main text in high contrast (at least 3:1 against `bg-default` and `bg-elevated`).
+- Ring form, for the focus and `highlight` ring of input-like fields: `focus-visible:ring-2 focus-visible:ring-focus-${color}` (or `ring-focus-inverted`). It is the plain color, pulled toward the main text in high contrast so it beats the control edge.
+
+```ts
+`outline-focus-${color} focus-visible:outline-3` // focus outline
+`focus-visible:ring-2 focus-visible:ring-focus-${color}` // focus ring of input-like fields
+```
+
 ## Logical Properties (RTL)
 
 Components must work in RTL by default. Reka's `dir` is already wired through `UApp`, so the theme only needs to stay direction-agnostic: always use CSS **logical** properties, never physical ones.

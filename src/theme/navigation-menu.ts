@@ -36,12 +36,12 @@ export default (options: Required<ModuleOptions>) => ({
   variants: {
     color: {
       ...Object.fromEntries((options.theme.colors || []).map((color: string) => [color, {
-        link: `before:outline-${color}/25`,
-        childLink: `before:outline-${color}/25`
+        link: `before:outline-focus-${color}`,
+        childLink: `before:outline-focus-${color}`
       }])),
       neutral: {
-        link: 'before:outline-inverted/25',
-        childLink: 'before:outline-inverted/25'
+        link: 'before:outline-focus-inverted',
+        childLink: 'before:outline-focus-inverted'
       }
     },
     highlightColor: {

@@ -20,10 +20,10 @@ export default (options: Required<ModuleOptions>) => ({
     },
     color: {
       ...Object.fromEntries((options.theme.colors || []).map((color: string) => [color, {
-        link: `before:outline-${color}/25`
+        link: `before:outline-focus-${color}`
       }])),
       neutral: {
-        link: 'before:outline-inverted/25'
+        link: 'before:outline-focus-inverted'
       }
     },
     size: {

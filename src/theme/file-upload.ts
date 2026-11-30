@@ -96,14 +96,14 @@ export default (options: Required<ModuleOptions>) => ({
   },
   compoundVariants: [...(options.theme.colors || []).map((color: string) => ({
     color,
-    class: `outline-${color}/25 focus-visible:outline-3 focus-visible:border-${color}`
+    class: `outline-focus-${color} focus-visible:outline-3 focus-visible:border-${color}`
   })), ...(options.theme.colors || []).map((color: string) => ({
     color,
     highlight: true,
     class: `border-${color}`
   })), {
     color: 'neutral',
-    class: 'outline-inverted/25 focus-visible:outline-3 focus-visible:border-inverted'
+    class: 'outline-focus-inverted focus-visible:outline-3 focus-visible:border-inverted'
   }, {
     color: 'neutral',
     highlight: true,

@@ -89,10 +89,10 @@ export default (options: Required<ModuleOptions>) => ({
     },
     color: {
       ...Object.fromEntries((options.theme.colors || []).map((color: string) => [color, {
-        root: `outline-${color}/25 has-focus-visible:outline-3 has-focus-visible:ring-${color}`
+        root: `outline-focus-${color} has-focus-visible:outline-3 has-focus-visible:ring-${color}`
       }])),
       neutral: {
-        root: 'outline-inverted/25 has-focus-visible:outline-3 has-focus-visible:ring-inverted'
+        root: 'outline-focus-inverted has-focus-visible:outline-3 has-focus-visible:ring-inverted'
       }
     },
     virtualize: {

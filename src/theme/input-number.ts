@@ -78,11 +78,11 @@ export default (options: Required<ModuleOptions>) => {
     compoundVariants: [...(options.theme.colors || []).map((color: string) => ({
       color,
       variant: ['outline', 'subtle'],
-      class: `outline-${color}/25 focus-visible:outline-3 focus-visible:ring-2 focus-visible:ring-focus-${color}`
+      class: `outline-focus-${color} focus-visible:outline-3 focus-visible:ring-2 focus-visible:ring-focus-${color}`
     })), ...(options.theme.colors || []).map((color: string) => ({
       color,
       variant: ['soft', 'ghost'],
-      class: `outline-${color}/25 focus-visible:outline-3`
+      class: `outline-focus-${color} focus-visible:outline-3`
     })), ...(options.theme.colors || []).map((color: string) => ({
       color,
       highlight: true,
@@ -90,11 +90,11 @@ export default (options: Required<ModuleOptions>) => {
     })), {
       color: 'neutral',
       variant: ['outline', 'subtle'],
-      class: 'outline-inverted/25 focus-visible:outline-3 focus-visible:ring-2 focus-visible:ring-focus-inverted'
+      class: 'outline-focus-inverted focus-visible:outline-3 focus-visible:ring-2 focus-visible:ring-focus-inverted'
     }, {
       color: 'neutral',
       variant: ['soft', 'ghost'],
-      class: 'outline-inverted/25 focus-visible:outline-3'
+      class: 'outline-focus-inverted focus-visible:outline-3'
     }, {
       color: 'neutral',
       highlight: true,

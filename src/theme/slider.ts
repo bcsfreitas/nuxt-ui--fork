@@ -11,11 +11,11 @@ export default (options: Required<ModuleOptions>) => ({
     color: {
       ...Object.fromEntries((options.theme.colors || []).map((color: string) => [color, {
         range: `bg-${color}`,
-        thumb: `ring-${color} outline-${color}/25`
+        thumb: `ring-${color} outline-focus-${color}`
       }])),
       neutral: {
         range: 'bg-inverted',
-        thumb: 'ring-inverted outline-inverted/25'
+        thumb: 'ring-inverted outline-focus-inverted'
       }
     },
     size: {

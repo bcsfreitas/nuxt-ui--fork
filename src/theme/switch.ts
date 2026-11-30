@@ -14,11 +14,11 @@ export default (options: Required<ModuleOptions>) => ({
   variants: {
     color: {
       ...Object.fromEntries((options.theme.colors || []).map((color: string) => [color, {
-        base: `data-[state=checked]:bg-${color} not-data-disabled:data-[state=checked]:hover:bg-${color}/90 outline-${color}/25`,
+        base: `data-[state=checked]:bg-${color} not-data-disabled:data-[state=checked]:hover:bg-${color}/90 outline-focus-${color}`,
         icon: `group-data-[state=checked]:text-${color}`
       }])),
       neutral: {
-        base: 'data-[state=checked]:bg-inverted not-data-disabled:data-[state=checked]:hover:bg-inverted/90 outline-inverted/25',
+        base: 'data-[state=checked]:bg-inverted not-data-disabled:data-[state=checked]:hover:bg-inverted/90 outline-focus-inverted',
         thumb: 'data-[state=checked]:bg-default',
         icon: 'group-data-[state=checked]:text-highlighted'
       }
