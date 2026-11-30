@@ -420,7 +420,7 @@ exports[`PageCard > renders with orientation vertical reverse correctly 1`] = `
 
 exports[`PageCard > renders with spotlight color error correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
-  <div data-slot="spotlight" class="absolute inset-0 rounded-[inherit] pointer-events-none bg-default/90"></div>
+  <div data-slot="spotlight" class="absolute inset-0 rounded-[inherit] pointer-events-none bg-(--ui-card-bg,var(--ui-bg))/90"></div>
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -438,7 +438,7 @@ exports[`PageCard > renders with spotlight color error correctly 1`] = `
 
 exports[`PageCard > renders with spotlight color info correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
-  <div data-slot="spotlight" class="absolute inset-0 rounded-[inherit] pointer-events-none bg-default/90"></div>
+  <div data-slot="spotlight" class="absolute inset-0 rounded-[inherit] pointer-events-none bg-(--ui-card-bg,var(--ui-bg))/90"></div>
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -456,7 +456,7 @@ exports[`PageCard > renders with spotlight color info correctly 1`] = `
 
 exports[`PageCard > renders with spotlight color neutral correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
-  <div data-slot="spotlight" class="absolute inset-0 rounded-[inherit] pointer-events-none bg-default/90"></div>
+  <div data-slot="spotlight" class="absolute inset-0 rounded-[inherit] pointer-events-none bg-(--ui-card-bg,var(--ui-bg))/90"></div>
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -474,7 +474,7 @@ exports[`PageCard > renders with spotlight color neutral correctly 1`] = `
 
 exports[`PageCard > renders with spotlight color neutral correctly 2`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
-  <div data-slot="spotlight" class="absolute inset-0 rounded-[inherit] pointer-events-none bg-default/90"></div>
+  <div data-slot="spotlight" class="absolute inset-0 rounded-[inherit] pointer-events-none bg-(--ui-card-bg,var(--ui-bg))/90"></div>
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -492,7 +492,7 @@ exports[`PageCard > renders with spotlight color neutral correctly 2`] = `
 
 exports[`PageCard > renders with spotlight color primary correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
-  <div data-slot="spotlight" class="absolute inset-0 rounded-[inherit] pointer-events-none bg-default/90"></div>
+  <div data-slot="spotlight" class="absolute inset-0 rounded-[inherit] pointer-events-none bg-(--ui-card-bg,var(--ui-bg))/90"></div>
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -510,7 +510,7 @@ exports[`PageCard > renders with spotlight color primary correctly 1`] = `
 
 exports[`PageCard > renders with spotlight color secondary correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
-  <div data-slot="spotlight" class="absolute inset-0 rounded-[inherit] pointer-events-none bg-default/90"></div>
+  <div data-slot="spotlight" class="absolute inset-0 rounded-[inherit] pointer-events-none bg-(--ui-card-bg,var(--ui-bg))/90"></div>
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -528,7 +528,7 @@ exports[`PageCard > renders with spotlight color secondary correctly 1`] = `
 
 exports[`PageCard > renders with spotlight color success correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
-  <div data-slot="spotlight" class="absolute inset-0 rounded-[inherit] pointer-events-none bg-default/90"></div>
+  <div data-slot="spotlight" class="absolute inset-0 rounded-[inherit] pointer-events-none bg-(--ui-card-bg,var(--ui-bg))/90"></div>
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -546,7 +546,7 @@ exports[`PageCard > renders with spotlight color success correctly 1`] = `
 
 exports[`PageCard > renders with spotlight color warning correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
-  <div data-slot="spotlight" class="absolute inset-0 rounded-[inherit] pointer-events-none bg-default/90"></div>
+  <div data-slot="spotlight" class="absolute inset-0 rounded-[inherit] pointer-events-none bg-(--ui-card-bg,var(--ui-bg))/90"></div>
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->
@@ -564,7 +564,7 @@ exports[`PageCard > renders with spotlight color warning correctly 1`] = `
 
 exports[`PageCard > renders with spotlight correctly 1`] = `
 "<div data-orientation="vertical" data-slot="root" class="relative flex rounded-lg [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
-  <div data-slot="spotlight" class="absolute inset-0 rounded-[inherit] pointer-events-none bg-default/90"></div>
+  <div data-slot="spotlight" class="absolute inset-0 rounded-[inherit] pointer-events-none bg-(--ui-card-bg,var(--ui-bg))/90"></div>
   <div data-slot="container" class="relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-4 sm:p-6">
     <div data-slot="wrapper" class="flex flex-col flex-1 items-start">
       <!--v-if-->

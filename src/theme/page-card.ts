@@ -3,7 +3,7 @@ import type { ModuleOptions } from '../module'
 export default (options: Required<ModuleOptions>) => ({
   slots: {
     root: 'relative flex rounded-lg [&_img]:outline [&_img]:-outline-offset-1 [&_img]:outline-black/10 dark:[&_img]:outline-white/10',
-    spotlight: 'absolute inset-0 rounded-[inherit] pointer-events-none bg-default/90',
+    spotlight: 'absolute inset-0 rounded-[inherit] pointer-events-none bg-(--ui-card-bg,var(--ui-bg))/90',
     container: 'relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-4 sm:p-6',
     wrapper: 'flex flex-col flex-1 items-start',
     header: 'mb-4',

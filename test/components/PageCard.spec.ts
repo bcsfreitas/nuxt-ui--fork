@@ -166,4 +166,22 @@ describe('PageCard', () => {
       expect(classes).toContain('[&_img]:outline-primary')
     })
   })
+
+  describe('spotlight surface', () => {
+    const layer = (wrapper: any): string[] => wrapper.find('[data-slot="spotlight"]').classes()
+
+    it('tints the spotlight layer from the card surface', async () => {
+      const wrapper = await mountSuspended(PageCard, { props: { title: 'Title', spotlight: true } })
+      const fills = layer(wrapper).filter(c => c.startsWith('bg-'))
+
+      expect(fills).toHaveLength(1)
+      expect(fills[0]).toMatch(/^bg-\(--ui-card-bg,var\(--ui-bg\)\)\/90$/)
+    })
+
+    it('lets a consumer spotlight layer win over the card surface', async () => {
+      const wrapper = await mountSuspended(PageCard, { props: { title: 'Title', spotlight: true, ui: { spotlight: 'bg-accented/80' } } })
+
+      expect(layer(wrapper).filter(c => c.startsWith('bg-'))).toEqual(['bg-accented/80'])
+    })
+  })
 })
