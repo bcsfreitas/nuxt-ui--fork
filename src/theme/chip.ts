@@ -3,7 +3,7 @@ import type { ModuleOptions } from '../module'
 export default (options: Required<ModuleOptions>) => ({
   slots: {
     root: 'relative inline-flex items-center justify-center shrink-0',
-    base: 'rounded-full ring ring-bg flex items-center justify-center text-inverted font-medium whitespace-nowrap'
+    base: 'rounded-full ring ring-bg flex items-center justify-center text-inverted font-medium tabular-nums whitespace-nowrap'
   },
   variants: {
     color: {

@@ -265,4 +265,20 @@ describe('InputNumber', () => {
       expect(wrapper.html()).not.toContain('Error message')
     })
   })
+
+  describe('tabular numbers', () => {
+    it('gives the value equal-width digits', async () => {
+      const wrapper = await mountSuspended(InputNumber, { props: { modelValue: 18 } })
+
+      expect(wrapper.get('[data-slot="base"]').classes()).toContain('tabular-nums')
+    })
+
+    it('lets `ui.base` restore proportional digits', async () => {
+      const wrapper = await mountSuspended(InputNumber, { props: { modelValue: 18, ui: { base: 'proportional-nums' } } })
+
+      const classes = wrapper.get('[data-slot="base"]').classes()
+      expect(classes).toContain('proportional-nums')
+      expect(classes).not.toContain('tabular-nums')
+    })
+  })
 })
