@@ -218,3 +218,46 @@ describe('Button', () => {
     expect(label.classes()).not.toContain('truncate')
   })
 })
+
+describe('Button press scale', () => {
+  const pressScale = (classes: string[]) => classes.filter(name => /(?:^|:)scale-/.test(name))
+
+  it.each(['solid', 'outline', 'soft', 'subtle', 'ghost'])('scales the %s variant while pressed', async (variant) => {
+    const wrapper = await mountSuspended(Button, { props: { label: 'Button', variant: variant as any } })
+
+    const classes = wrapper.classes()
+    expect(pressScale(classes)).toEqual(['active:scale-(--ui-button-press-scale)'])
+    expect(classes).toContain('[--ui-button-press-scale:0.96]')
+    expect(classes).toContain('motion-reduce:[--ui-button-press-scale:1]')
+    expect(classes).toContain('disabled:[--ui-button-press-scale:1]')
+    expect(classes).toContain('aria-disabled:[--ui-button-press-scale:1]')
+  })
+
+  it('does not scale the link variant', async () => {
+    const wrapper = await mountSuspended(Button, { props: { label: 'Button', variant: 'link' } })
+
+    expect(pressScale(wrapper.classes())).toEqual([])
+  })
+
+  it('transitions scale with the colors, never `transition-all`', async () => {
+    const wrapper = await mountSuspended(Button, { props: { label: 'Button' } })
+
+    const transition = wrapper.classes().filter(name => name.startsWith('transition'))
+    expect(transition).toHaveLength(1)
+    expect(transition[0]).toMatch(/^transition-\[.*\bscale\b.*\]$/)
+    expect(transition[0]).toContain('background-color')
+    expect(wrapper.classes()).toContain('ease-out')
+  })
+
+  it('lets a consumer `active:scale-100` class remove the press scale', async () => {
+    const wrapper = await mountSuspended(Button, { props: { label: 'Button', class: 'active:scale-100' } })
+
+    expect(pressScale(wrapper.classes())).toEqual(['active:scale-100'])
+  })
+
+  it('lets a `ui.base` `active:scale-100` remove the press scale', async () => {
+    const wrapper = await mountSuspended(Button, { props: { label: 'Button', ui: { base: 'active:scale-100' } } })
+
+    expect(pressScale(wrapper.classes())).toEqual(['active:scale-100'])
+  })
+})

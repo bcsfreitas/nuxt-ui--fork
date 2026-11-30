@@ -11,7 +11,9 @@ export default (options: Required<ModuleOptions>) => ({
       'font-medium inline-flex items-center',
       controlPadding,
       'disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75',
-      options.theme.transitions && 'transition-colors'
+      // The variants read the press scale; disabled, loading (disabled too) and reduced motion reset it to 1
+      '[--ui-button-press-scale:0.96] motion-reduce:[--ui-button-press-scale:1] disabled:[--ui-button-press-scale:1] aria-disabled:[--ui-button-press-scale:1]',
+      options.theme.transitions && 'transition-[color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,scale] ease-out'
     ],
     label: 'truncate',
     leadingIcon: controlLeadingIcon,
@@ -26,11 +28,11 @@ export default (options: Required<ModuleOptions>) => ({
       neutral: ''
     },
     variant: {
-      solid: '',
-      outline: '',
-      soft: '',
-      subtle: '',
-      ghost: '',
+      solid: 'active:scale-(--ui-button-press-scale)',
+      outline: 'active:scale-(--ui-button-press-scale)',
+      soft: 'active:scale-(--ui-button-press-scale)',
+      subtle: 'active:scale-(--ui-button-press-scale)',
+      ghost: 'active:scale-(--ui-button-press-scale)',
       link: ''
     },
     size: {
