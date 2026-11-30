@@ -11,7 +11,7 @@ const email = ref('')
     description="Stuff about you"
     class="relative isolate overflow-hidden"
   >
-<div class="flex flex-col gap-4">
+    <div class="flex flex-col gap-4">
       <UFormField label="Your email" description="We won't share your email." required>
         <UInput v-model="email" type="email" placeholder="john@example.com" :icon="studioIcons.mail" class="w-full" />
       </UFormField>
@@ -24,6 +24,6 @@ const email = ref('')
           </template>
         </UInput>
       </UFormField>
-</div>
+    </div>
   </UCard>
 </template>

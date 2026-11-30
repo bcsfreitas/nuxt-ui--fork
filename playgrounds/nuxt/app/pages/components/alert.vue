@@ -66,9 +66,43 @@ const data = {
 </script>
 
 <template>
-  <Navbar />
+  <Navbar>
+    <USelect v-model="attrs.color" :items="colors" multiple />
+    <USelect v-model="attrs.variant" :items="variants" multiple />
+  </Navbar>
 
   <Matrix v-slot="props" :attrs="attrs" container-class="max-w-80">
     <UAlert :title="data.title" v-bind="props" />
+    <UAlert :title="data.title" :icon="data.icon" v-bind="props" />
+    <UAlert :title="data.title" :icon="data.icon" :close="data.close" v-bind="props" />
+    <UAlert
+      :title="data.title"
+      :icon="data.icon"
+      :close="data.close"
+      :actions="actions(props?.color === 'neutral' ? 'primary' : 'neutral')"
+      orientation="horizontal"
+      v-bind="props"
+    />
+    <UAlert
+      :title="data.title"
+      :icon="data.icon"
+      :close="data.close"
+      :description="data.description"
+      v-bind="props"
+    />
+    <UAlert
+      :title="data.title"
+      :avatar="{ src: 'https://github.com/benjamincanac.png' }"
+      :close="data.close"
+      :description="data.description"
+      v-bind="props"
+    />
+    <UAlert
+      :title="data.title"
+      :icon="data.icon"
+      description="example with multiple actions."
+      :actions="multipleActions(props?.color === 'neutral' ? 'primary' : 'neutral')"
+      v-bind="props"
+    />
   </Matrix>
 </template>
