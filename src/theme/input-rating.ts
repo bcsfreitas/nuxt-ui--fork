@@ -42,11 +42,11 @@ export default (options: Required<ModuleOptions>) => ({
     color: {
       ...Object.fromEntries((options.theme.colors || []).map((color: string) => [color, {
         indicator: `data-[state=active]:text-${color}`,
-        item: `outline-${color}/25`
+        item: `outline-focus-${color}`
       }])),
       neutral: {
         indicator: 'data-[state=active]:text-highlighted',
-        item: 'outline-inverted/25'
+        item: 'outline-focus-inverted'
       }
     },
     readonly: {

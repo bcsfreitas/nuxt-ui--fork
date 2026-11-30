@@ -227,6 +227,16 @@ const position = computed(() => {
   return props.position
 })
 
+const hasFiles = computed(() => Array.isArray(modelValue.value) ? modelValue.value.length > 0 : !!modelValue.value)
+// A `button` role makes its children presentational, so the dropzone becomes a group once it holds other controls
+const dropzoneRole = computed(() => {
+  if (variant.value === 'button' || !props.interactive) {
+    return undefined
+  }
+
+  return slots.actions || (position.value === 'inside' && props.preview && hasFiles.value) ? 'group' : 'button'
+})
+
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.fileUpload || {}) })({
   dropzone: props.dropzone,
@@ -392,9 +402,9 @@ defineExpose({
         :is="variant === 'button' ? 'button' : 'div'"
         ref="dropzoneRef"
         :type="variant === 'button' ? 'button' : undefined"
-        :role="variant === 'button' ? undefined : 'button'"
+        :role="dropzoneRole"
         :disabled="variant === 'button' ? disabled : undefined"
-        :aria-disabled="variant === 'button' ? undefined : (disabled || undefined)"
+        :aria-disabled="dropzoneRole ? (disabled || undefined) : undefined"
         :data-dragging="isDragging"
         data-slot="base"
         :class="ui.base({ class: props.ui?.base })"

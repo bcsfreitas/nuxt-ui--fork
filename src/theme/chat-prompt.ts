@@ -13,7 +13,7 @@ export default (options: Required<ModuleOptions>) => ({
     queue: 'absolute bottom-full inset-x-[max(--spacing(2.5),calc(var(--ui-radius)*2))] -z-1 flex flex-col px-1 rounded-t-lg border border-b-0 border-default bg-elevated/50 backdrop-blur-sm overflow-hidden',
     queueTrigger: 'flex items-center gap-1.5 w-full p-1.5 text-xs font-medium text-muted hover:text-default focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-inverted rounded-md',
     queueTriggerIcon: ['shrink-0 size-4 data-[state=open]:rotate-180', options.theme.transitions && 'transition-transform duration-200 ease-out motion-reduce:transition-none'],
-    queueCount: 'text-dimmed tabular-nums',
+    queueCount: 'text-muted tabular-nums',
     queueList: 'flex flex-col max-h-60 overflow-y-auto pb-1',
     queueItem: 'group/queue flex items-center gap-2 h-7 ps-2 pe-0.5 rounded-sm hover:bg-elevated',
     queueItemLeading: 'shrink-0 size-3 rounded-full ring ring-accented',
@@ -49,19 +49,19 @@ export default (options: Required<ModuleOptions>) => ({
   compoundVariants: [...(options.theme.colors || []).map((color: string) => ({
     color,
     variant: ['outline', 'subtle'],
-    class: { root: `outline-${color}/25 ${focusHighlight(`outline-3 ring-${color}`)}` }
+    class: { root: `outline-focus-${color} ${focusHighlight(`outline-3 ring-${color}`)}` }
   })), ...(options.theme.colors || []).map((color: string) => ({
     color,
     variant: 'soft',
-    class: { root: `outline-${color}/25 ${focusHighlight('outline-3')}` }
+    class: { root: `outline-focus-${color} ${focusHighlight('outline-3')}` }
   })), {
     color: 'neutral',
     variant: ['outline', 'subtle'],
-    class: { root: `outline-inverted/25 ${focusHighlight('outline-3 ring-inverted')}` }
+    class: { root: `outline-focus-inverted ${focusHighlight('outline-3 ring-inverted')}` }
   }, {
     color: 'neutral',
     variant: 'soft',
-    class: { root: `outline-inverted/25 ${focusHighlight('outline-3')}` }
+    class: { root: `outline-focus-inverted ${focusHighlight('outline-3')}` }
   }],
   defaultVariants: {
     color: 'primary',

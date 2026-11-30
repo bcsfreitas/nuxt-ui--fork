@@ -65,6 +65,12 @@ const CASES: [string, string, string, number][] = [
   ['dark', '--ui-border-control', '--ui-bg', 3],
   ['dark', '--ui-border-control', '--ui-bg-muted', 3],
   ['dark', '--ui-border-control', '--ui-bg-elevated', 3],
+  ['light', '--ui-text-muted', '--ui-bg', 4.5],
+  ['light', '--ui-text-muted', '--ui-bg-muted', 4.5],
+  ['light', '--ui-text-muted', '--ui-bg-elevated', 4.5],
+  ['light', '--ui-text-muted', '#f2f2f2', 4.5],
+  ['dark', '--ui-text-muted', '--ui-bg', 4.5],
+  ['dark', '--ui-text-muted', '--ui-bg-elevated', 4.5],
   ['light-hc', '--ui-border-control', '--ui-bg', 4.5],
   ['light-hc', '--ui-border-control', '--ui-bg-muted', 4.5],
   ['light-hc', '--ui-border-control', '--ui-bg-elevated', 4.5],
@@ -304,37 +310,43 @@ describe('menu highlight', () => {
 })
 
 describe('focus ring', () => {
-  it.each(['light', 'dark'])('keeps the plain theme color in %s', (mode) => {
-    expect(tokensFor(mode)['--ui-focus-ring-mix']).toBe('0%')
-  })
-
-  describe('ring-focus utility', () => {
-    const utility = css.match(/@utility ring-focus-\* \{[^}]*\}/)![0]
+  describe.each([
+    ['ring-focus', '--tw-ring-color', '--ring-color-inverted'],
+    ['outline-focus', 'outline-color', '--outline-color-inverted']
+  ])('%s utility', (name, property, inverted) => {
+    const utility = css.match(new RegExp(`@utility ${name}-\\* \\{[^}]*\\}`))![0]
 
     async function build(candidates: string[]) {
-      const compiler = await compile(`@theme inline { --color-primary: var(--ui-primary); --ring-color-inverted: var(--ui-border-inverted); }\n${utility}\n@tailwind utilities;`)
+      const compiler = await compile(`@theme inline { --color-primary: var(--ui-primary); ${inverted}: var(--ui-border-inverted); }\n${utility}\n@tailwind utilities;`)
       return compiler.build(candidates)
     }
 
     it.each([
-      ['ring-focus-primary', 'var(--ui-primary)'],
-      ['ring-focus-inverted', 'var(--ui-border-inverted)']
-    ])('compiles %s to the plain color with the mix behind a feature query', async (candidate, color) => {
+      ['primary', 'var(--ui-primary)'],
+      ['inverted', 'var(--ui-border-inverted)']
+    ])('compiles the %s color to the plain color with the mix behind a feature query', async (color, value) => {
+      const candidate = `${name}-${color}`
       const output = await build([candidate])
       const [fallback, enhanced] = output.split('@supports')
 
       expect(fallback).toContain(`.${candidate} {`)
-      expect(fallback).toContain(`--tw-ring-color: ${color};`)
+      expect(fallback).toContain(`${property}: ${value};`)
       expect(enhanced).toMatch(/^ \(color: color-mix\(in lab, red, red\)\) \{/)
-      expect(enhanced).toContain(`--tw-ring-color: color-mix(in oklab, ${color}, var(--ui-text-highlighted) var(--ui-focus-ring-mix, 0%));`)
+      expect(enhanced).toContain(`${property}: color-mix(in oklab, ${value}, var(--ui-text-highlighted) var(--ui-focus-ring-mix, 0%));`)
     })
 
     it('emits nothing for an unknown color', async () => {
-      expect(await build(['ring-focus-unknown'])).not.toContain('ring-focus-unknown')
+      expect(await build([`${name}-unknown`])).not.toContain(`${name}-unknown`)
     })
   })
 
   describe.each(NEUTRALS)('with %s as neutral', (neutral) => {
+    it.each(PALETTES.flatMap(palette => (['light', 'dark'] as const).flatMap(mode => ['--ui-bg', '--ui-bg-elevated', ...(mode === 'light' ? ['#f2f2f2'] : [])].map(background => [mode, palette, background] as const))))('%s: %s focus ring and outline reach 3:1 on %s', (mode, palette, background) => {
+      const tokens = tokensFor(mode)
+
+      expect(ratio(focusRing(mode, palette, neutral), resolve(background, tokens, colors[neutral] as Record<string, string>))).toBeGreaterThanOrEqual(3)
+    })
+
     it.each(PALETTES.flatMap(palette => (['light-hc', 'dark-hc'] as const).flatMap(mode => ['--ui-bg', '--ui-bg-elevated'].map(background => [mode, palette, background] as const))))('%s: %s focus and highlight ring beats the rest edge on %s', (mode, palette, background) => {
       const tokens = tokensFor(mode)
       const neutrals = colors[neutral] as Record<string, string>

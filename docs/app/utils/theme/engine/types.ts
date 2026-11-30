@@ -395,7 +395,7 @@ export const LIBRARY_TOKEN_DEFAULTS = {
     '--ui-warning': 'var(--ui-color-warning-500)',
     '--ui-error': 'var(--ui-color-error-500)',
     '--ui-text-dimmed': 'var(--ui-color-neutral-400)',
-    '--ui-text-muted': 'var(--ui-color-neutral-500)',
+    '--ui-text-muted': 'color-mix(in oklab, var(--ui-color-neutral-500), var(--ui-color-neutral-600) 20%)',
     '--ui-text-toned': 'var(--ui-color-neutral-600)',
     '--ui-text': 'var(--ui-color-neutral-700)',
     '--ui-text-highlighted': 'var(--ui-color-neutral-900)',

@@ -31,7 +31,7 @@ export default (options: Required<ModuleOptions>) => {
       tagsItemText: 'truncate',
       tagsItemDelete: ['inline-flex items-center rounded-xs text-dimmed hover:text-default hover:bg-accented/75 disabled:pointer-events-none', options.theme.transitions && 'transition-colors'],
       tagsItemDeleteIcon: 'shrink-0',
-      tagsInput: 'flex-1 border-0 bg-transparent placeholder:text-dimmed focus:outline-none disabled:cursor-not-allowed disabled:opacity-75'
+      tagsInput: 'flex-1 border-0 bg-transparent placeholder:text-muted focus:outline-none disabled:cursor-not-allowed disabled:opacity-75'
     },
     variants: {
       // `root` and `base` are the same element in `multiple` mode, so the
@@ -55,7 +55,7 @@ export default (options: Required<ModuleOptions>) => {
           root: 'flex-wrap'
         },
         false: {
-          base: 'w-full border-0 placeholder:text-dimmed disabled:cursor-not-allowed disabled:opacity-75'
+          base: 'w-full border-0 placeholder:text-muted disabled:cursor-not-allowed disabled:opacity-75'
         }
       },
       size: {

@@ -37,11 +37,11 @@ export default (options: Required<ModuleOptions>) => ({
     color: {
       ...Object.fromEntries((options.theme.colors || []).map((color: string) => [color, {
         headCell: `text-${color}`,
-        cellTrigger: `outline-${color}/25`
+        cellTrigger: `outline-focus-${color}`
       }])),
       neutral: {
         headCell: 'text-highlighted',
-        cellTrigger: 'outline-inverted/25'
+        cellTrigger: 'outline-focus-inverted'
       }
     },
     variant: {

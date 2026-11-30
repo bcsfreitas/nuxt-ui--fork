@@ -5,7 +5,7 @@ export default (options: Required<ModuleOptions>) => ({
     root: 'gap-2',
     base: 'relative overflow-hidden rounded-full bg-accented',
     indicator: 'rounded-full size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse',
-    status: 'flex text-dimmed duration-200 ease-out motion-reduce:transition-none',
+    status: 'flex text-muted duration-200 ease-out motion-reduce:transition-none',
     steps: 'grid items-end',
     step: 'truncate text-end row-start-1 col-start-1 transition-opacity ease-out'
   },
