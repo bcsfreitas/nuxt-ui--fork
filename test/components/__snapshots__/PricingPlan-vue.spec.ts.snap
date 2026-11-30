@@ -1,11 +1,11 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`PricingPlan > renders with as correctly 1`] = `
-"<section data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<section data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="description" class="text-muted text-base text-pretty mt-2">Description</div>
@@ -22,7 +22,7 @@ exports[`PricingPlan > renders with as correctly 1`] = `
   </div>
   <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -32,11 +32,11 @@ exports[`PricingPlan > renders with as correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with as object correctly 1`] = `
-"<section data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<section data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <h3 data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</h3><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <h3 data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</h3><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="description" class="text-muted text-base text-pretty mt-2">Description</div>
@@ -53,7 +53,7 @@ exports[`PricingPlan > renders with as object correctly 1`] = `
   </div>
   <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -63,11 +63,11 @@ exports[`PricingPlan > renders with as object correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with badge correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <!--v-if-->
@@ -79,11 +79,11 @@ exports[`PricingPlan > renders with badge correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with badge object correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <!--v-if-->
@@ -95,7 +95,7 @@ exports[`PricingPlan > renders with badge object correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with badge slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -115,7 +115,7 @@ exports[`PricingPlan > renders with badge slot correctly 1`] = `
   </div>
   <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -125,7 +125,7 @@ exports[`PricingPlan > renders with badge slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with billing cycle correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -145,7 +145,7 @@ exports[`PricingPlan > renders with billing cycle correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with billing period correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -167,11 +167,11 @@ exports[`PricingPlan > renders with billing period correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with billing slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="description" class="text-muted text-base text-pretty mt-2">Description</div>
@@ -188,7 +188,7 @@ exports[`PricingPlan > renders with billing slot correctly 1`] = `
   </div>
   <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -198,12 +198,12 @@ exports[`PricingPlan > renders with billing slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with body slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">Body slot</div>
   <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -213,7 +213,7 @@ exports[`PricingPlan > renders with body slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with button correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -226,7 +226,7 @@ exports[`PricingPlan > renders with button correctly 1`] = `
   </div>
   <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
     <!--v-if-->
-    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -236,11 +236,11 @@ exports[`PricingPlan > renders with button correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with button slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="description" class="text-muted text-base text-pretty mt-2">Description</div>
@@ -263,11 +263,11 @@ exports[`PricingPlan > renders with button slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with class correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default rounded-xl">
+"<div data-slot="root" data-orientation="vertical" class="relative grid p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] rounded-xl">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="description" class="text-muted text-base text-pretty mt-2">Description</div>
@@ -284,7 +284,7 @@ exports[`PricingPlan > renders with class correctly 1`] = `
   </div>
   <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -294,7 +294,7 @@ exports[`PricingPlan > renders with class correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with description correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -310,11 +310,11 @@ exports[`PricingPlan > renders with description correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with description slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="description" class="text-muted text-base text-pretty mt-2">Description slot</div>
@@ -331,7 +331,7 @@ exports[`PricingPlan > renders with description slot correctly 1`] = `
   </div>
   <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -341,7 +341,7 @@ exports[`PricingPlan > renders with description slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with discount correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -361,11 +361,11 @@ exports[`PricingPlan > renders with discount correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with discount slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="description" class="text-muted text-base text-pretty mt-2">Description</div>
@@ -382,7 +382,7 @@ exports[`PricingPlan > renders with discount slot correctly 1`] = `
   </div>
   <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -392,7 +392,7 @@ exports[`PricingPlan > renders with discount slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with features correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -412,7 +412,7 @@ exports[`PricingPlan > renders with features correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with features object correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -432,11 +432,11 @@ exports[`PricingPlan > renders with features object correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with features slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="description" class="text-muted text-base text-pretty mt-2">Description</div>
@@ -449,7 +449,7 @@ exports[`PricingPlan > renders with features slot correctly 1`] = `
   </div>
   <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -459,11 +459,11 @@ exports[`PricingPlan > renders with features slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with footer slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="description" class="text-muted text-base text-pretty mt-2">Description</div>
@@ -483,11 +483,11 @@ exports[`PricingPlan > renders with footer slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with header slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <div data-slot="header" class="">Header slot</div>
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="description" class="text-muted text-base text-pretty mt-2">Description</div>
@@ -504,7 +504,7 @@ exports[`PricingPlan > renders with header slot correctly 1`] = `
   </div>
   <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -514,11 +514,11 @@ exports[`PricingPlan > renders with header slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with highlight correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring-2 ring-inset ring-primary">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] ring-2 ring-inset ring-primary">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="description" class="text-muted text-base text-pretty mt-2">Description</div>
@@ -535,7 +535,7 @@ exports[`PricingPlan > renders with highlight correctly 1`] = `
   </div>
   <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -545,11 +545,11 @@ exports[`PricingPlan > renders with highlight correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with orientation horizontal correctly 1`] = `
-"<div data-slot="root" data-orientation="horizontal" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 grid-cols-1 lg:grid-cols-3 justify-between divide-y lg:divide-y-0 lg:divide-x divide-default bg-default ring ring-default">
+"<div data-slot="root" data-orientation="horizontal" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 grid-cols-1 lg:grid-cols-3 justify-between divide-y lg:divide-y-0 lg:divide-x divide-default bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] dark:divide-accented">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0 lg:col-span-2 pb-6 lg:pb-0 lg:pe-6 justify-center">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="description" class="text-muted text-base text-pretty mt-2">Description</div>
@@ -566,7 +566,7 @@ exports[`PricingPlan > renders with orientation horizontal correctly 1`] = `
       <div data-slot="discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
       <div data-slot="price" class="text-highlighted text-3xl sm:text-4xl font-semibold">$199</div>
       <div data-slot="billing" class="flex flex-col justify-between min-w-0"><span data-slot="billingPeriod" class="text-toned truncate text-xs font-medium">billed annually</span><span data-slot="billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
-    </div><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    </div><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -576,11 +576,11 @@ exports[`PricingPlan > renders with orientation horizontal correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with orientation vertical correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="description" class="text-muted text-base text-pretty mt-2">Description</div>
@@ -597,7 +597,7 @@ exports[`PricingPlan > renders with orientation vertical correctly 1`] = `
   </div>
   <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -607,7 +607,7 @@ exports[`PricingPlan > renders with orientation vertical correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with price correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -627,11 +627,11 @@ exports[`PricingPlan > renders with price correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with price slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="description" class="text-muted text-base text-pretty mt-2">Description</div>
@@ -648,7 +648,7 @@ exports[`PricingPlan > renders with price slot correctly 1`] = `
   </div>
   <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -658,11 +658,11 @@ exports[`PricingPlan > renders with price slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with scale correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default lg:scale-[1.1] lg:z-[1]">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] lg:scale-[1.1] lg:z-[1]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="description" class="text-muted text-base text-pretty mt-2">Description</div>
@@ -679,7 +679,7 @@ exports[`PricingPlan > renders with scale correctly 1`] = `
   </div>
   <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -689,7 +689,7 @@ exports[`PricingPlan > renders with scale correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with tagline correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -710,11 +710,11 @@ exports[`PricingPlan > renders with tagline correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with tagline slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="description" class="text-muted text-base text-pretty mt-2">Description</div>
@@ -731,7 +731,7 @@ exports[`PricingPlan > renders with tagline slot correctly 1`] = `
   </div>
   <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="tagline" class="text-base font-semibold text-default">Tagline slot</div>
-    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -741,7 +741,7 @@ exports[`PricingPlan > renders with tagline slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with terms correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -762,11 +762,11 @@ exports[`PricingPlan > renders with terms correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with terms slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="description" class="text-muted text-base text-pretty mt-2">Description</div>
@@ -783,7 +783,7 @@ exports[`PricingPlan > renders with terms slot correctly 1`] = `
   </div>
   <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -793,7 +793,7 @@ exports[`PricingPlan > renders with terms slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with title correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
@@ -809,11 +809,11 @@ exports[`PricingPlan > renders with title correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with title slot correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title slot</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title slot</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="description" class="text-muted text-base text-pretty mt-2">Description</div>
@@ -830,7 +830,7 @@ exports[`PricingPlan > renders with title slot correctly 1`] = `
   </div>
   <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -840,11 +840,11 @@ exports[`PricingPlan > renders with title slot correctly 1`] = `
 `;
 
 exports[`PricingPlan > renders with ui correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-default ring ring-default">
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="description" class="text-muted text-base text-pretty mt-2">Description</div>
@@ -861,7 +861,7 @@ exports[`PricingPlan > renders with ui correctly 1`] = `
   </div>
   <div data-slot="footer" class="flex flex-col items-center justify-end gap-12">
     <div data-slot="tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -875,7 +875,7 @@ exports[`PricingPlan > renders with variant outline correctly 1`] = `
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="description" class="text-muted text-base text-pretty mt-2">Description</div>
@@ -892,7 +892,38 @@ exports[`PricingPlan > renders with variant outline correctly 1`] = `
   </div>
   <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+      <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
+      <!--v-if-->
+    </button>
+    <div data-slot="terms" class="text-xs/5 text-muted text-center text-balance">Terms</div>
+  </div>
+</div>"
+`;
+
+exports[`PricingPlan > renders with variant shaded correctly 1`] = `
+"<div data-slot="root" data-orientation="vertical" class="relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
+  <!--v-if-->
+  <div data-slot="body" class="flex flex-col min-w-0">
+    <div data-slot="titleWrapper" class="flex items-center gap-3">
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <!--v-if--></span>
+    </div>
+    <div data-slot="description" class="text-muted text-base text-pretty mt-2">Description</div>
+    <div data-slot="priceWrapper" class="flex items-center gap-1 mt-6">
+      <div data-slot="discount" class="text-muted line-through text-xl sm:text-2xl">$249</div>
+      <div data-slot="price" class="text-highlighted text-3xl sm:text-4xl font-semibold">$199</div>
+      <div data-slot="billing" class="flex flex-col justify-between min-w-0"><span data-slot="billingPeriod" class="text-toned truncate text-xs font-medium">billed annually</span><span data-slot="billingCycle" class="text-muted truncate text-xs font-medium">/month</span></div>
+    </div>
+    <ul data-slot="features" class="flex flex-col gap-3 flex-1 mt-6 grow-0">
+      <li data-slot="feature" class="flex items-center gap-2 min-w-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="featureIcon" class="size-5 shrink-0 text-primary"></svg><span data-slot="featureTitle" class="text-muted text-sm truncate">Feature 1</span></li>
+      <li data-slot="feature" class="flex items-center gap-2 min-w-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="featureIcon" class="size-5 shrink-0 text-primary"></svg><span data-slot="featureTitle" class="text-muted text-sm truncate">Feature 2</span></li>
+      <li data-slot="feature" class="flex items-center gap-2 min-w-0"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 16 16" data-slot="featureIcon" class="size-5 shrink-0 text-primary"></svg><span data-slot="featureTitle" class="text-muted text-sm truncate">Feature 3</span></li>
+    </ul>
+  </div>
+  <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
+    <div data-slot="tagline" class="text-base font-semibold text-default">Tagline</div>
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -906,7 +937,7 @@ exports[`PricingPlan > renders with variant soft correctly 1`] = `
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="description" class="text-muted text-base text-pretty mt-2">Description</div>
@@ -923,7 +954,7 @@ exports[`PricingPlan > renders with variant soft correctly 1`] = `
   </div>
   <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -937,7 +968,7 @@ exports[`PricingPlan > renders with variant solid correctly 1`] = `
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="truncate text-2xl sm:text-3xl text-pretty font-semibold text-inverted">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="truncate text-2xl sm:text-3xl text-pretty font-semibold text-inverted">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="description" class="text-base text-pretty mt-2 text-dimmed">Description</div>
@@ -954,7 +985,7 @@ exports[`PricingPlan > renders with variant solid correctly 1`] = `
   </div>
   <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>
@@ -968,7 +999,7 @@ exports[`PricingPlan > renders with variant subtle correctly 1`] = `
   <!--v-if-->
   <div data-slot="body" class="flex flex-col min-w-0">
     <div data-slot="titleWrapper" class="flex items-center gap-3">
-      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="title" class="text-highlighted truncate text-2xl sm:text-3xl text-pretty font-semibold">Title</div><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary/10 text-primary ring ring-inset ring-primary/25"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
       <!--v-if--></span>
     </div>
     <div data-slot="description" class="text-muted text-base text-pretty mt-2">Description</div>
@@ -985,7 +1016,7 @@ exports[`PricingPlan > renders with variant subtle correctly 1`] = `
   </div>
   <div data-slot="footer" class="flex flex-col gap-6 items-center justify-end">
     <div data-slot="tagline" class="text-base font-semibold text-default">Tagline</div>
-    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(5)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
+    <!--v-if--><button type="button" data-slot="button" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 w-full justify-center text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-primary/25 focus-visible:outline-3">
       <!--v-if--><span data-slot="label" class="truncate">Buy now</span>
       <!--v-if-->
     </button>

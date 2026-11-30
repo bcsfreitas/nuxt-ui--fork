@@ -2,7 +2,7 @@ import type { ModuleOptions } from '../module'
 
 export default (options: Required<ModuleOptions>) => ({
   slots: {
-    root: 'relative flex rounded-lg',
+    root: 'relative flex rounded-lg [&_img]:outline [&_img]:-outline-offset-1 [&_img]:outline-black/10 dark:[&_img]:outline-white/10',
     spotlight: 'absolute inset-0 rounded-[inherit] pointer-events-none bg-default/90',
     container: 'relative flex flex-col flex-1 lg:grid gap-x-8 gap-y-4 p-4 sm:p-6',
     wrapper: 'flex flex-col flex-1 items-start',
@@ -51,6 +51,10 @@ export default (options: Required<ModuleOptions>) => ({
       },
       naked: {
         container: 'p-0 sm:p-0',
+        description: 'text-muted'
+      },
+      shaded: {
+        root: 'bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]',
         description: 'text-muted'
       }
     },
@@ -127,6 +131,12 @@ export default (options: Required<ModuleOptions>) => ({
     class: {
       root: 'hover:bg-elevated/50'
     }
+  }, {
+    variant: 'shaded',
+    to: true,
+    class: {
+      root: 'hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-elevated)_50%,var(--ui-bg))] dark:hover:[--ui-card-bg:color-mix(in_oklab,var(--ui-bg-accented)_50%,var(--ui-bg-elevated))]'
+    }
   }, ...(options.theme.colors || []).map((highlightColor: string) => ({
     highlightColor,
     highlight: true,
@@ -153,7 +163,7 @@ export default (options: Required<ModuleOptions>) => ({
     }
   }],
   defaultVariants: {
-    variant: 'outline',
+    variant: 'shaded',
     highlightColor: 'primary',
     spotlightColor: 'primary'
   }
