@@ -71,11 +71,11 @@ export default (options: Required<ModuleOptions>) => ({
 
     color: {
       ...Object.fromEntries((options.theme.colors || []).map((color: string) => [color, {
-        trigger: `group-data-[state=completed]:bg-${color} group-data-[state=active]:bg-${color} outline-${color}/25`,
+        trigger: `group-data-[state=completed]:bg-${color} group-data-[state=active]:bg-${color} outline-focus-${color}`,
         separator: `group-data-[state=completed]:bg-${color}`
       }])),
       neutral: {
-        trigger: `group-data-[state=completed]:bg-inverted group-data-[state=active]:bg-inverted outline-inverted/25`,
+        trigger: `group-data-[state=completed]:bg-inverted group-data-[state=active]:bg-inverted outline-focus-inverted`,
         separator: `group-data-[state=completed]:bg-inverted`
       }
     }

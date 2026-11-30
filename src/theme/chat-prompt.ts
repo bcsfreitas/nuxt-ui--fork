@@ -49,19 +49,19 @@ export default (options: Required<ModuleOptions>) => ({
   compoundVariants: [...(options.theme.colors || []).map((color: string) => ({
     color,
     variant: ['outline', 'subtle'],
-    class: { root: `outline-${color}/25 ${focusHighlight(`outline-3 ring-${color}`)}` }
+    class: { root: `outline-focus-${color} ${focusHighlight(`outline-3 ring-${color}`)}` }
   })), ...(options.theme.colors || []).map((color: string) => ({
     color,
     variant: 'soft',
-    class: { root: `outline-${color}/25 ${focusHighlight('outline-3')}` }
+    class: { root: `outline-focus-${color} ${focusHighlight('outline-3')}` }
   })), {
     color: 'neutral',
     variant: ['outline', 'subtle'],
-    class: { root: `outline-inverted/25 ${focusHighlight('outline-3 ring-inverted')}` }
+    class: { root: `outline-focus-inverted ${focusHighlight('outline-3 ring-inverted')}` }
   }, {
     color: 'neutral',
     variant: 'soft',
-    class: { root: `outline-inverted/25 ${focusHighlight('outline-3')}` }
+    class: { root: `outline-focus-inverted ${focusHighlight('outline-3')}` }
   }],
   defaultVariants: {
     color: 'primary',

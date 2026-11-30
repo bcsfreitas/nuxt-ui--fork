@@ -16,11 +16,11 @@ export default (options: Required<ModuleOptions>) => ({
   variants: {
     color: {
       ...Object.fromEntries((options.theme.colors || []).map((color: string) => [color, {
-        root: `outline-${color}/25 focus-visible:outline-3 focus-visible:ring-${color}`,
+        root: `outline-focus-${color} focus-visible:outline-3 focus-visible:ring-${color}`,
         icon: `text-${color}`
       }])),
       neutral: {
-        root: 'outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted',
+        root: 'outline-focus-inverted focus-visible:outline-3 focus-visible:ring-inverted',
         icon: 'text-highlighted'
       }
     },
