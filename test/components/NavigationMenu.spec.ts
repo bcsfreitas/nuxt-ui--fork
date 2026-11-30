@@ -198,3 +198,56 @@ describe('NavigationMenu', () => {
     })).toEqualTypeOf<{ item: { label: string, value: string, custom: string }, index: number, active: boolean, ui: NavigationMenu['ui'] }>()
   })
 })
+
+describe('NavigationMenu frame rule', () => {
+  const items = [{
+    label: 'Docs',
+    value: 'docs',
+    children: [{ label: 'Introduction', description: 'Start here' }, { label: 'Installation', description: 'Set up' }]
+  }, {
+    label: 'Blog',
+    to: '/blog'
+  }]
+
+  it('publishes the menu corner on the viewport and the inset on the child list', async () => {
+    const wrapper = await mountSuspended(NavigationMenu, { props: { items, modelValue: 'docs' }, attachTo: document.body })
+
+    expect(wrapper.get('[data-slot="viewport"]').classes()).toEqual(expect.arrayContaining(['rounded-(--ui-frame-radius)', '[--ui-frame-radius:var(--radius-xl)]']))
+    expect(wrapper.get('[data-slot="childList"]').classes()).toEqual(expect.arrayContaining(['p-1', '[--ui-frame-inset:calc(--spacing(1)+1px)]']))
+
+    const childLink = wrapper.get('[data-slot="childLink"]').classes()
+    expect(childLink).toEqual(expect.arrayContaining(['frame-shape-md', 'before:rounded-(--ui-frame-shape-radius)', 'before:inset-px']))
+    expect(childLink).not.toContain('before:rounded-md')
+
+    wrapper.unmount()
+  })
+
+  it('keeps the horizontal top-level links on `rounded-md`', async () => {
+    const wrapper = await mountSuspended(NavigationMenu, { props: { items } })
+
+    const link = wrapper.get('[data-slot="link"]').classes()
+    expect(link).toContain('before:rounded-md')
+    expect(link.join(' ')).not.toContain('frame-shape')
+  })
+
+  it('keeps vertical links, outside any viewport, on `rounded-md`', async () => {
+    const wrapper = await mountSuspended(NavigationMenu, { props: { items: [{ ...items[0], defaultOpen: true }], orientation: 'vertical' } })
+
+    const links = wrapper.findAll('[data-slot="link"]')
+    expect(links).toHaveLength(3)
+    for (const link of links) {
+      expect(link.classes()).toContain('before:rounded-md')
+      expect(link.classes().join(' ')).not.toContain('frame-shape')
+    }
+  })
+
+  it('lets a consumer `ui.childLink` radius win over the concentric radius', async () => {
+    const wrapper = await mountSuspended(NavigationMenu, { props: { items, modelValue: 'docs', ui: { childLink: 'before:rounded-none' } }, attachTo: document.body })
+
+    const childLink = wrapper.get('[data-slot="childLink"]').classes()
+    expect(childLink).toContain('before:rounded-none')
+    expect(childLink).not.toContain('before:rounded-(--ui-frame-shape-radius)')
+
+    wrapper.unmount()
+  })
+})
