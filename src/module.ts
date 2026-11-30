@@ -82,7 +82,7 @@ export interface ModuleOptions {
 
       /**
        * The default size variant to use for components
-       * @defaultValue `'md'`
+       * @defaultValue `'lg'`
        */
       size?: Size
     }
