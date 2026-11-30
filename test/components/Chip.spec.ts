@@ -34,4 +34,20 @@ describe('Chip', () => {
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
+
+  describe('tabular numbers', () => {
+    it('gives the text equal-width digits', async () => {
+      const wrapper = await mountSuspended(Chip, { props: { text: 18 } })
+
+      expect(wrapper.get('[data-slot="base"]').classes()).toContain('tabular-nums')
+    })
+
+    it('lets `ui.base` restore proportional digits', async () => {
+      const wrapper = await mountSuspended(Chip, { props: { text: 18, ui: { base: 'proportional-nums' } } })
+
+      const classes = wrapper.get('[data-slot="base"]').classes()
+      expect(classes).toContain('proportional-nums')
+      expect(classes).not.toContain('tabular-nums')
+    })
+  })
 })

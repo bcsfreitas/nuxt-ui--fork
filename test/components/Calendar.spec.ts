@@ -232,4 +232,34 @@ describe('Calendar', () => {
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
+
+  describe('tabular numbers', () => {
+    it('gives the day cells equal-width digits', async () => {
+      const wrapper = await mountSuspended(Calendar, { props: { weekNumbers: true } })
+
+      expect(wrapper.get('[data-slot="cellTrigger"]').classes()).toContain('tabular-nums')
+    })
+
+    it('lets `ui.cellTrigger` restore proportional digits', async () => {
+      const wrapper = await mountSuspended(Calendar, { props: { weekNumbers: true, ui: { cellTrigger: 'proportional-nums' } } })
+
+      const classes = wrapper.get('[data-slot="cellTrigger"]').classes()
+      expect(classes).toContain('proportional-nums')
+      expect(classes).not.toContain('tabular-nums')
+    })
+
+    it('gives the week numbers equal-width digits', async () => {
+      const wrapper = await mountSuspended(Calendar, { props: { weekNumbers: true } })
+
+      expect(wrapper.get('[data-slot="cellWeek"]').classes()).toContain('tabular-nums')
+    })
+
+    it('lets `ui.cellWeek` restore proportional digits', async () => {
+      const wrapper = await mountSuspended(Calendar, { props: { weekNumbers: true, ui: { cellWeek: 'proportional-nums' } } })
+
+      const classes = wrapper.get('[data-slot="cellWeek"]').classes()
+      expect(classes).toContain('proportional-nums')
+      expect(classes).not.toContain('tabular-nums')
+    })
+  })
 })
