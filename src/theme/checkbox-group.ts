@@ -36,23 +36,28 @@ export default (options: Required<ModuleOptions>) => ({
     size: {
       xs: {
         fieldset: 'gap-y-0.5',
-        legend: 'text-xs'
+        legend: 'text-xs',
+        item: 'not-only-of-type:[--ui-hit-inset-group:--spacing(0.75)]'
       },
       sm: {
         fieldset: 'gap-y-0.5',
-        legend: 'text-xs'
+        legend: 'text-xs',
+        item: 'not-only-of-type:[--ui-hit-inset-group:--spacing(0.5)]'
       },
       md: {
         fieldset: 'gap-y-1',
-        legend: 'text-sm'
+        legend: 'text-sm',
+        item: 'not-only-of-type:[--ui-hit-inset-group:--spacing(1)]'
       },
       lg: {
         fieldset: 'gap-y-1',
-        legend: 'text-sm'
+        legend: 'text-sm',
+        item: 'not-only-of-type:[--ui-hit-inset-group:--spacing(0.75)]'
       },
       xl: {
         fieldset: 'gap-y-1.5',
-        legend: 'text-base'
+        legend: 'text-base',
+        item: 'not-only-of-type:[--ui-hit-inset-group:--spacing(1)]'
       }
     },
     required: {
