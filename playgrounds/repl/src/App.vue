@@ -175,10 +175,8 @@ const previewOptions = {
   headHTML: [
     '<script>window.__VUE_PROD_DEVTOOLS__=false<\/script>',
     '<link rel="stylesheet" href="/nuxt-ui.css">',
-    '<link rel="preconnect" href="https://fonts.bunny.net">',
-    '<link href="https://fonts.bunny.net/css?family=public-sans:400,500,600,700" rel="stylesheet">',
     '<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"><\/script>',
-    '<style type="text/tailwindcss">@theme { --font-sans: \'Public Sans\', sans-serif; }</style>',
+    '<style type="text/tailwindcss">@theme { --font-sans: initial; }</style>',
     '<style>body { font-family: var(--font-sans); }</style>',
     '<style>#app { isolation: isolate; }</style>'
   ].join(''),
