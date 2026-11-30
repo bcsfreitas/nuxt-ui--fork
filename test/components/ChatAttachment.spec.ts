@@ -63,3 +63,23 @@ describe('ChatAttachment', () => {
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
 })
+
+describe('ChatAttachment remove button press', () => {
+  const image = { name: 'photo.png', type: 'image/png', url: 'https://picsum.photos/200', removable: true }
+
+  it.each(['card', 'thumbnail'])('%s variant transitions the Button press scale', async (variant) => {
+    const wrapper = await mountSuspended(ChatAttachment, { props: { ...image, variant } })
+    const classes = wrapper.find('[data-slot="remove"]').classes()
+
+    expect(classes).toContain('active:scale-(--ui-button-press-scale)')
+    const transition = classes.find(c => c.startsWith('transition'))
+    expect(transition).toMatch(/^transition-\[(?:[^\]]*,)?scale(?:,[^\]]*)?\]$/)
+  })
+
+  it('thumbnail variant still fades the remove button in', async () => {
+    const wrapper = await mountSuspended(ChatAttachment, { props: { ...image, variant: 'thumbnail' } })
+    const transition = wrapper.find('[data-slot="remove"]').classes().find(c => c.startsWith('transition'))
+
+    expect(transition).toMatch(/opacity/)
+  })
+})

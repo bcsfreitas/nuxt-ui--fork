@@ -66,7 +66,7 @@ export default (options: Required<ModuleOptions>) => ({
         wrapper: 'contents',
         name: 'sr-only',
         description: 'sr-only',
-        remove: ['absolute -top-1.5 -end-1.5 m-0 p-0 rounded-full bg-inverted text-inverted hover:bg-inverted/90 active:bg-inverted/90 ring-2 ring-bg [@media(hover:hover)]:opacity-0 group-hover/attachment:opacity-100 group-focus-within/attachment:opacity-100', options.theme.transitions && 'transition-opacity ease-out']
+        remove: ['absolute -top-1.5 -end-1.5 m-0 p-0 rounded-full bg-inverted text-inverted hover:bg-inverted/90 active:bg-inverted/90 ring-2 ring-bg [@media(hover:hover)]:opacity-0 group-hover/attachment:opacity-100 group-focus-within/attachment:opacity-100', options.theme.transitions && 'transition-[opacity,scale] ease-out']
       }
     },
     status: {
