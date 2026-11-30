@@ -80,9 +80,7 @@ export default (options: Required<ModuleOptions>) => ({
     },
     disabled: {
       true: {
-        base: 'cursor-not-allowed data-[state=checked]:bg-(--ui-text-highlighted)/5 data-[state=unchecked]:bg-(--ui-text-highlighted)/5',
-        thumb: 'bg-(--ui-text-highlighted)/30 data-[state=checked]:bg-(--ui-text-highlighted)/30',
-        wrapper: 'opacity-75',
+        base: 'cursor-not-allowed',
         label: 'cursor-not-allowed',
         description: 'cursor-not-allowed'
       }
@@ -101,6 +99,16 @@ export default (options: Required<ModuleOptions>) => ({
       highlight: true,
       class: {
         base: 'ring ring-inverted'
+      }
+    },
+    // Loading also disables the switch, but it keeps its colors so a checked switch still reads as on
+    {
+      disabled: true,
+      loading: false,
+      class: {
+        base: 'data-[state=checked]:bg-(--ui-text-highlighted)/5 data-[state=unchecked]:bg-(--ui-text-highlighted)/5',
+        thumb: 'bg-(--ui-text-highlighted)/30 data-[state=checked]:bg-(--ui-text-highlighted)/30',
+        wrapper: 'opacity-75'
       }
     }
   ],
