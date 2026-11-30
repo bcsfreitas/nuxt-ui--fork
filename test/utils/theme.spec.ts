@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { applyUnstyled } from '../../src/utils/theme'
+import { applyDefaultVariants, applyUnstyled } from '../../src/utils/theme'
 
 describe('applyUnstyled', () => {
   const theme = () => ({
@@ -80,5 +80,39 @@ describe('applyUnstyled', () => {
     expect(result.defaultVariants).toEqual({ color: 'primary', size: 'md' })
     expect(Object.keys(result.variants)).toEqual(['color', 'size'])
     expect(Object.keys(result.variants.color)).toEqual(['primary', 'neutral'])
+  })
+})
+
+describe('applyDefaultVariants', () => {
+  const theme = (defaultVariants: Record<string, string>) => ({
+    slots: { base: 'inline-flex' },
+    defaultVariants
+  })
+
+  it('replaces the default size `lg` with `theme.defaultVariants.size`', () => {
+    expect(applyDefaultVariants(theme({ size: 'lg' }), { size: 'sm' }).defaultVariants).toEqual({ size: 'sm' })
+  })
+
+  it('keeps a theme whose default size is not `lg`', () => {
+    expect(applyDefaultVariants(theme({ size: 'xs' }), { size: 'sm' }).defaultVariants).toEqual({ size: 'xs' })
+    expect(applyDefaultVariants(theme({ size: 'md' }), { size: 'sm' }).defaultVariants).toEqual({ size: 'md' })
+  })
+
+  it('replaces only the default color `primary` with `theme.defaultVariants.color`', () => {
+    expect(applyDefaultVariants(theme({ color: 'primary', size: 'lg' }), { color: 'neutral' }).defaultVariants).toEqual({ color: 'neutral', size: 'lg' })
+    expect(applyDefaultVariants(theme({ color: 'error' }), { color: 'neutral' }).defaultVariants).toEqual({ color: 'error' })
+  })
+
+  it('leaves themes without default variants untouched', () => {
+    expect(applyDefaultVariants(theme({}), { color: 'neutral', size: 'sm' }).defaultVariants).toEqual({})
+    expect(applyDefaultVariants({ base: 'flex' }, { size: 'sm' })).toEqual({ base: 'flex' })
+  })
+
+  it('does not mutate the input theme', () => {
+    // Object-shaped themes are shared module exports, read again on every regeneration
+    const input = theme({ color: 'primary', size: 'lg' })
+    applyDefaultVariants(input, { color: 'neutral', size: 'sm' })
+
+    expect(input.defaultVariants).toEqual({ color: 'primary', size: 'lg' })
   })
 })

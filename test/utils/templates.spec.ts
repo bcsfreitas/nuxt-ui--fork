@@ -40,6 +40,13 @@ describe('theme templates', () => {
     expect(await contents('ui/skeleton.ts')).not.toContain('animate-pulse')
   })
 
+  it('applies `theme.defaultVariants` to the emitted themes', async () => {
+    const contents = themeContents({ theme: { defaultVariants: { color: 'neutral', size: 'sm' } } })
+
+    expect(await contents('ui/button.ts')).toMatch(/"defaultVariants": \{\s*"color": "neutral"[^}]*"size": "sm"/)
+    expect(await contents('ui/separator.ts')).toMatch(/"defaultVariants": \{[^}]*"size": "xs"/)
+  })
+
   it('skips prose themes with `prose: false`', () => {
     const hasProse = (overrides: Record<string, any>) => {
       const options = { ...defaultOptions, ...overrides, theme: { ...defaultOptions.theme, colors: resolveColors(undefined) } }

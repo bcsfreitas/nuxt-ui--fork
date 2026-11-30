@@ -131,7 +131,9 @@ export function applyUnstyled(result: any, unstyled?: boolean): any {
 }
 
 /**
- * Override default variants from module options
+ * Override default variants from module options. Only the library defaults are
+ * replaced: a theme's `color` when it is `primary` and its `size` when it is
+ * `lg`, so components with their own default (e.g. Separator's `xs`) keep it.
  * @param result - The theme result object
  * @param defaultVariants - The default variants from module options
  * @param defaultVariants.color - The default color variant
@@ -139,16 +141,23 @@ export function applyUnstyled(result: any, unstyled?: boolean): any {
  * @returns The theme result with overridden default variants
  */
 export function applyDefaultVariants(result: any, defaultVariants?: { color?: string, size?: string }): any {
-  if (!result || !defaultVariants) {
+  if (!result?.defaultVariants || !defaultVariants) {
     return result
   }
 
-  if (defaultVariants.color && result.defaultVariants?.color && result.defaultVariants.color === 'primary') {
-    result.defaultVariants.color = defaultVariants.color
-  }
-  if (defaultVariants.size && result.defaultVariants?.size && result.defaultVariants.size === 'md') {
-    result.defaultVariants.size = defaultVariants.size
+  const replaceColor = !!defaultVariants.color && result.defaultVariants.color === 'primary'
+  const replaceSize = !!defaultVariants.size && result.defaultVariants.size === 'lg'
+  if (!replaceColor && !replaceSize) {
+    return result
   }
 
-  return result
+  // Copy before reassigning: object-shaped themes are the shared module export
+  return {
+    ...result,
+    defaultVariants: {
+      ...result.defaultVariants,
+      ...(replaceColor ? { color: defaultVariants.color } : {}),
+      ...(replaceSize ? { size: defaultVariants.size } : {})
+    }
+  }
 }
