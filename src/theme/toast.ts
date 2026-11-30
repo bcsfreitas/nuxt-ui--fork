@@ -2,7 +2,7 @@ import type { ModuleOptions } from '../module'
 
 export default (options: Required<ModuleOptions>) => ({
   slots: {
-    root: 'relative group overflow-hidden bg-default shadow-lg rounded-lg ring ring-default p-4 flex gap-2.5',
+    root: 'relative group overflow-hidden bg-default shadow-(--ui-shadow-overlay) rounded-lg focus-visible:ring p-4 flex gap-2.5',
     wrapper: 'w-0 flex-1 flex flex-col',
     title: 'text-sm text-balance font-medium text-highlighted',
     description: 'text-sm text-pretty text-muted',

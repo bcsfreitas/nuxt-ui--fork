@@ -11,7 +11,9 @@ import navigationMenu from '../../src/theme/navigation-menu'
 import popover from '../../src/theme/popover'
 import select from '../../src/theme/select'
 import selectMenu from '../../src/theme/select-menu'
+import sidebar from '../../src/theme/sidebar'
 import slideover from '../../src/theme/slideover'
+import toast from '../../src/theme/toast'
 import tooltip from '../../src/theme/tooltip'
 import { themeSlots as slots } from './theme-slots'
 
@@ -26,7 +28,9 @@ const surfaces: [string, Parameters<typeof slots>[0], string, Record<string, unk
   ['EditorSuggestionMenu', editorSuggestionMenu, 'content', {}],
   ['NavigationMenu', navigationMenu, 'viewport', {}],
   ['Modal', modal, 'content', { fullscreen: false }],
-  ['Drawer', drawer, 'content', {}]
+  ['Drawer', drawer, 'content', {}],
+  ['Toast', toast, 'root', {}],
+  ['Sidebar floating', sidebar, 'inner', { variant: 'floating' }]
 ]
 
 const overridable: typeof surfaces = [
@@ -71,6 +75,12 @@ describe('overlay shadow', () => {
     const classes = slots(theme, variants, { [slot]: 'ring ring-primary' })[slot]!
 
     expect(classes).toEqual(expect.arrayContaining(['ring', 'ring-primary']))
+  })
+
+  it('Toast draws its focus ring on top of the overlay shadow', () => {
+    const root = slots(toast, { color: 'primary' })['root']!
+
+    expect(root).toEqual(expect.arrayContaining(['shadow-(--ui-shadow-overlay)', 'focus-visible:ring', 'focus-visible:ring-primary']))
   })
 
   it('Popover takes the menus\' corner', () => {
