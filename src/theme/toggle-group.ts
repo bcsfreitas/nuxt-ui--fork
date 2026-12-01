@@ -2,6 +2,7 @@ import { fieldGroupVariantWithHiddenInput } from './field-group'
 
 // Reka renders a hidden input after the items when the group has a `name`, so the rounding skips it like `Select`.
 // The pressed item is lifted above its neighbors so its border shows, and the focused one above both.
+// Attached items paint their colored fill over the page background, so a neighbour's edge doesn't show through it.
 export default {
   slots: {
     root: 'relative',
@@ -18,11 +19,11 @@ export default {
     },
     fieldGroup: {
       horizontal: {
-        root: 'gap-0 -space-x-px',
+        root: 'gap-0 -space-x-px [--ui-control-fill-base:var(--ui-bg)]',
         item: `${fieldGroupVariantWithHiddenInput.fieldGroup.horizontal} data-[state=on]:z-[1] focus-visible:z-[2]`
       },
       vertical: {
-        root: 'gap-0 -space-y-px',
+        root: 'gap-0 -space-y-px [--ui-control-fill-base:var(--ui-bg)]',
         item: `${fieldGroupVariantWithHiddenInput.fieldGroup.vertical} data-[state=on]:z-[1] focus-visible:z-[2]`
       }
     }

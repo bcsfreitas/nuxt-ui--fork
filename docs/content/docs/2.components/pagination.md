@@ -267,7 +267,7 @@ props:
 
 ### Size
 
-Use the `size` prop to set the size of the controls. Defaults to `md`.
+Use the `size` prop to set the size of the controls. Defaults to `lg`.
 
 ::component-code
 ---

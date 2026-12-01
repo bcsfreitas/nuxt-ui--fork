@@ -1,13 +1,14 @@
 export default {
   slots: {
     overlay: 'fixed inset-0 bg-elevated/75',
-    content: 'fixed bg-default divide-y divide-default sm:ring ring-default sm:shadow-lg flex flex-col focus:outline-none',
+    // No shadow below `sm` (full-width sheet), the overlay token above it; one plain utility so a consumer `shadow-*` wins at every width
+    content: 'fixed bg-default divide-y divide-default shadow-(--ui-slideover-shadow) [--ui-slideover-shadow:0_0_#0000] sm:[--ui-slideover-shadow:var(--ui-shadow-overlay)] flex flex-col focus:outline-none',
     header: 'flex items-center gap-1.5 p-4 sm:px-6 min-h-(--ui-header-height)',
     wrapper: '',
     body: 'flex-1 overflow-y-auto p-4 sm:p-6',
     footer: 'flex items-center gap-1.5 p-4 sm:px-6',
-    title: 'text-highlighted font-semibold',
-    description: 'mt-1 text-muted text-sm',
+    title: 'text-highlighted text-balance font-semibold',
+    description: 'mt-1 text-muted text-sm text-pretty',
     close: 'absolute top-4 end-4'
   },
   variants: {
@@ -27,12 +28,12 @@ export default {
     },
     inset: {
       true: {
-        content: 'rounded-lg'
+        content: 'rounded-surface'
       }
     },
     transition: {
       true: {
-        overlay: 'data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)]'
+        overlay: 'data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_150ms_var(--ease-out)]'
       }
     }
   },
@@ -88,25 +89,25 @@ export default {
     transition: true,
     side: 'top',
     class: {
-      content: 'data-[state=open]:animate-[slide-in-from-top_200ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-top_200ms_var(--ease-out)]'
+      content: 'data-[state=open]:animate-[slide-in-from-top_200ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-top_150ms_var(--ease-out)]'
     }
   }, {
     transition: true,
     side: 'right',
     class: {
-      content: 'data-[state=open]:animate-[slide-in-from-right_200ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-right_200ms_var(--ease-out)]'
+      content: 'data-[state=open]:animate-[slide-in-from-right_200ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-right_150ms_var(--ease-out)]'
     }
   }, {
     transition: true,
     side: 'bottom',
     class: {
-      content: 'data-[state=open]:animate-[slide-in-from-bottom_200ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-bottom_200ms_var(--ease-out)]'
+      content: 'data-[state=open]:animate-[slide-in-from-bottom_200ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-bottom_150ms_var(--ease-out)]'
     }
   }, {
     transition: true,
     side: 'left',
     class: {
-      content: 'data-[state=open]:animate-[slide-in-from-left_200ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-left_200ms_var(--ease-out)]'
+      content: 'data-[state=open]:animate-[slide-in-from-left_200ms_var(--ease-out)] data-[state=closed]:animate-[slide-out-to-left_150ms_var(--ease-out)]'
     }
   }]
 }

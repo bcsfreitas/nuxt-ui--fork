@@ -42,4 +42,20 @@ describe('Progress', () => {
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
+
+  describe('tabular numbers', () => {
+    it('gives the status equal-width digits', async () => {
+      const wrapper = await mountSuspended(Progress, { props: { modelValue: 50, status: true } })
+
+      expect(wrapper.get('[data-slot="status"]').classes()).toContain('tabular-nums')
+    })
+
+    it('lets `ui.status` restore proportional digits', async () => {
+      const wrapper = await mountSuspended(Progress, { props: { modelValue: 50, status: true, ui: { status: 'proportional-nums' } } })
+
+      const classes = wrapper.get('[data-slot="status"]').classes()
+      expect(classes).toContain('proportional-nums')
+      expect(classes).not.toContain('tabular-nums')
+    })
+  })
 })

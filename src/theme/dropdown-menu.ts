@@ -2,11 +2,11 @@ import type { ModuleOptions } from '../module'
 
 export default (options: Required<ModuleOptions>) => ({
   slots: {
-    content: 'min-w-32 max-h-(--reka-dropdown-menu-content-available-height) bg-default shadow-lg rounded-(--ui-frame-radius) [--ui-frame-radius:var(--radius-xl)] ring ring-default overflow-hidden data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-dropdown-menu-content-transform-origin) flex flex-col',
+    content: 'min-w-32 max-h-(--reka-dropdown-menu-content-available-height) bg-default shadow-(--ui-shadow-overlay) rounded-(--ui-frame-radius) [--ui-frame-radius:var(--radius-xl)] overflow-hidden data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-dropdown-menu-content-transform-origin) flex flex-col',
     input: 'border-b border-default',
     empty: 'text-center text-muted',
     viewport: 'relative divide-y divide-default scroll-py-1 overflow-y-auto flex-1',
-    arrow: 'fill-bg stroke-default',
+    arrow: 'fill-bg stroke-(--ui-overlay-edge)',
     group: 'p-1 [--ui-frame-inset:calc(--spacing(1)+1px)] isolate',
     label: 'w-full flex items-center font-semibold text-highlighted',
     separator: '-mx-1 my-1 h-px bg-border',

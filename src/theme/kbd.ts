@@ -28,7 +28,7 @@ export default (options: Required<ModuleOptions>) => ({
   })), ...(options.theme.colors || []).map((color: string) => ({
     color,
     variant: 'outline',
-    class: `ring ring-inset ring-${color}/50 text-${color}`
+    class: `ring ring-inset ring-transparent control-edge-${color}/50 shadow-(--ui-control-edge-shadow) text-${color}`
   })), ...(options.theme.colors || []).map((color: string) => ({
     color,
     variant: 'soft',
@@ -36,7 +36,7 @@ export default (options: Required<ModuleOptions>) => ({
   })), ...(options.theme.colors || []).map((color: string) => ({
     color,
     variant: 'subtle',
-    class: `text-${color} ring ring-inset ring-${color}/25 bg-${color}/10`
+    class: `ring ring-inset ring-transparent control-edge-${color}/25 shadow-(--ui-control-edge-shadow) text-${color} bg-${color}/10`
   })), {
     color: 'neutral',
     variant: 'solid',
@@ -44,7 +44,7 @@ export default (options: Required<ModuleOptions>) => ({
   }, {
     color: 'neutral',
     variant: 'outline',
-    class: 'ring ring-inset ring-accented text-default bg-default'
+    class: 'ring ring-inset ring-transparent shadow-(--ui-shadow-control) text-default bg-default'
   }, {
     color: 'neutral',
     variant: 'soft',
@@ -52,7 +52,7 @@ export default (options: Required<ModuleOptions>) => ({
   }, {
     color: 'neutral',
     variant: 'subtle',
-    class: 'ring ring-inset ring-accented text-default bg-elevated'
+    class: 'ring ring-inset ring-transparent shadow-(--ui-shadow-control) text-default bg-elevated'
   }],
   defaultVariants: {
     variant: 'outline',

@@ -61,10 +61,10 @@ describe('control edge', () => {
     expect(classes(button, { color: 'neutral', variant })).not.toContain('shadow-(--ui-shadow-control)')
   })
 
-  it('colored outline Button keeps its own color edge', () => {
+  it('colored outline Button draws its own color edge', () => {
     const base = slots(button, { color: 'primary', variant: 'outline' }).base!
 
-    expect(base).toContain('ring-primary/50')
+    expect(base).toContain('control-edge-primary/50')
     expect(base).not.toContain('ring-control')
   })
 

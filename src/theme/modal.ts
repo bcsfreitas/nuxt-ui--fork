@@ -6,15 +6,15 @@ export default {
     wrapper: '',
     body: 'flex-1 p-4 sm:p-6',
     footer: 'flex items-center gap-1.5 p-4 sm:px-6',
-    title: 'text-highlighted font-semibold',
-    description: 'mt-1 text-muted text-sm',
+    title: 'text-highlighted text-balance font-semibold',
+    description: 'mt-1 text-muted text-sm text-pretty',
     close: 'absolute top-4 end-4'
   },
   variants: {
     transition: {
       true: {
-        overlay: 'data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_200ms_var(--ease-out)]',
-        content: 'data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_200ms_var(--ease-out)]'
+        overlay: 'data-[state=open]:animate-[fade-in_200ms_var(--ease-out)] data-[state=closed]:animate-[fade-out_150ms_var(--ease-out)]',
+        content: 'data-[state=open]:animate-[scale-in_200ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_150ms_var(--ease-out)]'
       }
     },
     fullscreen: {
@@ -22,7 +22,7 @@ export default {
         content: 'inset-0'
       },
       false: {
-        content: 'w-[calc(100vw-2rem)] max-w-lg rounded-lg shadow-lg ring ring-default'
+        content: 'w-[calc(100vw-2rem)] max-w-lg rounded-surface shadow-(--ui-shadow-overlay)'
       }
     },
     overlay: {

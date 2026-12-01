@@ -164,6 +164,15 @@ Always use semantic colors, never Tailwind palette colors:
 - `ring-accented` - Accented rings
 - `divide-default` - Dividers
 
+### Surface Shadows
+Surfaces and controls draw their edge with a shadow token instead of a `ring-default` border. Each token has a light, a dark and a `prefers-contrast: more` value in `src/runtime/index.css`, so the theme file only reads it:
+- `shadow-(--ui-shadow-control)` / `shadow-(--ui-shadow-control-hover)` - Edge of a control (Button outline, Input, Checkbox…)
+- `--ui-shadow-raised` - Raised surface (Card `shaded` reads it through `--ui-card-shadow`)
+- `shadow-(--ui-shadow-overlay)` - Floating surface (Popover, Tooltip, menus, Select content, NavigationMenu viewport, Modal, Slideover, Drawer, Toast, floating Sidebar): a hairline plus `shadow-lg` depth in light, a white 8% ring plus depth in dark, a solid `--ui-border-control` line in high contrast
+- `--ui-overlay-edge` - The color of that hairline in each mode; arrows read it (`stroke-(--ui-overlay-edge)`, `border-(--ui-overlay-edge)`) so they join the surface's edge
+
+A consumer `shadow-none` replaces the token; a consumer `ring ring-<color>` draws on top of it. The edge line lives inside the shadow, so replacing the shadow (`shadow-none`, `shadow-xl`) also removes the edge: to keep one, add a `ring` (`shadow-xl ring ring-(--ui-overlay-edge)`).
+
 ### Theme Colors
 Primary colors used with variants:
 - `primary`, `secondary`, `success`, `info`, `warning`, `error`, `neutral`
@@ -174,6 +183,16 @@ Usage in compoundVariants:
 `text-${color}` // text color
 `ring-${color}` // ring/border
 `ring-${color}/50` // with opacity
+```
+
+### Focus
+Draw focus with the focus utilities from `src/runtime/index.css`, never a raw `/25` color: they keep the plain look by default and strengthen under `prefers-contrast: more`.
+- Outline form, for the `focus-visible` outline of every interactive element: `outline-focus-${color}` (or `outline-focus-inverted` for `neutral`) plus `focus-visible:outline-3`. It is the color at 25% opacity, and becomes opaque and pulled toward the main text in high contrast (at least 3:1 against `bg-default` and `bg-elevated`).
+- Ring form, for the focus and `highlight` ring of input-like fields: `focus-visible:ring-2 focus-visible:ring-focus-${color}` (or `ring-focus-inverted`). It is the plain color, pulled toward the main text in high contrast so it beats the control edge.
+
+```ts
+`outline-focus-${color} focus-visible:outline-3` // focus outline
+`focus-visible:ring-2 focus-visible:ring-focus-${color}` // focus ring of input-like fields
 ```
 
 ## Logical Properties (RTL)

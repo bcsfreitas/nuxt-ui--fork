@@ -48,7 +48,7 @@ export interface PageCardProps {
    */
   spotlightColor?: PageCard['variants']['spotlightColor']
   /**
-   * @defaultValue 'outline'
+   * @defaultValue 'shaded'
    */
   variant?: PageCard['variants']['variant']
   to?: LinkProps['to']

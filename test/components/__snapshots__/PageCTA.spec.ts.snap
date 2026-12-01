@@ -1,13 +1,13 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`PageCTA > renders with as correctly 1`] = `
-"<section data-orientation="vertical" data-slot="root" class="relative isolate rounded-xl overflow-hidden bg-default ring ring-default">
+"<section data-orientation="vertical" data-slot="root" class="relative isolate rounded-surface overflow-hidden bg-default ring ring-default">
   <div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
 </section>"
 `;
 
 exports[`PageCTA > renders with as object correctly 1`] = `
-"<section data-orientation="vertical" data-slot="root" class="relative isolate rounded-xl overflow-hidden bg-default ring ring-default">
+"<section data-orientation="vertical" data-slot="root" class="relative isolate rounded-surface overflow-hidden bg-default ring ring-default">
   <div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <div data-slot="header" class="">
@@ -23,7 +23,7 @@ exports[`PageCTA > renders with as object correctly 1`] = `
 `;
 
 exports[`PageCTA > renders with body slot correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-xl overflow-hidden bg-default ring ring-default">
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-surface overflow-hidden bg-default ring ring-default">
   <div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <!--v-if-->
@@ -36,7 +36,7 @@ exports[`PageCTA > renders with body slot correctly 1`] = `
 `;
 
 exports[`PageCTA > renders with bottom slot correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-xl overflow-hidden bg-default ring ring-default">
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-surface overflow-hidden bg-default ring ring-default">
   <div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>Bottom slot
 </div>"
 `;
@@ -48,7 +48,7 @@ exports[`PageCTA > renders with class correctly 1`] = `
 `;
 
 exports[`PageCTA > renders with default slot correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-xl overflow-hidden bg-default ring ring-default">
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-surface overflow-hidden bg-default ring ring-default">
   <div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container">
     <!--v-if-->Default slot
   </div>
@@ -56,7 +56,7 @@ exports[`PageCTA > renders with default slot correctly 1`] = `
 `;
 
 exports[`PageCTA > renders with description correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-xl overflow-hidden bg-default ring ring-default">
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-surface overflow-hidden bg-default ring ring-default">
   <div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <div data-slot="header" class="">
@@ -72,7 +72,7 @@ exports[`PageCTA > renders with description correctly 1`] = `
 `;
 
 exports[`PageCTA > renders with description slot correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-xl overflow-hidden bg-default ring ring-default">
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-surface overflow-hidden bg-default ring ring-default">
   <div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <div data-slot="header" class="">
@@ -88,7 +88,7 @@ exports[`PageCTA > renders with description slot correctly 1`] = `
 `;
 
 exports[`PageCTA > renders with footer slot correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-xl overflow-hidden bg-default ring ring-default">
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-surface overflow-hidden bg-default ring ring-default">
   <div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <!--v-if-->
@@ -101,7 +101,7 @@ exports[`PageCTA > renders with footer slot correctly 1`] = `
 `;
 
 exports[`PageCTA > renders with header slot correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-xl overflow-hidden bg-default ring ring-default">
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-surface overflow-hidden bg-default ring ring-default">
   <div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <div data-slot="header" class="">Header slot</div>
@@ -114,13 +114,13 @@ exports[`PageCTA > renders with header slot correctly 1`] = `
 `;
 
 exports[`PageCTA > renders with links correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-xl overflow-hidden bg-default ring ring-default">
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-surface overflow-hidden bg-default ring ring-default">
   <div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <!--v-if-->
       <!--v-if-->
       <div data-slot="footer" class="mt-8">
-        <div data-slot="links" class="flex flex-wrap gap-x-6 gap-y-3 justify-center"><button type="button" data-slot="base" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-focus-primary focus-visible:outline-2">
+        <div data-slot="links" class="flex flex-wrap gap-x-6 gap-y-3 justify-center"><button type="button" data-slot="base" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 [--ui-button-press-scale:0.96] motion-reduce:[--ui-button-press-scale:1] disabled:[--ui-button-press-scale:1] aria-disabled:[--ui-button-press-scale:1] transition-[color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,scale] ease-out active:scale-(--ui-button-press-scale) [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-focus-primary focus-visible:outline-2">
             <!--v-if--><span data-slot="label" class="truncate">Get started</span>
             <!--v-if-->
           </button></div>
@@ -132,7 +132,7 @@ exports[`PageCTA > renders with links correctly 1`] = `
 `;
 
 exports[`PageCTA > renders with links slot correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-xl overflow-hidden bg-default ring ring-default">
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-surface overflow-hidden bg-default ring ring-default">
   <div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <!--v-if-->
@@ -147,7 +147,7 @@ exports[`PageCTA > renders with links slot correctly 1`] = `
 `;
 
 exports[`PageCTA > renders with orientation horizontal correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="relative isolate rounded-xl overflow-hidden bg-default ring ring-default">
+"<div data-orientation="horizontal" data-slot="root" class="relative isolate rounded-surface overflow-hidden bg-default ring ring-default">
   <div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16 lg:grid-cols-2 lg:items-center" data-slot="container">
     <!--v-if-->
     <div class="hidden lg:block"></div>
@@ -156,13 +156,13 @@ exports[`PageCTA > renders with orientation horizontal correctly 1`] = `
 `;
 
 exports[`PageCTA > renders with orientation horizontal links correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="relative isolate rounded-xl overflow-hidden bg-default ring ring-default">
+"<div data-orientation="horizontal" data-slot="root" class="relative isolate rounded-surface overflow-hidden bg-default ring ring-default">
   <div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16 lg:grid-cols-2 lg:items-center" data-slot="container">
     <div data-slot="wrapper" class="">
       <!--v-if-->
       <!--v-if-->
       <div data-slot="footer" class="mt-8">
-        <div data-slot="links" class="flex flex-wrap gap-x-6 gap-y-3"><button type="button" data-slot="base" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 transition-colors [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-focus-primary focus-visible:outline-2">
+        <div data-slot="links" class="flex flex-wrap gap-x-6 gap-y-3"><button type="button" data-slot="base" class="rounded-[var(--ui-button-frame-radius,var(--ui-button-radius))] [--ui-button-radius:var(--radius-md)] supports-[height:1lh]:[--ui-button-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) [--px:calc(var(--py)_+_--spacing(1))] supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-75 aria-disabled:opacity-75 [--ui-button-press-scale:0.96] motion-reduce:[--ui-button-press-scale:1] disabled:[--ui-button-press-scale:1] aria-disabled:[--ui-button-press-scale:1] transition-[color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,scale] ease-out active:scale-(--ui-button-press-scale) [--py:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm gap-2 text-inverted bg-primary hover:bg-primary/75 active:bg-primary/75 disabled:bg-primary aria-disabled:bg-primary outline-focus-primary focus-visible:outline-2">
             <!--v-if--><span data-slot="label" class="truncate">Get started</span>
             <!--v-if-->
           </button></div>
@@ -174,7 +174,7 @@ exports[`PageCTA > renders with orientation horizontal links correctly 1`] = `
 `;
 
 exports[`PageCTA > renders with orientation horizontal reverse correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="relative isolate rounded-xl overflow-hidden bg-default ring ring-default">
+"<div data-orientation="horizontal" data-slot="root" class="relative isolate rounded-surface overflow-hidden bg-default ring ring-default">
   <div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16 lg:grid-cols-2 lg:items-center" data-slot="container">
     <!--v-if-->
     <div class="hidden lg:block"></div>
@@ -183,13 +183,13 @@ exports[`PageCTA > renders with orientation horizontal reverse correctly 1`] = `
 `;
 
 exports[`PageCTA > renders with reverse correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-xl overflow-hidden bg-default ring ring-default">
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-surface overflow-hidden bg-default ring ring-default">
   <div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
 </div>"
 `;
 
 exports[`PageCTA > renders with title correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-xl overflow-hidden bg-default ring ring-default">
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-surface overflow-hidden bg-default ring ring-default">
   <div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <div data-slot="header" class="">
@@ -205,7 +205,7 @@ exports[`PageCTA > renders with title correctly 1`] = `
 `;
 
 exports[`PageCTA > renders with title slot correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-xl overflow-hidden bg-default ring ring-default">
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-surface overflow-hidden bg-default ring ring-default">
   <div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container">
     <div data-slot="wrapper" class="">
       <div data-slot="header" class="">
@@ -221,42 +221,42 @@ exports[`PageCTA > renders with title slot correctly 1`] = `
 `;
 
 exports[`PageCTA > renders with top slot correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-xl overflow-hidden bg-default ring ring-default">Top slot<div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-surface overflow-hidden bg-default ring ring-default">Top slot<div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
 </div>"
 `;
 
 exports[`PageCTA > renders with ui correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-xl overflow-hidden bg-default ring ring-default">
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-surface overflow-hidden bg-default ring ring-default">
   <div class="w-full mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16 max-w-5xl" data-slot="container"></div>
 </div>"
 `;
 
 exports[`PageCTA > renders with variant naked correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-xl overflow-hidden">
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-surface overflow-hidden">
   <div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
 </div>"
 `;
 
 exports[`PageCTA > renders with variant outline correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-xl overflow-hidden bg-default ring ring-default">
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-surface overflow-hidden bg-default ring ring-default">
   <div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
 </div>"
 `;
 
 exports[`PageCTA > renders with variant soft correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-xl overflow-hidden bg-elevated/50">
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-surface overflow-hidden bg-elevated/50">
   <div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
 </div>"
 `;
 
 exports[`PageCTA > renders with variant solid correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-xl overflow-hidden bg-inverted text-inverted">
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-surface overflow-hidden bg-inverted text-inverted">
   <div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
 </div>"
 `;
 
 exports[`PageCTA > renders with variant subtle correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-xl overflow-hidden bg-elevated/50 ring ring-default">
+"<div data-orientation="vertical" data-slot="root" class="relative isolate rounded-surface overflow-hidden bg-elevated/50 ring ring-default">
   <div class="w-full max-w-(--ui-container) mx-auto flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16" data-slot="container"></div>
 </div>"
 `;

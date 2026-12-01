@@ -28,10 +28,10 @@ export default (options: Required<ModuleOptions>) => ({
     childLinkDescription: 'text-muted',
     separator: 'px-2 h-px bg-border',
     viewportWrapper: 'absolute top-full start-0 flex w-full',
-    viewport: 'relative overflow-hidden bg-default shadow-lg rounded-md ring ring-default h-(--reka-navigation-menu-viewport-height) w-full transition-[width,height,left,right] duration-200 ease-out motion-reduce:transition-none origin-[top_center] data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] z-1',
+    viewport: 'relative overflow-hidden bg-default shadow-(--ui-shadow-overlay) rounded-(--ui-frame-radius) [--ui-frame-radius:var(--radius-xl)] h-(--reka-navigation-menu-viewport-height) w-full transition-[width,height,left,right] duration-200 ease-out motion-reduce:transition-none origin-[top_center] data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] z-1',
     content: '',
     indicator: 'absolute left-0 data-[state=visible]:animate-[fade-in_100ms_var(--ease-out)] data-[state=hidden]:animate-[fade-out_100ms_var(--ease-out)] data-[state=hidden]:opacity-0 bottom-0 z-2 w-(--reka-navigation-menu-indicator-size) translate-x-(--reka-navigation-menu-indicator-position) flex h-2.5 items-end justify-center overflow-hidden transition-[translate,width] duration-200 ease-out motion-reduce:transition-none',
-    arrow: 'relative top-[50%] size-2.5 rotate-45 border border-default bg-default z-1 rounded-xs'
+    arrow: 'relative top-[50%] size-2.5 rotate-45 border border-(--ui-overlay-edge) bg-default z-1 rounded-xs'
   },
   variants: {
     color: {
@@ -58,8 +58,8 @@ export default (options: Required<ModuleOptions>) => ({
         list: 'flex items-center',
         item: 'py-2',
         link: 'px-2.5 py-1.5 before:inset-x-px before:inset-y-0',
-        childList: 'grid p-2',
-        childLink: 'px-3 py-2 gap-2 before:inset-x-px before:inset-y-0',
+        childList: 'grid p-1 [--ui-frame-inset:calc(--spacing(1)+1px)]',
+        childLink: 'px-3 py-2 gap-2 before:inset-px frame-shape-md before:rounded-(--ui-frame-shape-radius)',
         childLinkLabel: 'font-medium',
         content: 'absolute top-0 start-0 w-full max-h-[70vh] overflow-y-auto'
       },
@@ -81,7 +81,7 @@ export default (options: Required<ModuleOptions>) => ({
     },
     active: {
       true: {
-        childLink: 'before:bg-elevated text-highlighted',
+        childLink: 'before:bg-selected text-highlighted',
         childLinkIcon: 'text-default'
       },
       false: {
@@ -204,7 +204,7 @@ export default (options: Required<ModuleOptions>) => ({
     active: true,
     highlight: false,
     class: {
-      link: 'before:bg-elevated'
+      link: 'before:bg-selected'
     }
   }, {
     variant: 'pill',

@@ -286,9 +286,9 @@ props:
 ---
 ::
 
-### Variant
+### Variant :badge{label="Soon" class="align-text-top"}
 
-Use the `variant` prop to change the style of the BlogPost.
+Use the `variant` prop to change the style of the BlogPost. Defaults to `shaded`, the same surface as the [Card](/docs/components/card): lifted off the page by a soft shadow instead of a border, and on the elevated background with a hairline edge in dark mode. Images inside the post get a subtle outline.
 
 ::component-code
 ---

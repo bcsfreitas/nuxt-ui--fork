@@ -107,3 +107,22 @@ describe('Tree', () => {
     })).toEqualTypeOf<[{ label: string, id: string }]>()
   })
 })
+
+describe('Tree hover highlight', () => {
+  const items: TreeItem[] = [{ label: 'app.vue' }, { label: 'nuxt.config.ts' }]
+
+  it('paints the hover surface with the highlight token', async () => {
+    const wrapper = await mountSuspended(Tree, { props: { items } })
+    const classes = wrapper.find('[data-slot="link"]').classes()
+
+    expect(classes).toContain('hover:before:bg-highlight')
+    expect(classes).not.toContain('hover:before:bg-elevated/50')
+  })
+
+  it('lets a consumer hover surface win over the highlight token', async () => {
+    const wrapper = await mountSuspended(Tree, { props: { items, ui: { link: 'hover:before:bg-accented' } } })
+    const classes = wrapper.find('[data-slot="link"]').classes()
+
+    expect(classes.filter(c => c.startsWith('hover:before:bg-'))).toEqual(['hover:before:bg-accented'])
+  })
+})

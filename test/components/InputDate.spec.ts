@@ -173,4 +173,20 @@ describe('InputDate', () => {
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
+
+  describe('tabular numbers', () => {
+    it('gives the segments equal-width digits', async () => {
+      const wrapper = await mountSuspended(InputDate)
+
+      expect(wrapper.get('[data-slot="segment"]').classes()).toContain('tabular-nums')
+    })
+
+    it('lets `ui.segment` restore proportional digits', async () => {
+      const wrapper = await mountSuspended(InputDate, { props: { ui: { segment: 'proportional-nums' } } })
+
+      const classes = wrapper.get('[data-slot="segment"]').classes()
+      expect(classes).toContain('proportional-nums')
+      expect(classes).not.toContain('tabular-nums')
+    })
+  })
 })

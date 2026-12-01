@@ -8,8 +8,8 @@ export default (options: Required<ModuleOptions>) => ({
     legend: 'mb-1 block font-medium text-default',
     item: 'flex items-start',
     container: 'flex items-center',
-    base: 'rounded-full ring ring-inset ring-transparent shadow-(--ui-shadow-control) enabled:hover:shadow-(--ui-shadow-control-hover) overflow-hidden focus-visible:outline-none',
-    indicator: 'flex items-center justify-center size-full after:bg-default after:rounded-full',
+    base: 'rounded-full ring ring-inset ring-transparent shadow-(--ui-shadow-control) enabled:hover:shadow-(--ui-shadow-control-hover) focus-visible:outline-none',
+    indicator: 'flex items-center justify-center size-full rounded-[inherit] after:bg-default after:rounded-full',
     wrapper: 'w-full',
     label: 'block font-medium text-default',
     icon: 'shrink-0',
@@ -48,10 +48,12 @@ export default (options: Required<ModuleOptions>) => ({
     indicator: {
       start: {
         item: 'flex-row',
+        base: 'relative before:absolute before:-inset-(--ui-hit-inset) before:content-[""]',
         wrapper: 'ms-2'
       },
       end: {
         item: 'flex-row-reverse',
+        base: 'relative before:absolute before:-inset-(--ui-hit-inset) before:content-[""]',
         wrapper: 'me-2'
       },
       hidden: {
@@ -63,40 +65,40 @@ export default (options: Required<ModuleOptions>) => ({
       xs: {
         fieldset: 'gap-y-0.5',
         legend: 'text-xs',
-        base: 'size-3',
-        item: 'text-xs',
+        base: 'size-3 [--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1.5))] pointer-coarse:[--ui-hit-inset:var(--ui-hit-inset-group,--spacing(2.5))]',
+        item: 'text-xs not-only-of-type:[--ui-hit-inset-group:--spacing(0.75)]',
         container: 'h-4',
         indicator: 'after:size-1'
       },
       sm: {
         fieldset: 'gap-y-0.5',
         legend: 'text-xs',
-        base: 'size-3.5',
-        item: 'text-xs',
+        base: 'size-3.5 [--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1.25))] pointer-coarse:[--ui-hit-inset:var(--ui-hit-inset-group,--spacing(2.25))]',
+        item: 'text-xs not-only-of-type:[--ui-hit-inset-group:--spacing(0.5)]',
         container: 'h-4',
         indicator: 'after:size-1'
       },
       md: {
         fieldset: 'gap-y-1',
         legend: 'text-sm',
-        base: 'size-4',
-        item: 'text-sm',
+        base: 'size-4 [--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1))] pointer-coarse:[--ui-hit-inset:var(--ui-hit-inset-group,--spacing(2))]',
+        item: 'text-sm not-only-of-type:[--ui-hit-inset-group:--spacing(1)]',
         container: 'h-5',
         indicator: 'after:size-1.5'
       },
       lg: {
         fieldset: 'gap-y-1',
         legend: 'text-sm',
-        base: 'size-4.5',
-        item: 'text-sm',
+        base: 'size-4.5 [--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1))] pointer-coarse:[--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1.75))]',
+        item: 'text-sm not-only-of-type:[--ui-hit-inset-group:--spacing(0.75)]',
         container: 'h-5',
         indicator: 'after:size-1.5'
       },
       xl: {
         fieldset: 'gap-y-1.5',
         legend: 'text-base',
-        base: 'size-5',
-        item: 'text-base',
+        base: 'size-5 [--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1))] pointer-coarse:[--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1.5))]',
+        item: 'text-base not-only-of-type:[--ui-hit-inset-group:--spacing(1)]',
         container: 'h-6',
         indicator: 'after:size-2'
       }

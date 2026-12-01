@@ -36,7 +36,7 @@ export interface BlogPostProps {
    */
   orientation?: BlogPost['variants']['orientation']
   /**
-   * @defaultValue 'outline'
+   * @defaultValue 'shaded'
    */
   variant?: BlogPost['variants']['variant']
   to?: LinkProps['to']

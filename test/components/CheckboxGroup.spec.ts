@@ -231,4 +231,21 @@ describe('CheckboxGroup', () => {
       expect(label.attributes('for')).toBeUndefined()
     })
   })
+
+  describe('hit area', () => {
+    test('items with a neighbour cap the extension', async () => {
+      const wrapper = await mountSuspended(CheckboxGroup, { props: { items: ['1', '2'], size: 'sm' } })
+
+      expect(wrapper.find('[data-slot="item"]').classes()).toContain('not-only-of-type:[--ui-hit-inset-group:--spacing(0.5)]')
+      expect(wrapper.find('[data-slot="base"]').classes()).toContain('before:-inset-(--ui-hit-inset)')
+    })
+
+    test('a consumer inset through `ui.base` wins', async () => {
+      const wrapper = await mountSuspended(CheckboxGroup, { props: { items: ['1', '2'], ui: { base: 'before:inset-0' } } })
+      const base = wrapper.find('[data-slot="base"]').classes()
+
+      expect(base).toContain('before:inset-0')
+      expect(base).not.toContain('before:-inset-(--ui-hit-inset)')
+    })
+  })
 })

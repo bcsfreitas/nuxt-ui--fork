@@ -1,6 +1,6 @@
 export default {
   slots: {
-    root: 'relative grid rounded-lg p-6 lg:p-8 xl:p-10 gap-6',
+    root: 'relative grid rounded-surface p-6 lg:p-8 xl:p-10 gap-6',
     header: '',
     body: 'flex flex-col min-w-0',
     footer: 'flex flex-col gap-6 items-center',
@@ -54,6 +54,9 @@ export default {
       },
       subtle: {
         root: 'bg-elevated/50 ring ring-default'
+      },
+      shaded: {
+        root: 'bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]'
       }
     },
     highlight: {
@@ -79,8 +82,14 @@ export default {
     class: {
       root: 'divide-accented'
     }
+  }, {
+    orientation: 'horizontal',
+    variant: 'shaded',
+    class: {
+      root: 'dark:divide-accented'
+    }
   }],
   defaultVariants: {
-    variant: 'outline'
+    variant: 'shaded'
   }
 }

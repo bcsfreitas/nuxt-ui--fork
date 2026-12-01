@@ -136,4 +136,52 @@ describe('PageCard', () => {
     expect(wrapper.attributes('aria-label')).toBeUndefined()
     expect(wrapper.find('a').attributes('aria-label')).toBe('test-label')
   })
+
+  describe('shaded surface', () => {
+    const surface = (wrapper: any): string[] => (wrapper.element.className as string).split(' ')
+
+    it('is the default surface', async () => {
+      const wrapper = await mountSuspended(PageCard, { props: { title: 'Title' } })
+      const classes = surface(wrapper)
+
+      expect(classes).toContain('bg-(--ui-card-bg)')
+      expect(classes).toContain('shadow-(--ui-card-shadow)')
+      expect(classes.filter(c => /^ring(?:-|$)/.test(c))).toEqual([])
+      expect(classes).toEqual(expect.arrayContaining(['[&_img]:outline', '[&_img]:-outline-offset-1', '[&_img]:outline-black/10', 'dark:[&_img]:outline-white/10']))
+    })
+
+    it('lets a consumer surface win over the shaded surface in every color mode', async () => {
+      const wrapper = await mountSuspended(PageCard, { props: { title: 'Title', to: 'https://github.com/benjamincanac', class: 'bg-accented shadow-lg' } })
+      const classes = surface(wrapper)
+
+      expect(classes.filter(c => /^(?:dark:)?(?:hover:)?bg-/.test(c))).toEqual(['bg-accented'])
+      expect(classes.filter(c => /^(?:dark:)?(?:hover:)?(?:shadow|ring)(?:-|$)/.test(c))).toEqual(['shadow-lg'])
+    })
+
+    it('lets a consumer image outline win in every color mode', async () => {
+      const wrapper = await mountSuspended(PageCard, { props: { title: 'Title', class: '[&_img]:outline-primary dark:[&_img]:outline-primary' } })
+      const classes = surface(wrapper)
+
+      expect(classes.filter(c => /outline-(?:black|white)/.test(c))).toEqual([])
+      expect(classes).toContain('[&_img]:outline-primary')
+    })
+  })
+
+  describe('spotlight surface', () => {
+    const layer = (wrapper: any): string[] => wrapper.find('[data-slot="spotlight"]').classes()
+
+    it('tints the spotlight layer from the card surface', async () => {
+      const wrapper = await mountSuspended(PageCard, { props: { title: 'Title', spotlight: true } })
+      const fills = layer(wrapper).filter(c => c.startsWith('bg-'))
+
+      expect(fills).toHaveLength(1)
+      expect(fills[0]).toMatch(/^bg-\(--ui-card-bg,var\(--ui-bg\)\)\/90$/)
+    })
+
+    it('lets a consumer spotlight layer win over the card surface', async () => {
+      const wrapper = await mountSuspended(PageCard, { props: { title: 'Title', spotlight: true, ui: { spotlight: 'bg-accented/80' } } })
+
+      expect(layer(wrapper).filter(c => c.startsWith('bg-'))).toEqual(['bg-accented/80'])
+    })
+  })
 })

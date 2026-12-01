@@ -1,4 +1,6 @@
-import { ref, onErrorCaptured } from 'vue'
+import { readFileSync } from 'node:fs'
+import { join } from 'pathe'
+import { h, ref, onErrorCaptured } from 'vue'
 import { describe, it, expect, test, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -6,7 +8,7 @@ import { flushPromises } from '@vue/test-utils'
 import { renderEach } from '../component-render'
 import Button from '../../src/runtime/components/Button.vue'
 import theme from '#build/ui/button'
-import { UForm } from '#components'
+import { UBadge, UForm, UKbd } from '#components'
 
 describe('Button', () => {
   const sizes = Object.keys(theme.variants.size) as any
@@ -218,5 +220,179 @@ describe('Button', () => {
     expect(label.classes()).toContain('text-3xl')
     // The default `truncate` class is dropped, not merged.
     expect(label.classes()).not.toContain('truncate')
+  })
+})
+
+describe('Button press scale', () => {
+  const pressScale = (classes: string[]) => classes.filter(name => /(?:^|:)scale-/.test(name))
+
+  it.each(['solid', 'outline', 'soft', 'subtle', 'ghost'])('scales the %s variant while pressed', async (variant) => {
+    const wrapper = await mountSuspended(Button, { props: { label: 'Button', variant: variant as any } })
+
+    const classes = wrapper.classes()
+    expect(pressScale(classes)).toEqual(['active:scale-(--ui-button-press-scale)'])
+    expect(classes).toContain('[--ui-button-press-scale:0.96]')
+    expect(classes).toContain('motion-reduce:[--ui-button-press-scale:1]')
+    expect(classes).toContain('disabled:[--ui-button-press-scale:1]')
+    expect(classes).toContain('aria-disabled:[--ui-button-press-scale:1]')
+  })
+
+  it('does not scale the link variant', async () => {
+    const wrapper = await mountSuspended(Button, { props: { label: 'Button', variant: 'link' } })
+
+    expect(pressScale(wrapper.classes())).toEqual([])
+  })
+
+  it('transitions scale with the colors, never `transition-all`', async () => {
+    const wrapper = await mountSuspended(Button, { props: { label: 'Button' } })
+
+    const transition = wrapper.classes().filter(name => name.startsWith('transition'))
+    expect(transition).toHaveLength(1)
+    expect(transition[0]).toMatch(/^transition-\[.*\bscale\b.*\]$/)
+    expect(transition[0]).toContain('background-color')
+    expect(wrapper.classes()).toContain('ease-out')
+  })
+
+  it('lets a consumer `active:scale-100` class remove the press scale', async () => {
+    const wrapper = await mountSuspended(Button, { props: { label: 'Button', class: 'active:scale-100' } })
+
+    expect(pressScale(wrapper.classes())).toEqual(['active:scale-100'])
+  })
+
+  it('lets a `ui.base` `active:scale-100` remove the press scale', async () => {
+    const wrapper = await mountSuspended(Button, { props: { label: 'Button', ui: { base: 'active:scale-100' } } })
+
+    expect(pressScale(wrapper.classes())).toEqual(['active:scale-100'])
+  })
+})
+
+describe('Button colored control edge', () => {
+  const css = readFileSync(join(process.cwd(), 'src/runtime/index.css'), 'utf-8')
+
+  it.each([
+    ['primary', 'outline', '50'],
+    ['error', 'outline', '50'],
+    ['primary', 'subtle', '25'],
+    ['error', 'subtle', '25']
+  ])('draws the %s %s edge as the control shadow in its color', async (color, variant, strength) => {
+    const wrapper = await mountSuspended(Button, { props: { label: 'Button', color: color as any, variant: variant as any } })
+
+    const classes = wrapper.classes()
+    expect(classes).toEqual(expect.arrayContaining([
+      'ring',
+      'ring-inset',
+      'ring-transparent',
+      `control-edge-${color}/${strength}`,
+      'shadow-(--ui-control-edge-shadow)',
+      'not-disabled:not-aria-disabled:hover:shadow-(--ui-control-edge-shadow-hover)',
+      `focus-visible:ring-${color}`,
+      `outline-focus-${color}`
+    ]))
+    expect(classes).not.toContain(`ring-${color}/${strength}`)
+  })
+
+  it.each(['outline', 'subtle'])('leaves the neutral %s edge on the shared control shadow', async (variant) => {
+    const wrapper = await mountSuspended(Button, { props: { label: 'Button', color: 'neutral', variant: variant as any } })
+
+    const classes = wrapper.classes()
+    expect(classes).toContain('shadow-(--ui-shadow-control)')
+    expect(classes.some(name => name.startsWith('control-edge-'))).toBe(false)
+  })
+
+  it.each([
+    ['class', { class: 'ring-info shadow-none' }],
+    ['ui.base', { ui: { base: 'ring-info shadow-none' } }]
+  ])('lets a consumer `ring-*` / `shadow-none` through `%s` replace the colored edge', async (_, override) => {
+    const wrapper = await mountSuspended(Button, { props: { label: 'Button', color: 'primary', variant: 'outline', ...override } as any })
+
+    const classes = wrapper.classes()
+    expect(classes).toEqual(expect.arrayContaining(['ring-info', 'shadow-none']))
+    expect(classes).not.toContain('ring-transparent')
+    expect(classes).not.toContain('shadow-(--ui-control-edge-shadow)')
+  })
+
+  it.each([
+    ['outline', ['[--ui-control-fill:var(--ui-control-fill-base)]', 'hover:control-fill-primary/10']],
+    ['subtle', ['control-fill-primary/10', 'hover:control-fill-primary/15']]
+  ])('paints the colored %s fill over the group background', async (variant, fill) => {
+    const wrapper = await mountSuspended(Button, { props: { label: 'Button', color: 'primary', variant: variant as any } })
+
+    const classes = wrapper.classes()
+    expect(classes).toEqual(expect.arrayContaining(['bg-(--ui-control-fill)', ...fill]))
+    expect(classes.some(name => /(?:^|:)bg-primary\//.test(name))).toBe(false)
+  })
+
+  it('lets a consumer `bg-*` replace the colored fill', async () => {
+    const wrapper = await mountSuspended(Button, { props: { label: 'Button', color: 'primary', variant: 'subtle', class: 'bg-info' } })
+
+    const classes = wrapper.classes()
+    expect(classes).toContain('bg-info')
+    expect(classes).not.toContain('bg-(--ui-control-fill)')
+  })
+
+  it('composes the colored fill over a transparent base outside groups', () => {
+    const start = css.indexOf('@utility control-fill-*')
+
+    expect(start).toBeGreaterThan(-1)
+    expect(css.slice(start, css.indexOf('}', start))).toContain('var(--ui-control-fill-base, transparent)')
+    expect(css).toContain('--ui-control-fill-base: transparent;')
+  })
+
+  it('colors the control shadow hairline per element and keeps the light depth', () => {
+    const start = css.indexOf('@utility control-edge-*')
+    const utility = css.slice(start, css.indexOf('}', start))
+
+    expect(start).toBeGreaterThan(-1)
+    expect(utility).toMatch(/--ui-control-edge-shadow: 0 0 0 1px .*var\(--ui-shadow-control-depth\);/)
+    expect(utility).toMatch(/--ui-control-edge-shadow-hover: 0 0 0 1px .*var\(--ui-shadow-control-depth-hover\);/)
+  })
+
+  it('keeps the neutral control shadow tokens', () => {
+    expect(css).toContain('--ui-shadow-control: var(--shadow-control);')
+    expect(css).toContain('--ui-shadow-control-hover: var(--shadow-control-hover);')
+    expect(css).toContain('--ui-shadow-control: var(--shadow-control-dark);')
+    expect(css).toContain('--ui-shadow-control-hover: var(--shadow-control-dark-hover);')
+  })
+
+  it('drops the depth and makes the colored line solid in high contrast', () => {
+    const contrast = css.slice(css.indexOf('@media (prefers-contrast: more)'))
+
+    expect(contrast.match(/--ui-shadow-control-depth: 0 0 #0000;/g)).toHaveLength(2)
+    expect(contrast.match(/--ui-control-edge-solid: 100%;/g)).toHaveLength(2)
+  })
+})
+
+describe('Button colored control edge inheritance', () => {
+  const css = readFileSync(join(process.cwd(), 'src/runtime/index.css'), 'utf-8')
+
+  it('keeps the shared control shadow untouched on a colored control', () => {
+    const start = css.indexOf('@utility control-edge-*')
+    const utility = css.slice(start, css.indexOf('}', start))
+
+    expect(utility).not.toMatch(/--ui-shadow-control(?:-hover)?:/)
+    expect(utility).toMatch(/--ui-control-edge-shadow: 0 0 0 1px .*var\(--ui-shadow-control-depth\);/)
+    expect(utility).toMatch(/--ui-control-edge-shadow-hover: 0 0 0 1px .*var\(--ui-shadow-control-depth-hover\);/)
+  })
+
+  it.each(['outline', 'subtle'])('lets neutral controls nested in a primary %s Button keep the neutral hairline', async (variant) => {
+    const wrapper = await mountSuspended(Button, {
+      props: { label: 'Button', color: 'primary', variant: variant as any },
+      slots: {
+        trailing: () => [
+          h(UKbd, { value: 'K', color: 'neutral', variant: 'outline' }),
+          h(UBadge, { label: 'New', color: 'neutral', variant: 'outline' })
+        ]
+      }
+    })
+
+    const classes = wrapper.classes()
+    expect(classes).toEqual(expect.arrayContaining(['shadow-(--ui-control-edge-shadow)', 'not-disabled:not-aria-disabled:hover:shadow-(--ui-control-edge-shadow-hover)']))
+    expect(classes).not.toContain('shadow-(--ui-shadow-control)')
+    const kbd = wrapper.find('kbd')
+    const badge = wrapper.findAll('span').find(span => span.text() === 'New')!
+    for (const nested of [kbd, badge]) {
+      expect(nested.classes()).toContain('shadow-(--ui-shadow-control)')
+      expect(nested.classes().some(name => name.startsWith('control-edge-'))).toBe(false)
+    }
   })
 })

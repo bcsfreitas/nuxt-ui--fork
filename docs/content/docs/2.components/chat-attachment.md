@@ -163,7 +163,7 @@ The `orientation` prop only applies to the `card` variant.
 
 ### Size
 
-Use the `size` prop to change the size of the attachment. Defaults to `md`.
+Use the `size` prop to change the size of the attachment. Defaults to `lg`.
 
 ::component-code
 ---

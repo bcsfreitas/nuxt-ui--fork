@@ -171,4 +171,31 @@ describe('Checkbox', () => {
       expect(wrapper.find('[data-testid="custom-label"]').exists()).toBe(true)
     })
   })
+
+  describe('hit area', () => {
+    const hitInset = 'before:-inset-(--ui-hit-inset)'
+
+    test('extends the clickable area around a visible box', async () => {
+      const wrapper = await mountSuspended(Checkbox, { props: { size: 'xs' } })
+      const base = wrapper.find('[data-slot="base"]').classes()
+
+      expect(base).toContain('before:absolute')
+      expect(base).toContain(hitInset)
+      expect(base).not.toContain('overflow-hidden')
+    })
+
+    test('a hidden indicator gets no hit area', async () => {
+      const wrapper = await mountSuspended(Checkbox, { props: { indicator: 'hidden', label: 'Label' } })
+
+      expect(wrapper.find('[data-slot="base"]').classes()).not.toContain(hitInset)
+    })
+
+    test('a consumer inset through `ui.base` wins', async () => {
+      const wrapper = await mountSuspended(Checkbox, { props: { ui: { base: 'before:inset-0' } } })
+      const base = wrapper.find('[data-slot="base"]').classes()
+
+      expect(base).toContain('before:inset-0')
+      expect(base).not.toContain(hitInset)
+    })
+  })
 })

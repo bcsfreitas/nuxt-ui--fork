@@ -12,7 +12,7 @@ exports[`Avatar > renders with as (partial object) correctly 1`] = `"<span data-
 
 exports[`Avatar > renders with as correctly 1`] = `"<section data-slot="root" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-elevated size-9 text-lg"><span data-slot="fallback" class="font-medium truncate text-muted">&nbsp;</span></section>"`;
 
-exports[`Avatar > renders with chip correctly 1`] = `"<span data-slot="root" class="relative inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-elevated size-9 text-lg"><span data-slot="fallback" class="font-medium truncate text-muted">&nbsp;</span><span data-slot="base" class="rounded-full ring ring-bg flex items-center justify-center text-inverted font-medium whitespace-nowrap bg-primary h-[9px] min-w-[9px] text-[9px] top-0 right-0 absolute">1</span></span>"`;
+exports[`Avatar > renders with chip correctly 1`] = `"<span data-slot="root" class="relative inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle bg-elevated size-9 text-lg"><span data-slot="fallback" class="font-medium truncate text-muted">&nbsp;</span><span data-slot="base" class="rounded-full ring ring-bg flex items-center justify-center text-inverted font-medium tabular-nums whitespace-nowrap bg-primary h-[9px] min-w-[9px] text-[9px] top-0 right-0 absolute">1</span></span>"`;
 
 exports[`Avatar > renders with class correctly 1`] = `"<span data-slot="root" class="inline-flex items-center justify-center shrink-0 select-none rounded-full align-middle size-9 text-lg bg-default"><span data-slot="fallback" class="font-medium truncate text-muted">&nbsp;</span></span>"`;
 

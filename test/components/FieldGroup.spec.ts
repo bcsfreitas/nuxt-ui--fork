@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'pathe'
+import { h } from 'vue'
 import { describe, it, expect } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -98,5 +101,57 @@ describe('FieldGroup', () => {
     })
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+})
+
+describe('FieldGroup colored control fill', () => {
+  it('gives its controls the page background under their colored fill', async () => {
+    const wrapper = await mountSuspended(FieldGroup)
+
+    expect(wrapper.classes()).toContain('[--ui-control-fill-base:var(--ui-bg)]')
+  })
+})
+
+describe('FieldGroup colored item lift', () => {
+  const css = readFileSync(join(process.cwd(), 'src/runtime/index.css'), 'utf-8')
+
+  function mountGroup(orientation: 'horizontal' | 'vertical', button: Record<string, any> = {}) {
+    return mountSuspended(FieldGroup, {
+      props: { orientation },
+      slots: {
+        default: () => [
+          h(UButton, { label: 'Neutral', color: 'neutral', variant: 'outline' }),
+          h(UButton, { label: 'Primary', color: 'primary', variant: 'outline', ...button }),
+          h(UInput)
+        ]
+      }
+    })
+  }
+
+  it.each(['horizontal', 'vertical'] as const)('lifts %s items by the control lift and puts focus above it', async (orientation) => {
+    const wrapper = await mountGroup(orientation)
+    const [neutral, primary] = wrapper.findAll('button')
+
+    for (const button of [neutral!, primary!]) {
+      expect(button.classes()).toEqual(expect.arrayContaining(['z-(--ui-control-lift)', 'focus-visible:z-[2]']))
+      expect(button.classes()).not.toContain('focus-visible:z-[1]')
+    }
+    expect(wrapper.find('input').element.parentElement!.className).toContain('has-focus-visible:z-[2]')
+  })
+
+  it('raises only colored edges, without inheritance', () => {
+    const start = css.indexOf('@utility control-edge-*')
+    const utility = css.slice(start, css.indexOf('}', start))
+
+    expect(utility).toContain('--ui-control-lift: 1;')
+    expect(css).toMatch(/@property --ui-control-lift \{\s*syntax: "\*";\s*inherits: false;\s*\}/)
+  })
+
+  it('lets a consumer `z-*` replace the lift', async () => {
+    const wrapper = await mountGroup('horizontal', { class: 'z-10' })
+    const primary = wrapper.findAll('button')[1]!
+
+    expect(primary.classes()).toContain('z-10')
+    expect(primary.classes()).not.toContain('z-(--ui-control-lift)')
   })
 })

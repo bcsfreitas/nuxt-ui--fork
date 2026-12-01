@@ -2,16 +2,16 @@ import type { ModuleOptions } from '../module'
 
 export default (options: Required<ModuleOptions>) => ({
   slots: {
-    root: 'flex flex-col min-h-0 min-w-0 ring ring-inset ring-default rounded-lg overflow-hidden',
+    root: 'flex flex-col min-h-0 min-w-0 ring ring-inset ring-default rounded-(--ui-frame-radius) [--ui-frame-radius:var(--radius-xl)] overflow-hidden',
     input: 'border-b border-default',
     content: 'relative overflow-y-auto flex-1 max-h-60 scroll-py-1 focus:outline-none',
-    group: 'p-1 isolate',
+    group: 'p-1 [--ui-frame-inset:calc(--spacing(1)+1px)] isolate',
     label: 'font-semibold text-highlighted',
     separator: '-mx-1 my-1 h-px bg-border',
     empty: 'text-center text-muted',
     loading: 'flex items-center justify-center text-muted',
     loadingIcon: 'animate-spin shrink-0',
-    item: ['group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px before:rounded-md data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-highlight', options.theme.transitions && 'transition-colors before:transition-colors'],
+    item: ['group relative w-full flex items-start select-none outline-none before:absolute before:z-[-1] before:inset-px frame-shape-md before:rounded-(--ui-frame-shape-radius) data-disabled:cursor-not-allowed data-disabled:opacity-75 text-default data-highlighted:not-data-disabled:text-highlighted data-highlighted:not-data-disabled:before:bg-highlight', options.theme.transitions && 'transition-colors before:transition-colors'],
     itemLeadingIcon: ['shrink-0 text-dimmed group-data-highlighted:not-group-data-disabled:text-default', options.theme.transitions && 'transition-colors'],
     itemLeadingAvatar: 'shrink-0',
     itemLeadingAvatarSize: '',
@@ -97,7 +97,7 @@ export default (options: Required<ModuleOptions>) => ({
     },
     virtualize: {
       true: {
-        content: 'p-1 isolate'
+        content: 'p-1 [--ui-frame-inset:calc(--spacing(1)+1px)] isolate'
       },
       false: {
         content: 'divide-y divide-default'

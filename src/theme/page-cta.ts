@@ -1,6 +1,6 @@
 export default {
   slots: {
-    root: 'relative isolate rounded-xl overflow-hidden',
+    root: 'relative isolate rounded-surface overflow-hidden',
     container: 'flex flex-col lg:grid px-6 py-12 sm:px-12 sm:py-24 lg:px-16 lg:py-24 gap-8 sm:gap-16',
     wrapper: '',
     header: '',

@@ -256,3 +256,40 @@ describe('Listbox', () => {
     })
   })
 })
+
+describe('Listbox frame rule', () => {
+  const items = [{ label: 'France', value: 'FR' }, { label: 'Germany', value: 'DE' }]
+
+  it('publishes the menu corner and inset, and draws concentric item highlights', async () => {
+    const wrapper = await mountSuspended(Listbox, { props: { items } })
+
+    expect(wrapper.get('[data-slot="root"]').classes()).toEqual(expect.arrayContaining(['rounded-(--ui-frame-radius)', '[--ui-frame-radius:var(--radius-xl)]', 'ring-default', 'ring-inset']))
+    expect(wrapper.get('[data-slot="group"]').classes()).toContain('[--ui-frame-inset:calc(--spacing(1)+1px)]')
+
+    const item = wrapper.get('[data-slot="item"]').classes()
+    expect(item).toEqual(expect.arrayContaining(['frame-shape-md', 'before:rounded-(--ui-frame-shape-radius)']))
+    expect(item).not.toContain('before:rounded-md')
+  })
+
+  it('publishes the inset on the virtualized content', async () => {
+    const wrapper = await mountSuspended(Listbox, { props: { items, virtualize: true } })
+
+    expect(wrapper.get('[data-slot="content"]').classes()).toContain('[--ui-frame-inset:calc(--spacing(1)+1px)]')
+  })
+
+  it('lets a consumer `ui.item` radius win over the concentric radius', async () => {
+    const wrapper = await mountSuspended(Listbox, { props: { items, ui: { item: 'before:rounded-none' } } })
+
+    const item = wrapper.get('[data-slot="item"]').classes()
+    expect(item).toContain('before:rounded-none')
+    expect(item).not.toContain('before:rounded-(--ui-frame-shape-radius)')
+  })
+
+  it('lets a consumer `class` radius win over the frame corner', async () => {
+    const wrapper = await mountSuspended(Listbox, { props: { items, class: 'rounded-none' } })
+
+    const root = wrapper.get('[data-slot="root"]').classes()
+    expect(root).toContain('rounded-none')
+    expect(root).not.toContain('rounded-(--ui-frame-radius)')
+  })
+})
