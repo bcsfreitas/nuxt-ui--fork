@@ -100,3 +100,11 @@ describe('FieldGroup', () => {
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
 })
+
+describe('FieldGroup colored control fill', () => {
+  it('gives its controls the page background under their colored fill', async () => {
+    const wrapper = await mountSuspended(FieldGroup)
+
+    expect(wrapper.classes()).toContain('[--ui-control-fill-base:var(--ui-bg)]')
+  })
+})

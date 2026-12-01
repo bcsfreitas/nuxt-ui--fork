@@ -134,3 +134,19 @@ describe('ToggleGroup', () => {
     })
   })
 })
+
+describe('ToggleGroup colored control fill', () => {
+  const items = [{ label: 'Day', value: 'day' }, { label: 'Week', value: 'week' }]
+
+  it.each(['horizontal', 'vertical'])('gives attached %s items the page background under their colored fill', async (orientation) => {
+    const wrapper = await mountSuspended(ToggleGroup, { props: { items, orientation: orientation as any, attached: true } })
+
+    expect(wrapper.classes()).toContain('[--ui-control-fill-base:var(--ui-bg)]')
+  })
+
+  it('leaves the fill transparent behind separate items', async () => {
+    const wrapper = await mountSuspended(ToggleGroup, { props: { items } })
+
+    expect(wrapper.classes()).not.toContain('[--ui-control-fill-base:var(--ui-bg)]')
+  })
+})

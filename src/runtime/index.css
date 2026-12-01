@@ -8,8 +8,10 @@
   --shadow-card: 0px 24.1633px 9.88497px rgb(0 0 0 / 0.01), 0px 13.18px 7.68831px rgb(0 0 0 / 0.02), 0px 5.49165px 5.49165px rgb(0 0 0 / 0.04), 0px 1.09833px 3.29499px rgb(0 0 0 / 0.04);
   --shadow-card-raised: 0 0 0 1px var(--ui-border-accented), var(--shadow-card);
   --shadow-segment-edge: inset 0 0 0 1px color-mix(in oklab, var(--ui-text-highlighted) 10%, transparent);
-  --shadow-control: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06), 0 2px 4px 0 rgb(0 0 0 / 0.04);
-  --shadow-control-hover: 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08), 0 2px 4px 0 rgb(0 0 0 / 0.06);
+  --shadow-control-depth: 0 1px 2px -1px rgb(0 0 0 / 0.06), 0 2px 4px 0 rgb(0 0 0 / 0.04);
+  --shadow-control-depth-hover: 0 1px 2px -1px rgb(0 0 0 / 0.08), 0 2px 4px 0 rgb(0 0 0 / 0.06);
+  --shadow-control: 0 0 0 1px rgb(0 0 0 / 0.06), var(--shadow-control-depth);
+  --shadow-control-hover: 0 0 0 1px rgb(0 0 0 / 0.08), var(--shadow-control-depth-hover);
   --shadow-control-dark: 0 0 0 1px rgb(255 255 255 / 0.08);
   --shadow-control-dark-hover: 0 0 0 1px rgb(255 255 255 / 0.12);
   /* Depth of floating surfaces (menus, popovers, dialogs), drawn under the `--ui-overlay-edge` hairline */
@@ -45,6 +47,8 @@
     --ui-header-height: 4rem;
     --ui-radius: 0.25rem;
     --ui-container: 80rem;
+    /* What a colored control's fill is mixed over (`control-fill-*`); attached groups set it to the page background */
+    --ui-control-fill-base: transparent;
   }
 
   :root, :host, .light {
@@ -76,6 +80,9 @@
     /* Edge of a control (Button outline, Input, Checkbox…): a hairline shadow with depth instead of a border */
     --ui-shadow-control: var(--shadow-control);
     --ui-shadow-control-hover: var(--shadow-control-hover);
+    /* Depth under the hairline of a colored control edge (`control-edge-*`) */
+    --ui-shadow-control-depth: var(--shadow-control-depth);
+    --ui-shadow-control-depth-hover: var(--shadow-control-depth-hover);
     /* Edge line of a floating surface (Popover, menus, Modal…), shared by its shadow and its arrow */
     --ui-overlay-edge: rgb(0 0 0 / 0.08);
     /* Edge and depth of a floating surface instead of a border */
@@ -118,6 +125,8 @@
     --ui-border-control: color-mix(in oklab, var(--ui-color-neutral-400) 25%, var(--ui-color-neutral-500));
     --ui-shadow-control: var(--shadow-control-dark);
     --ui-shadow-control-hover: var(--shadow-control-dark-hover);
+    --ui-shadow-control-depth: 0 0 #0000;
+    --ui-shadow-control-depth-hover: 0 0 #0000;
     /* A raised surface in dark mode: the controls' hairline over the light-mode shadow */
     --ui-shadow-raised: var(--shadow-control-dark), var(--shadow-card);
     --ui-overlay-edge: rgb(255 255 255 / 0.08);
@@ -150,6 +159,10 @@
       --ui-shadow-raised: var(--shadow-card-raised);
       --ui-shadow-control: 0 0 0 1px var(--ui-border-control);
       --ui-shadow-control-hover: 0 0 0 1px var(--ui-border-control);
+      --ui-shadow-control-depth: 0 0 #0000;
+      --ui-shadow-control-depth-hover: 0 0 #0000;
+      --ui-control-edge-mix: 40%;
+      --ui-control-edge-solid: 100%;
       --ui-overlay-edge: var(--ui-border-control);
       --ui-focus-ring-mix: 60%;
       --ui-focus-outline-mix: 60%;
@@ -173,6 +186,10 @@
       --ui-shadow-raised: var(--shadow-card-raised);
       --ui-shadow-control: 0 0 0 1px var(--ui-border-control);
       --ui-shadow-control-hover: 0 0 0 1px var(--ui-border-control);
+      --ui-shadow-control-depth: 0 0 #0000;
+      --ui-shadow-control-depth-hover: 0 0 #0000;
+      --ui-control-edge-mix: 20%;
+      --ui-control-edge-solid: 100%;
       --ui-overlay-edge: var(--ui-border-control);
       --ui-focus-ring-mix: 40%;
       --ui-focus-outline-mix: 40%;
@@ -204,6 +221,19 @@
 /* Focus outline in a theme color at `--ui-focus-outline-alpha` (25% outside high contrast), pulled toward the main text by `--ui-focus-outline-mix` */
 @utility outline-focus-* {
   outline-color: color-mix(in oklab, color-mix(in oklab, --value(--outline-color-*, --color-*), var(--ui-text-highlighted) var(--ui-focus-outline-mix, 0%)) var(--ui-focus-outline-alpha, 25%), transparent);
+}
+
+/* Control shadow with its hairline in a theme color at the modifier's strength (a third stronger on hover), declared on the element so it reaches `shadow-(--ui-shadow-control)` */
+/* High contrast draws the line solid and pulls it toward the main text by `--ui-control-edge-mix` */
+@utility control-edge-* {
+  --ui-control-edge: color-mix(in oklab, --value(--color-*), var(--ui-text-highlighted) var(--ui-control-edge-mix, 0%));
+  --ui-shadow-control: 0 0 0 1px color-mix(in oklab, var(--ui-control-edge) max(calc(--modifier(integer) * 1%), var(--ui-control-edge-solid, 0%)), transparent), var(--ui-shadow-control-depth);
+  --ui-shadow-control-hover: 0 0 0 1px color-mix(in oklab, var(--ui-control-edge) max(calc(--modifier(integer) * 4% / 3), var(--ui-control-edge-solid, 0%)), transparent), var(--ui-shadow-control-depth-hover);
+}
+
+/* Fill of a colored control: its color at the modifier's strength over `--ui-control-fill-base`, read with `bg-(--ui-control-fill)` */
+@utility control-fill-* {
+  --ui-control-fill: color-mix(in oklab, --value(--color-*) calc(--modifier(integer) * 1%), var(--ui-control-fill-base, transparent));
 }
 
 /* Concentric frame rule ported from @ariakit/tailwind (MIT) */

@@ -145,14 +145,6 @@ describe('Badge control shadow', () => {
     expect(classes.some(name => name.includes('shadow-(--ui-shadow-control-hover)'))).toBe(false)
   })
 
-  it.each([['outline', 'ring-primary/50'], ['subtle', 'ring-primary/25']])('keeps the colored ring on a primary %s badge', async (variant, ring) => {
-    const wrapper = await mountSuspended(Badge, { props: { label: 'Badge', color: 'primary', variant: variant as any } })
-
-    const classes = wrapper.classes()
-    expect(classes).toContain(ring)
-    expect(classes).not.toContain('shadow-(--ui-shadow-control)')
-  })
-
   it.each([
     ['class', { class: 'ring-error shadow-none' }],
     ['ui.base', { ui: { base: 'ring-error shadow-none' } }]
@@ -162,6 +154,45 @@ describe('Badge control shadow', () => {
     const classes = wrapper.classes()
     expect(classes).toContain('ring-error')
     expect(classes).toContain('shadow-none')
+    expect(classes).not.toContain('ring-transparent')
+    expect(classes).not.toContain('shadow-(--ui-shadow-control)')
+  })
+})
+
+describe('Badge colored control edge', () => {
+  it.each([
+    ['primary', 'outline', '50'],
+    ['error', 'outline', '50'],
+    ['primary', 'subtle', '25'],
+    ['error', 'subtle', '25']
+  ])('draws the %s %s edge as the control shadow in its color, without a hover state', async (color, variant, strength) => {
+    const wrapper = await mountSuspended(Badge, { props: { label: 'Badge', color: color as any, variant: variant as any } })
+
+    const classes = wrapper.classes()
+    expect(classes).toEqual(expect.arrayContaining(['ring', 'ring-inset', 'ring-transparent', `control-edge-${color}/${strength}`, 'shadow-(--ui-shadow-control)']))
+    expect(classes).not.toContain(`ring-${color}/${strength}`)
+    expect(classes.some(name => name.includes('shadow-(--ui-shadow-control-hover)'))).toBe(false)
+  })
+
+  it.each([
+    ['outline', 'bg-(--ui-control-fill-base)'],
+    ['subtle', 'control-fill-primary/10']
+  ])('paints the colored %s fill over the group background', async (variant, fill) => {
+    const wrapper = await mountSuspended(Badge, { props: { label: 'Badge', color: 'primary', variant: variant as any } })
+
+    const classes = wrapper.classes()
+    expect(classes).toContain(fill)
+    expect(classes).not.toContain('bg-primary/10')
+  })
+
+  it.each([
+    ['class', { class: 'ring-info shadow-none' }],
+    ['ui.base', { ui: { base: 'ring-info shadow-none' } }]
+  ])('lets a consumer `ring-*` / `shadow-none` through `%s` replace the colored edge', async (_, override) => {
+    const wrapper = await mountSuspended(Badge, { props: { label: 'Badge', color: 'primary', variant: 'subtle', ...override } as any })
+
+    const classes = wrapper.classes()
+    expect(classes).toEqual(expect.arrayContaining(['ring-info', 'shadow-none']))
     expect(classes).not.toContain('ring-transparent')
     expect(classes).not.toContain('shadow-(--ui-shadow-control)')
   })
