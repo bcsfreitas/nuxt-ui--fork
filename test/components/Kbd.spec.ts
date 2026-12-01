@@ -100,14 +100,6 @@ describe('Kbd control shadow', () => {
     expect(classes.some(name => name.includes('shadow-(--ui-shadow-control-hover)'))).toBe(false)
   })
 
-  it.each([['outline', 'ring-primary/50'], ['subtle', 'ring-primary/25']])('keeps the colored ring on a primary %s kbd', async (variant, ring) => {
-    const wrapper = await mountSuspended(Kbd, { props: { value: 'K', color: 'primary', variant: variant as any } })
-
-    const classes = wrapper.classes()
-    expect(classes).toContain(ring)
-    expect(classes).not.toContain('shadow-(--ui-shadow-control)')
-  })
-
   it.each([
     ['class', { class: 'ring-error shadow-none' }],
     ['ui.base', { ui: { base: 'ring-error shadow-none' } }]
@@ -117,6 +109,44 @@ describe('Kbd control shadow', () => {
     const classes = wrapper.classes()
     expect(classes).toContain('ring-error')
     expect(classes).toContain('shadow-none')
+    expect(classes).not.toContain('ring-transparent')
+    expect(classes).not.toContain('shadow-(--ui-shadow-control)')
+  })
+})
+
+describe('Kbd colored control edge', () => {
+  it.each([
+    ['primary', 'outline', '50'],
+    ['error', 'outline', '50'],
+    ['primary', 'subtle', '25'],
+    ['error', 'subtle', '25']
+  ])('draws the %s %s edge as the control shadow in its color, without a hover state', async (color, variant, strength) => {
+    const wrapper = await mountSuspended(Kbd, { props: { value: 'K', color: color as any, variant: variant as any } })
+
+    const classes = wrapper.classes()
+    expect(classes).toEqual(expect.arrayContaining(['ring', 'ring-inset', 'ring-transparent', `control-edge-${color}/${strength}`, 'shadow-(--ui-shadow-control)', `text-${color}`]))
+    expect(classes).not.toContain(`ring-${color}/${strength}`)
+    expect(classes.some(name => name.includes('shadow-(--ui-shadow-control-hover)'))).toBe(false)
+  })
+
+  it.each([
+    ['outline', []],
+    ['subtle', ['bg-primary/10']]
+  ])('keeps the colored %s fill', async (variant, fill) => {
+    const wrapper = await mountSuspended(Kbd, { props: { value: 'K', color: 'primary', variant: variant as any } })
+
+    const classes = wrapper.classes()
+    expect(classes.filter(name => name.startsWith('bg-'))).toEqual(fill)
+  })
+
+  it.each([
+    ['class', { class: 'ring-info shadow-none' }],
+    ['ui.base', { ui: { base: 'ring-info shadow-none' } }]
+  ])('lets a consumer `ring-*` / `shadow-none` through `%s` replace the colored edge', async (_, override) => {
+    const wrapper = await mountSuspended(Kbd, { props: { value: 'K', color: 'primary', variant: 'outline', ...override } as any })
+
+    const classes = wrapper.classes()
+    expect(classes).toEqual(expect.arrayContaining(['ring-info', 'shadow-none']))
     expect(classes).not.toContain('ring-transparent')
     expect(classes).not.toContain('shadow-(--ui-shadow-control)')
   })
