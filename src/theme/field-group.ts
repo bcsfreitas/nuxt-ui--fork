@@ -1,9 +1,10 @@
 import { controlRadiusAt } from './utils/control-geometry'
 
+// A colored edge (`control-edge-*`) sets `--ui-control-lift`, so that item rises above its neighbours and shows its edge on every side; focus rises above it
 export const fieldGroupVariant = {
   fieldGroup: {
-    horizontal: 'not-only:first:rounded-e-none not-only:last:rounded-s-none not-last:not-first:rounded-none focus-visible:z-[1]',
-    vertical: 'not-only:first:rounded-b-none not-only:last:rounded-t-none not-last:not-first:rounded-none focus-visible:z-[1]'
+    horizontal: 'not-only:first:rounded-e-none not-only:last:rounded-s-none not-last:not-first:rounded-none z-(--ui-control-lift) focus-visible:z-[2]',
+    vertical: 'not-only:first:rounded-b-none not-only:last:rounded-t-none not-last:not-first:rounded-none z-(--ui-control-lift) focus-visible:z-[2]'
   }
 }
 
@@ -11,19 +12,19 @@ export const fieldGroupVariant = {
 // so the trigger is never the `:last-child` of the group, ignore these hidden elements to find the last item instead
 export const fieldGroupVariantWithHiddenInput = {
   fieldGroup: {
-    horizontal: 'first:not-nth-last-[1_of_:not(input[aria-hidden],select[aria-hidden])]:rounded-e-none not-first:nth-last-[1_of_:not(input[aria-hidden],select[aria-hidden])]:rounded-s-none not-first:not-nth-last-[1_of_:not(input[aria-hidden],select[aria-hidden])]:rounded-none focus-visible:z-[1]',
-    vertical: 'first:not-nth-last-[1_of_:not(input[aria-hidden],select[aria-hidden])]:rounded-b-none not-first:nth-last-[1_of_:not(input[aria-hidden],select[aria-hidden])]:rounded-t-none not-first:not-nth-last-[1_of_:not(input[aria-hidden],select[aria-hidden])]:rounded-none focus-visible:z-[1]'
+    horizontal: 'first:not-nth-last-[1_of_:not(input[aria-hidden],select[aria-hidden])]:rounded-e-none not-first:nth-last-[1_of_:not(input[aria-hidden],select[aria-hidden])]:rounded-s-none not-first:not-nth-last-[1_of_:not(input[aria-hidden],select[aria-hidden])]:rounded-none focus-visible:z-[2]',
+    vertical: 'first:not-nth-last-[1_of_:not(input[aria-hidden],select[aria-hidden])]:rounded-b-none not-first:nth-last-[1_of_:not(input[aria-hidden],select[aria-hidden])]:rounded-t-none not-first:not-nth-last-[1_of_:not(input[aria-hidden],select[aria-hidden])]:rounded-none focus-visible:z-[2]'
   }
 }
 
 export const fieldGroupVariantWithRoot = {
   fieldGroup: {
     horizontal: {
-      root: 'group has-focus-visible:z-[1]',
+      root: 'group has-focus-visible:z-[2]',
       base: 'group-not-only:group-first:rounded-e-none group-not-only:group-last:rounded-s-none group-not-last:group-not-first:rounded-none'
     },
     vertical: {
-      root: 'group has-focus-visible:z-[1]',
+      root: 'group has-focus-visible:z-[2]',
       base: 'group-not-only:group-first:rounded-b-none group-not-only:group-last:rounded-t-none group-not-last:group-not-first:rounded-none'
     }
   }

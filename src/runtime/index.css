@@ -223,9 +223,16 @@
   outline-color: color-mix(in oklab, color-mix(in oklab, --value(--outline-color-*, --color-*), var(--ui-text-highlighted) var(--ui-focus-outline-mix, 0%)) var(--ui-focus-outline-alpha, 25%), transparent);
 }
 
+/* Raises a colored control above its FieldGroup neighbours; not inherited, so nested items keep their place */
+@property --ui-control-lift {
+  syntax: "*";
+  inherits: false;
+}
+
 /* Control shadow with its hairline in a theme color at the modifier's strength (a third stronger on hover), declared on the element so it reaches `shadow-(--ui-shadow-control)` */
 /* High contrast draws the line solid and pulls it toward the main text by `--ui-control-edge-mix` */
 @utility control-edge-* {
+  --ui-control-lift: 1;
   --ui-control-edge: color-mix(in oklab, --value(--color-*), var(--ui-text-highlighted) var(--ui-control-edge-mix, 0%));
   --ui-shadow-control: 0 0 0 1px color-mix(in oklab, var(--ui-control-edge) max(calc(--modifier(integer) * 1%), var(--ui-control-edge-solid, 0%)), transparent), var(--ui-shadow-control-depth);
   --ui-shadow-control-hover: 0 0 0 1px color-mix(in oklab, var(--ui-control-edge) max(calc(--modifier(integer) * 4% / 3), var(--ui-control-edge-solid, 0%)), transparent), var(--ui-shadow-control-depth-hover);
