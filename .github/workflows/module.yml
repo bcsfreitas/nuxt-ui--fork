@@ -79,6 +79,8 @@ jobs:
 
   consumer:
     needs: build
+    # Installs the build from pkg.pr.new, which only publishes for nuxt/ui, so forks skip it
+    if: github.repository_owner == 'nuxt'
 
     runs-on: ${{ matrix.os }}
 
@@ -143,6 +145,8 @@ jobs:
 
   templates:
     needs: build
+    # Installs the build from pkg.pr.new, which only publishes for nuxt/ui, so forks skip it
+    if: github.repository_owner == 'nuxt'
 
     runs-on: ${{ matrix.os }}
 
