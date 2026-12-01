@@ -66,11 +66,11 @@ exports[`ChangelogVersion > renders with authors correctly 1`] = `
     <!--v-if-->
     <div data-slot="footer" class="border-t border-default pt-5 flex items-center justify-between mt-5">
       <div data-slot="authors" class="flex flex-wrap gap-x-4 gap-y-1.5">
-        <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-8 text-base shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="32" height="32" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
+        <div data-orientation="horizontal" data-slot="root" class="relative group/user flex items-center gap-2.5"><span data-slot="avatar" class="inline-flex items-center justify-center select-none rounded-full align-middle bg-elevated size-9 text-lg shrink-0"><img src="https://github.com/benjamincanac.png" alt="benjamincanac" width="36" height="36" data-slot="image" class="h-full w-full rounded-[inherit] object-cover"></span>
           <div data-slot="wrapper" class="">
             <!--v-if-->
             <p data-slot="name" class="font-medium text-highlighted text-sm">Benjamin Canac</p>
-            <p data-slot="description" class="text-muted text-xs">benjamincanac</p>
+            <p data-slot="description" class="text-muted text-sm">benjamincanac</p>
           </div>
         </div>
       </div>
@@ -106,7 +106,7 @@ exports[`ChangelogVersion > renders with badge correctly 1`] = `
   </div>
   <div data-slot="container" class="flex flex-col mx-auto max-w-2xl">
     <div data-slot="header" class="">
-      <div data-slot="meta" class="flex items-center gap-3 mb-2"><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 text-inverted bg-inverted"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="meta" class="flex items-center gap-3 mb-2"><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 text-inverted bg-inverted"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
         <!--v-if--></span>
         <!--v-if-->
       </div>
@@ -129,7 +129,7 @@ exports[`ChangelogVersion > renders with badge object correctly 1`] = `
   </div>
   <div data-slot="container" class="flex flex-col mx-auto max-w-2xl">
     <div data-slot="header" class="">
-      <div data-slot="meta" class="flex items-center gap-3 mb-2"><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] text-xs/4 gap-1 bg-primary text-inverted"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
+      <div data-slot="meta" class="flex items-center gap-3 mb-2"><span data-slot="badge" class="rounded-(--ui-badge-radius) [--ui-badge-radius:var(--radius-md)] supports-[height:1lh]:[--ui-badge-radius:min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(1lh_-_1rem)_/_4_+_var(--py))] font-medium inline-flex items-center py-(--py) px-(--px) supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_(1lh_-_1cap)_/_2)] [--py:--spacing(1)] [--px:--spacing(2)] [--ui-control-icon-size:--spacing(4)] [--ui-control-icon-trim:--spacing(1)] text-sm/5 gap-1.5 bg-primary text-inverted"><!--v-if--><span data-slot="label" class="truncate">Badge</span>
         <!--v-if--></span>
         <!--v-if-->
       </div>
