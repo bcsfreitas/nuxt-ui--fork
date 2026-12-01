@@ -148,4 +148,23 @@ describe('Toast', () => {
       expect(wrapClasses(wrapper.find('[data-slot="description"]').classes())).toEqual(['text-balance'])
     })
   })
+
+  describe('auto close', () => {
+    async function rootDuration(props: Record<string, unknown>) {
+      const wrapper = await mountSuspended(ToastWrapper, { props: { title: 'Title', ...props } })
+      return wrapper.findComponent({ name: 'ToastRoot' }).props('duration')
+    }
+
+    it('keeps a toast with actions open', async () => {
+      expect(await rootDuration({ actions: [{ label: 'Undo' }] })).toBe(0)
+    })
+
+    it('keeps the duration set on a toast with actions', async () => {
+      expect(await rootDuration({ actions: [{ label: 'Undo' }], duration: 3000 })).toBe(3000)
+    })
+
+    it('leaves a toast without actions on the global duration', async () => {
+      expect(await rootDuration({})).toBeUndefined()
+    })
+  })
 })

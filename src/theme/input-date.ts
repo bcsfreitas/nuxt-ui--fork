@@ -9,7 +9,7 @@ export default (options: Required<ModuleOptions>) => {
       root: () => undefined,
       // The field is the frame (no root): it holds `--py` and publishes the radius its slot buttons follow
       base: () => ['group relative inline-flex items-center rounded-(--ui-frame-radius) select-none', fieldFrame, options.theme.transitions && 'transition-colors'],
-      segment: ['rounded-sm text-center tabular-nums outline-hidden data-placeholder:text-dimmed data-[segment=literal]:text-muted data-invalid:text-error data-disabled:cursor-not-allowed data-disabled:opacity-75', options.theme.transitions && 'transition-colors'],
+      segment: ['rounded-sm text-center tabular-nums outline-hidden data-placeholder:text-muted data-[segment=literal]:text-muted data-invalid:text-error data-disabled:cursor-not-allowed data-disabled:opacity-75', options.theme.transitions && 'transition-colors'],
       separatorIcon: 'shrink-0 size-4 text-muted'
     },
     variants: {

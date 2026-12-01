@@ -22,7 +22,7 @@ export const fieldFrameSize = {
 export default (options: Required<ModuleOptions>) => ({
   slots: {
     root: `relative inline-flex items-center ${fieldFrame}`,
-    base: ['w-full rounded-(--ui-frame-radius) border-0 appearance-none placeholder:text-dimmed disabled:cursor-not-allowed disabled:opacity-75', options.theme.transitions && 'transition-colors'],
+    base: ['w-full rounded-(--ui-frame-radius) border-0 appearance-none placeholder:text-muted disabled:cursor-not-allowed disabled:opacity-75', options.theme.transitions && 'transition-colors'],
     // Slot buttons sit closest to the block edge (a button one size smaller leaves 2px), so their curve follows that gap
     leading: 'absolute inset-y-0 start-0 flex items-center ps-(--ui-field-inset) [--ui-frame-inset:--spacing(0.5)] [&_:where(button,a)]:frame-shape-(--ui-button-radius) [&_:where(button,a)]:[--ui-button-frame-radius:var(--ui-frame-shape-radius)]',
     // Half the trim toward the text keeps the icon as far from the side as from the top
@@ -109,7 +109,7 @@ export default (options: Required<ModuleOptions>) => ({
   })), ...(options.theme.colors || []).map((color: string) => ({
     color,
     variant: ['soft', 'ghost'],
-    class: `outline-focus-${color} focus-visible:outline-3`
+    class: `outline-focus-${color} focus-visible:outline-2`
   })), ...(options.theme.colors || []).map((color: string) => ({
     color,
     highlight: true,
@@ -121,7 +121,7 @@ export default (options: Required<ModuleOptions>) => ({
   }, {
     color: 'neutral',
     variant: ['soft', 'ghost'],
-    class: 'outline-focus-inverted focus-visible:outline-3'
+    class: 'outline-focus-inverted focus-visible:outline-2'
   }, {
     color: 'neutral',
     highlight: true,

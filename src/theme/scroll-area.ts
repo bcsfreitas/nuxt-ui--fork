@@ -1,6 +1,6 @@
 export default {
   slots: {
-    root: 'relative outline-focus-primary focus-visible:outline-3',
+    root: 'relative outline-focus-primary focus-visible:outline-2',
     viewport: 'relative flex',
     item: ''
   },

@@ -6,8 +6,8 @@ export const hover = 'hover:not-has-disabled:not-has-aria-disabled:not-has-focus
 // `list` puts focus on the control, which is the click target there. `card` and `table`
 // render the root as a label wrapping everything, so focus belongs on the card itself,
 // as it does whenever the control is `sr-only`.
-export const focusControl = (token: string) => `outline-focus-${token} focus-visible:outline-solid focus-visible:outline-3 focus-visible:ring-${token}`
-export const focusCard = (token: string) => `outline-focus-${token} has-focus-visible:outline-3 not-has-disabled:has-focus-visible:border-${token} has-focus-visible:z-[1]`
+export const focusControl = (token: string) => `outline-focus-${token} focus-visible:outline-solid focus-visible:outline-2 focus-visible:ring-${token}`
+export const focusCard = (token: string) => `outline-focus-${token} has-focus-visible:outline-2 not-has-disabled:has-focus-visible:border-${token} has-focus-visible:z-[1]`
 
 export default (options: Required<ModuleOptions>) => ({
   slots: {

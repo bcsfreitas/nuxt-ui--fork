@@ -161,7 +161,7 @@ describe('focus outline', () => {
 
     expect(base).toContain('outline-error/50')
     expect(base).not.toContain('outline-focus-primary')
-    expect(base).toContain('focus-visible:outline-3')
+    expect(base).toContain('focus-visible:outline-2')
   })
 
   it('a consumer outline color on a slot replaces the focus color', () => {

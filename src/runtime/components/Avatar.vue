@@ -112,7 +112,7 @@ function onError() {
       :is="as.img || ImageComponent"
       v-if="props.src && !error"
       :src="props.src"
-      :alt="props.alt"
+      :alt="props.alt ?? ''"
       :width="sizePx"
       :height="sizePx"
       v-bind="$attrs"

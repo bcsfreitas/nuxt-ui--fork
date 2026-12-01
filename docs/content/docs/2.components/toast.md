@@ -157,6 +157,10 @@ You can customize this icon globally in your `vite.config.ts` under `ui.icons.cl
 
 Pass an `actions` field to add some [Button](/docs/components/button) actions to the Toast.
 
+::note
+A Toast with actions stays open until it's closed, so there is time to reach its buttons. Pass a `duration` to close it automatically anyway.
+::
+
 ::component-example
 ---
 options:

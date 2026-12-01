@@ -9,7 +9,7 @@ export default (options: Required<ModuleOptions>) => {
   return {
     slots: {
       root: ['relative inline-flex items-center', controlRadius('--ui-frame-radius')],
-      base: ['w-full rounded-(--ui-frame-radius) border-0 tabular-nums placeholder:text-dimmed disabled:cursor-not-allowed disabled:opacity-75', controlPadding, options.theme.transitions && 'transition-colors'],
+      base: ['w-full rounded-(--ui-frame-radius) border-0 tabular-nums placeholder:text-muted disabled:cursor-not-allowed disabled:opacity-75', controlPadding, options.theme.transitions && 'transition-colors'],
       // The buttons span the field's block edge to edge, so their curve follows the field's corner
       increment: 'absolute flex items-center [--ui-frame-inset:0px] [&_:where(button,a)]:frame-shape-(--ui-button-radius) [&_:where(button,a)]:[--ui-button-frame-radius:var(--ui-frame-shape-radius)]',
       decrement: 'absolute flex items-center [--ui-frame-inset:0px] [&_:where(button,a)]:frame-shape-(--ui-button-radius) [&_:where(button,a)]:[--ui-button-frame-radius:var(--ui-frame-shape-radius)]'
@@ -82,7 +82,7 @@ export default (options: Required<ModuleOptions>) => {
     })), ...(options.theme.colors || []).map((color: string) => ({
       color,
       variant: ['soft', 'ghost'],
-      class: `outline-focus-${color} focus-visible:outline-3`
+      class: `outline-focus-${color} focus-visible:outline-2`
     })), ...(options.theme.colors || []).map((color: string) => ({
       color,
       highlight: true,
@@ -94,7 +94,7 @@ export default (options: Required<ModuleOptions>) => {
     }, {
       color: 'neutral',
       variant: ['soft', 'ghost'],
-      class: 'outline-focus-inverted focus-visible:outline-3'
+      class: 'outline-focus-inverted focus-visible:outline-2'
     }, {
       color: 'neutral',
       highlight: true,

@@ -10,7 +10,7 @@ export default (options: Required<ModuleOptions>) => {
       // The trigger is the field (Select has no root), so it is the frame: it holds `--py` and publishes the radius its slot buttons follow
       base: () => ['relative group rounded-(--ui-frame-radius) inline-flex items-center disabled:cursor-not-allowed disabled:opacity-75', fieldFrame, options.theme.transitions && 'transition-colors'],
       value: 'truncate pointer-events-none',
-      placeholder: 'truncate text-dimmed',
+      placeholder: 'truncate text-muted',
       arrow: 'fill-bg stroke-(--ui-overlay-edge)',
       content: 'max-h-[min(15rem,var(--reka-select-content-available-height,15rem))] w-(--reka-select-trigger-width) bg-default shadow-(--ui-shadow-overlay) rounded-(--ui-frame-radius) [--ui-frame-radius:var(--radius-xl)] overflow-hidden origin-(--reka-select-content-transform-origin) pointer-events-auto data-[state=closed]:pointer-events-none! flex flex-col',
       viewport: 'relative divide-y divide-default scroll-py-1 overflow-y-auto flex-1',
