@@ -104,8 +104,14 @@ describe('control geometry recipe', () => {
 
     it('makes a square control as wide as tall, in both forms', async () => {
       const { plain, enhanced } = declarations(await build(controlPaddingSquare), '--px')
-      expect(plain).toEqual(['var(--py)'])
-      expect(enhanced).toEqual(['var(--py)'])
+      expect(enhanced).toEqual(plain)
+      for (const { py, lh } of Object.values(sizes)) {
+        for (const trim of [0, 2, 4]) {
+          const inline = px(plain[0]!, { 'var(--ui-control-icon-trim,0px)': trim, 'var(--py)': py })
+          // The trimmed icon keeps the line box through its block margin, so the height stays `2 * py + 1lh`
+          expect(2 * inline + (lh - trim)).toBe(2 * py + lh)
+        }
+      }
     })
   })
 
@@ -117,16 +123,21 @@ describe('control geometry recipe', () => {
       expect(plainCss).toContain('height: var(--ui-control-icon-size)')
       expect(plainCss).toContain(`${margin}: var(--ui-control-icon-inset)`)
       expect(enhancedCss).not.toContain(margin)
-      expect(declarations(css, '--ui-control-icon-size').enhanced).toEqual(['1lh'])
-      expect(declarations(css, '--ui-control-icon-inset')).toEqual({ plain: ['0px'], enhanced: ['calc(var(--py) - var(--px))'] })
+      expect(plainCss).toContain('margin-block: calc(var(--ui-control-icon-trim,0px) / 2)')
+      expect(declarations(css, '--ui-control-icon-size').enhanced).toEqual(['calc(1lh - var(--ui-control-icon-trim,0px))'])
+      expect(declarations(css, '--ui-control-icon-inset')).toEqual({ plain: ['0px'], enhanced: ['calc(var(--py) - var(--px) + var(--ui-control-icon-trim,0px) / 2)'] })
     }
   })
 
-  it('keeps the upstream icon size per size without `lh`', async () => {
-    const upstream = { xs: 16, sm: 16, md: 20, lg: 20, xl: 24 }
-    for (const [size, iconPx] of Object.entries(upstream)) {
-      const { plain } = declarations(await build(controlIconSize[size as keyof typeof upstream]), '--ui-control-icon-size')
+  it('keeps the trimmed icon size per size without `lh`', async () => {
+    const icons = { xs: 14, sm: 14, md: 16, lg: 16, xl: 20 }
+    for (const [size, iconPx] of Object.entries(icons)) {
+      const css = await build(controlIconSize[size as keyof typeof icons])
+      const { plain } = declarations(css, '--ui-control-icon-size')
+      const { plain: trim } = declarations(css, '--ui-control-icon-trim')
       expect(px(plain[0]!, {})).toBe(iconPx)
+      // The fallback matches the enhanced `1lh - trim`, so browsers without `lh` draw the same icon
+      expect(sizes[size as keyof typeof sizes].lh - px(trim[0]!, {})).toBe(iconPx)
     }
   })
 })

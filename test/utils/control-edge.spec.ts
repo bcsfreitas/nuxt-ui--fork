@@ -18,10 +18,10 @@ describe('control edge', () => {
   it.each([
     ['Checkbox', checkbox],
     ['RadioGroup', radioGroup]
-  ])('%s draws its unchecked edge with the control token', (_, theme) => {
+  ])('%s draws its unchecked edge with the control shadow', (_, theme) => {
     const base = slots(theme).base!
 
-    expect(base).toContain('ring-control')
+    expect(base).toEqual(expect.arrayContaining(['ring', 'ring-inset', 'ring-transparent', 'shadow-(--ui-shadow-control)']))
     expect(base).not.toContain('ring-accented')
   })
 
@@ -32,33 +32,33 @@ describe('control edge', () => {
     const base = slots(theme, { color: 'error', highlight: true }).base!
 
     expect(base).toContain('ring-error')
-    expect(base).not.toContain('ring-control')
+    expect(base).not.toContain('ring-transparent')
   })
 
-  it('Switch draws its unchecked track edge with the control token', () => {
+  it('Switch draws its unchecked track edge with the control token in high contrast', () => {
     const base = slots(switchTheme).base!
 
     expect(base).toContain('border-transparent')
-    expect(base).toContain('data-[state=unchecked]:border-control')
+    expect(base).toContain('contrast-more:data-[state=unchecked]:border-control')
   })
 
   it('Switch keeps the highlight ring next to the control edge', () => {
     const base = slots(switchTheme, { color: 'error', highlight: true }).base!
 
     expect(base).toContain('ring-error')
-    expect(base).toContain('data-[state=unchecked]:border-control')
+    expect(base).toContain('contrast-more:data-[state=unchecked]:border-control')
   })
 
   it.each(['outline', 'subtle'])('neutral %s Button uses the control edge', (variant) => {
     const base = slots(button, { color: 'neutral', variant }).base!
 
-    expect(base).toContain('ring-control')
+    expect(base).toEqual(expect.arrayContaining(['ring-transparent', 'shadow-(--ui-shadow-control)']))
     expect(base).not.toContain('ring-accented')
     expect(base).toContain('focus-visible:ring-inverted')
   })
 
   it.each(['solid', 'soft', 'ghost', 'link'])('neutral %s Button has no control edge', (variant) => {
-    expect(classes(button, { color: 'neutral', variant })).not.toContain('ring-control')
+    expect(classes(button, { color: 'neutral', variant })).not.toContain('shadow-(--ui-shadow-control)')
   })
 
   it('colored outline Button draws its own color edge', () => {
