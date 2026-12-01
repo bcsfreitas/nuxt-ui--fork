@@ -12,7 +12,7 @@ export default (options: Required<ModuleOptions>) => {
       itemText: '',
       itemDelete: ['inline-flex items-center rounded-xs text-dimmed hover:text-default hover:bg-accented/75 disabled:pointer-events-none', options.theme.transitions && 'transition-colors'],
       itemDeleteIcon: 'shrink-0',
-      input: 'flex-1 border-0 bg-transparent placeholder:text-dimmed focus:outline-none disabled:cursor-not-allowed disabled:opacity-75'
+      input: 'flex-1 border-0 bg-transparent placeholder:text-muted focus:outline-none disabled:cursor-not-allowed disabled:opacity-75'
     },
     variants: {
       ...fieldGroupVariant,

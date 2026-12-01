@@ -584,8 +584,8 @@ describe('Theme', () => {
       `
     })
 
-    expect(wrapper.html()).toContain('outline-success/25')
-    expect(wrapper.html()).not.toContain('outline-primary/25')
+    expect(wrapper.html()).toContain('outline-focus-success')
+    expect(wrapper.html()).not.toContain('outline-focus-primary')
   })
 
   // The group resolves `color` once and hands it to every child, so a FormField
@@ -603,8 +603,8 @@ describe('Theme', () => {
       `
     })
 
-    expect(wrapper.html()).toContain('outline-error/25')
-    expect(wrapper.html()).not.toContain('outline-success/25')
+    expect(wrapper.html()).toContain('outline-focus-error')
+    expect(wrapper.html()).not.toContain('outline-focus-success')
   })
 
   // `useFieldGroup` shares the same closer-context-wins fallback as

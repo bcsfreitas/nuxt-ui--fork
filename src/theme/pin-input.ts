@@ -5,7 +5,7 @@ export default (options: Required<ModuleOptions>) => ({
   slots: {
     root: 'relative inline-flex items-center gap-1.5',
     // Square cells: the inline padding equals the block padding
-    base: ['rounded-(--ui-pin-radius) py-(--py) px-(--py) border-0 placeholder:text-dimmed text-center disabled:cursor-not-allowed disabled:opacity-75', controlRadius('--ui-pin-radius'), options.theme.transitions && 'transition-colors'],
+    base: ['rounded-(--ui-pin-radius) py-(--py) px-(--py) border-0 placeholder:text-muted text-center disabled:cursor-not-allowed disabled:opacity-75', controlRadius('--ui-pin-radius'), options.theme.transitions && 'transition-colors'],
     separator: 'text-dimmed flex items-center justify-center'
   },
   variants: {
@@ -51,7 +51,7 @@ export default (options: Required<ModuleOptions>) => ({
   })), ...(options.theme.colors || []).map((color: string) => ({
     color,
     variant: ['soft', 'ghost'],
-    class: `outline-${color}/25 focus-visible:outline-3`
+    class: `outline-focus-${color} focus-visible:outline-2`
   })), ...(options.theme.colors || []).map((color: string) => ({
     color,
     highlight: true,
@@ -63,7 +63,7 @@ export default (options: Required<ModuleOptions>) => ({
   }, {
     color: 'neutral',
     variant: ['soft', 'ghost'],
-    class: 'outline-inverted/25 focus-visible:outline-3'
+    class: 'outline-focus-inverted focus-visible:outline-2'
   }, {
     color: 'neutral',
     highlight: true,

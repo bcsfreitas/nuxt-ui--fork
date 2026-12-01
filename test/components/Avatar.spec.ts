@@ -38,4 +38,9 @@ describe('Avatar', () => {
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
+
+  it('marks an image without alt as decorative', async () => {
+    const wrapper = await mountSuspended(Avatar, { props: { src: 'https://github.com/benjamincanac.png' } })
+    expect(wrapper.find('img').attributes('alt')).toBe('')
+  })
 })

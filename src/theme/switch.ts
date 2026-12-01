@@ -3,7 +3,7 @@ import type { ModuleOptions } from '../module'
 export default (options: Required<ModuleOptions>) => ({
   slots: {
     root: 'relative flex items-start',
-    base: ['group/switch relative inline-flex items-center shrink-0 rounded-full border-2 border-transparent focus-visible:outline-3 before:absolute before:-inset-1 pointer-coarse:before:-inset-1.5 before:rounded-full before:content-[""] data-[state=unchecked]:bg-(--ui-text-highlighted)/6 not-data-disabled:data-[state=unchecked]:hover:bg-(--ui-text-highlighted)/10 not-data-disabled:data-[state=unchecked]:active:bg-(--ui-text-highlighted)/13 contrast-more:data-[state=unchecked]:border-control', options.theme.transitions && 'transition-colors duration-150'],
+    base: ['group/switch relative inline-flex items-center shrink-0 rounded-full border-2 border-transparent focus-visible:outline-2 before:absolute before:-inset-1 pointer-coarse:before:-inset-1.5 before:rounded-full before:content-[""] data-[state=unchecked]:bg-(--ui-text-highlighted)/6 not-data-disabled:data-[state=unchecked]:hover:bg-(--ui-text-highlighted)/10 not-data-disabled:data-[state=unchecked]:active:bg-(--ui-text-highlighted)/13 contrast-more:data-[state=unchecked]:border-control', options.theme.transitions && 'transition-colors duration-150'],
     container: 'flex items-center',
     thumb: 'group pointer-events-none rounded-full bg-white ring-0 transition-[translate,width] duration-150 ease-[ease] motion-reduce:transition-none data-[state=unchecked]:translate-x-0 data-[state=unchecked]:rtl:-translate-x-0 flex items-center justify-center',
     icon: ['absolute shrink-0 group-data-[state=unchecked]:text-dimmed opacity-0 size-10/12', options.theme.transitions && 'transition-[color,opacity] duration-150'],
@@ -14,11 +14,11 @@ export default (options: Required<ModuleOptions>) => ({
   variants: {
     color: {
       ...Object.fromEntries((options.theme.colors || []).map((color: string) => [color, {
-        base: `data-[state=checked]:bg-${color} not-data-disabled:data-[state=checked]:hover:bg-${color}/90 outline-${color}/25`,
+        base: `data-[state=checked]:bg-${color} not-data-disabled:data-[state=checked]:hover:bg-${color}/90 outline-focus-${color}`,
         icon: `group-data-[state=checked]:text-${color}`
       }])),
       neutral: {
-        base: 'data-[state=checked]:bg-inverted not-data-disabled:data-[state=checked]:hover:bg-inverted/90 outline-inverted/25',
+        base: 'data-[state=checked]:bg-inverted not-data-disabled:data-[state=checked]:hover:bg-inverted/90 outline-focus-inverted',
         thumb: 'data-[state=checked]:bg-default',
         icon: 'group-data-[state=checked]:text-highlighted'
       }

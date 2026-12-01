@@ -45,7 +45,8 @@
 
   :root, :host, .light {
     --ui-text-dimmed: var(--ui-color-neutral-400);
-    --ui-text-muted: var(--ui-color-neutral-500);
+    /* A fifth of the way to 600, so secondary text keeps 4.5:1 on `bg-elevated` for every Tailwind neutral */
+    --ui-text-muted: color-mix(in oklab, var(--ui-color-neutral-500), var(--ui-color-neutral-600) 20%);
     --ui-text-toned: var(--ui-color-neutral-600);
     --ui-text: var(--ui-color-neutral-700);
     --ui-text-highlighted: var(--ui-color-neutral-900);
@@ -70,8 +71,8 @@
     /* Edge of a control (Button outline, Input, Checkbox…): a hairline shadow with depth instead of a border */
     --ui-shadow-control: var(--shadow-control);
     --ui-shadow-control-hover: var(--shadow-control-hover);
-    /* How far the focus ring of input-like fields moves toward the main text */
-    --ui-focus-ring-mix: 0%;
+    /* How far focus rings and outlines move toward the main text, so the lightest theme color (amber) still reaches 3:1 on `bg` and `bg-elevated` */
+    --ui-focus-ring-mix: 35%;
 
     /* The literal values are the fallback when a Tailwind prefix renames the `--color-*` variables */
     --ui-chart-1: var(--ui-primary);
@@ -104,6 +105,7 @@
     --ui-border-control: color-mix(in oklab, var(--ui-color-neutral-400) 25%, var(--ui-color-neutral-500));
     --ui-shadow-control: var(--shadow-control-dark);
     --ui-shadow-control-hover: var(--shadow-control-dark-hover);
+    --ui-focus-ring-mix: 10%;
     /* A raised surface in dark mode: the controls' hairline over the light-mode shadow */
     --ui-shadow-raised: var(--shadow-control-dark), var(--shadow-card);
 
@@ -172,9 +174,13 @@
   font-variation-settings: "ROND" var(--ui-font-roundness), var(--ui-font-optical-size, "ROND" var(--ui-font-roundness));
 }
 
-/* Focus ring in a theme color, pulled toward the main text by `--ui-focus-ring-mix` (0% outside high contrast) */
+/* Focus ring and focus outline in a theme color, pulled toward the main text by `--ui-focus-ring-mix` so they keep 3:1 against the page (WCAG 1.4.11) */
 @utility ring-focus-* {
   --tw-ring-color: color-mix(in oklab, --value(--ring-color-*, --color-*), var(--ui-text-highlighted) var(--ui-focus-ring-mix, 0%));
+}
+
+@utility outline-focus-* {
+  outline-color: color-mix(in oklab, --value(--outline-color-*, --color-*), var(--ui-text-highlighted) var(--ui-focus-ring-mix, 0%));
 }
 
 /* Concentric frame rule ported from @ariakit/tailwind (MIT) */

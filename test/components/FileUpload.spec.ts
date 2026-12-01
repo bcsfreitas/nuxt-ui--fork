@@ -399,4 +399,31 @@ describe('FileUpload', () => {
       expect(wrapper.text()).not.toContain('Error message')
     })
   })
+
+  describe('dropzone role', () => {
+    it('is a button while it holds no other control', async () => {
+      const wrapper = await mountSuspended(FileUpload, { props: { label: 'Drop files' } })
+      expect(wrapper.find('[data-slot="base"]').attributes('role')).toBe('button')
+    })
+
+    it('has no role when it is not interactive', async () => {
+      const wrapper = await mountSuspended(FileUpload, { props: { interactive: false } })
+      expect(wrapper.find('[data-slot="base"]').attributes('role')).toBeUndefined()
+    })
+
+    it('becomes a group once it lists files with remove buttons', async () => {
+      const wrapper = await mountSuspended(FileUpload, {
+        props: { multiple: true, layout: 'grid', modelValue: [new File(['foo'], 'a.txt', { type: 'text/plain' })] }
+      })
+      const base = wrapper.find('[data-slot="base"]')
+      expect(base.attributes('role')).toBe('group')
+      expect(base.find('button[aria-label]').exists()).toBe(true)
+      expect(await axe(wrapper.element)).toHaveNoViolations()
+    })
+
+    it('becomes a group when the actions slot is used', async () => {
+      const wrapper = await mountSuspended(FileUpload, { slots: { actions: () => h('button', 'Browse') } })
+      expect(wrapper.find('[data-slot="base"]').attributes('role')).toBe('group')
+    })
+  })
 })

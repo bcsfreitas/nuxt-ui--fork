@@ -20,15 +20,15 @@ export default (options: Required<ModuleOptions>) => ({
     label: 'truncate',
     trailingBadge: 'shrink-0',
     trailingBadgeSize: 'sm',
-    content: 'w-full rounded-md focus-visible:outline-3'
+    content: 'w-full rounded-md focus-visible:outline-2'
   },
   variants: {
     color: {
       ...Object.fromEntries((options.theme.colors || []).map((color: string) => [color, {
-        content: `outline-${color}/25`
+        content: `outline-focus-${color}`
       }])),
       neutral: {
-        content: 'outline-inverted/25'
+        content: 'outline-focus-inverted'
       }
     },
     variant: {
@@ -164,7 +164,7 @@ export default (options: Required<ModuleOptions>) => ({
     variant: 'pill',
     class: {
       indicator: `bg-${color}`,
-      trigger: [`data-[state=active]:text-inverted outline-${color}/25 focus-visible:outline-3`, ssr(`before:bg-${color}`)]
+      trigger: [`data-[state=active]:text-inverted outline-focus-${color} focus-visible:outline-2`, ssr(`before:bg-${color}`)]
     }
   })), {
     color: 'neutral',
@@ -172,21 +172,21 @@ export default (options: Required<ModuleOptions>) => ({
     class: {
       list: '[--ui-tabs-segment-bg:var(--ui-bg)] [--ui-tabs-segment-shadow:var(--shadow-xs)] dark:[--ui-tabs-segment-bg:var(--ui-bg-accented)] dark:[--ui-tabs-segment-shadow:var(--shadow-segment-edge)]',
       indicator: 'bg-(--ui-tabs-segment-bg) shadow-(--ui-tabs-segment-shadow)',
-      trigger: [`data-[state=active]:text-highlighted outline-inverted/25 focus-visible:outline-3`, ssr('before:bg-(--ui-tabs-segment-bg)', 'before:shadow-(--ui-tabs-segment-shadow)')]
+      trigger: [`data-[state=active]:text-highlighted outline-focus-inverted focus-visible:outline-2`, ssr('before:bg-(--ui-tabs-segment-bg)', 'before:shadow-(--ui-tabs-segment-shadow)')]
     }
   }, ...(options.theme.colors || []).map((color: string) => ({
     color,
     variant: 'link',
     class: {
       indicator: `bg-${color}`,
-      trigger: [`data-[state=active]:text-${color} outline-${color}/25 focus-visible:outline-3`, ssr(`after:bg-${color}`)]
+      trigger: [`data-[state=active]:text-${color} outline-focus-${color} focus-visible:outline-2`, ssr(`after:bg-${color}`)]
     }
   })), {
     color: 'neutral',
     variant: 'link',
     class: {
       indicator: 'bg-inverted',
-      trigger: [`data-[state=active]:text-highlighted outline-inverted/25 focus-visible:outline-3`, ssr('after:bg-inverted')]
+      trigger: [`data-[state=active]:text-highlighted outline-focus-inverted focus-visible:outline-2`, ssr('after:bg-inverted')]
     }
   }],
   defaultVariants: {

@@ -11,16 +11,16 @@ export default (options: Required<ModuleOptions>) => ({
     avatarSize: '2xl',
     actions: 'flex gap-1.5 shrink-0',
     progress: 'absolute inset-x-0 bottom-0',
-    close: 'p-0'
+    close: 'p-0 relative after:absolute after:-inset-1'
   },
   variants: {
     color: {
       ...Object.fromEntries((options.theme.colors || []).map((color: string) => [color, {
-        root: `outline-${color}/25 focus-visible:outline-3 focus-visible:ring-${color}`,
+        root: `outline-focus-${color} focus-visible:outline-2 focus-visible:ring-${color}`,
         icon: `text-${color}`
       }])),
       neutral: {
-        root: 'outline-inverted/25 focus-visible:outline-3 focus-visible:ring-inverted',
+        root: 'outline-focus-inverted focus-visible:outline-2 focus-visible:ring-inverted',
         icon: 'text-highlighted'
       }
     },

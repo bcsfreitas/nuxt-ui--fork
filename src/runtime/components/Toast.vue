@@ -63,7 +63,7 @@ export interface ToastProps extends Pick<ToastRootProps, 'defaultOpen' | 'open' 
   /**
    * The time in milliseconds before the toast automatically closes. Overrides the global `toaster.duration`.
    *
-   * Set to `0` to keep the toast open until it's manually closed.
+   * Set to `0` to keep the toast open until it's manually closed. A toast with actions defaults to `0`.
    * @defaultValue 5000
    */
   duration?: number
@@ -116,6 +116,9 @@ const appConfig = useAppConfig() as Toast['AppConfig']
 
 const rootProps = useForwardProps(props, ['as', 'defaultOpen', 'open', 'duration', 'type'], emits)
 
+// A toast with actions waits for the user unless a duration is set on it (WCAG 2.2.1)
+const rootDuration = computed(() => props.duration ?? (props.actions?.length || slots.actions ? 0 : undefined))
+
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.toast || {}) })({
   color: props.color,
@@ -144,6 +147,7 @@ defineExpose({
     ref="rootRef"
     v-slot="{ remaining, duration: totalDuration, open }"
     v-bind="rootProps"
+    :duration="rootDuration"
     :data-orientation="props.orientation"
     data-slot="root"
     :class="ui.root({ class: [props.ui?.root, props.class] })"
