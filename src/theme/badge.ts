@@ -63,7 +63,7 @@ export default (options: Required<ModuleOptions>) => ({
   })), ...(options.theme.colors || []).map((color: string) => ({
     color,
     variant: 'outline',
-    class: `ring ring-inset ring-transparent control-edge-${color}/50 shadow-(--ui-shadow-control) bg-(--ui-control-fill-base) text-${color}`
+    class: `ring ring-inset ring-transparent control-edge-${color}/50 shadow-(--ui-control-edge-shadow) bg-(--ui-control-fill-base) text-${color}`
   })), ...(options.theme.colors || []).map((color: string) => ({
     color,
     variant: 'soft',
@@ -71,7 +71,7 @@ export default (options: Required<ModuleOptions>) => ({
   })), ...(options.theme.colors || []).map((color: string) => ({
     color,
     variant: 'subtle',
-    class: `ring ring-inset ring-transparent control-edge-${color}/25 shadow-(--ui-shadow-control) bg-(--ui-control-fill) control-fill-${color}/10 text-${color}`
+    class: `ring ring-inset ring-transparent control-edge-${color}/25 shadow-(--ui-control-edge-shadow) bg-(--ui-control-fill) control-fill-${color}/10 text-${color}`
   })), {
     color: 'neutral',
     variant: 'solid',
