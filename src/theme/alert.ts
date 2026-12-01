@@ -10,7 +10,7 @@ export default (options: Required<ModuleOptions>) => ({
     avatar: 'shrink-0',
     avatarSize: '2xl',
     actions: 'flex flex-wrap gap-1.5 shrink-0',
-    close: 'p-0'
+    close: 'p-0 relative after:absolute after:-inset-1'
   },
   variants: {
     color: {

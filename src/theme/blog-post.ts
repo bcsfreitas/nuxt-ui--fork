@@ -56,9 +56,9 @@ export default (options: Required<ModuleOptions>) => ({
     },
     to: {
       true: {
-        root: ['outline-focus-primary has-[>a:focus-visible]:outline-3', options.theme.transitions && 'transition'],
+        root: ['outline-focus-primary has-[>a:focus-visible]:outline-2', options.theme.transitions && 'transition'],
         image: 'transform transition-transform ease-out motion-reduce:transition-none group-hover/blog-post:scale-110',
-        avatar: 'inline-flex transform transition-transform ease-out motion-reduce:transition-none hover:scale-115 rounded-full outline-focus-primary focus-visible:outline-3'
+        avatar: 'inline-flex transform transition-transform ease-out motion-reduce:transition-none hover:scale-115 rounded-full outline-focus-primary focus-visible:outline-2'
       }
     },
     image: {

@@ -56,7 +56,7 @@ export default (options: Required<ModuleOptions>) => ({
     },
     to: {
       true: {
-        root: ['outline-focus-primary has-[>a:focus-visible]:outline-3', options.theme.transitions && 'transition']
+        root: ['outline-focus-primary has-[>a:focus-visible]:outline-2', options.theme.transitions && 'transition']
       }
     },
     title: {

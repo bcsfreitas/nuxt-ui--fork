@@ -140,21 +140,21 @@ export default (options: Required<ModuleOptions>) => {
     }, {
       variant: 'soft',
       multiple: true,
-      class: 'has-focus:bg-elevated has-focus-visible:outline-3'
+      class: 'has-focus:bg-elevated has-focus-visible:outline-2'
     }, {
       variant: 'ghost',
       multiple: true,
-      class: 'has-focus:bg-elevated has-focus-visible:outline-3'
+      class: 'has-focus:bg-elevated has-focus-visible:outline-2'
     }, ...(options.theme.colors || []).map((color: string) => ({
       color,
       multiple: true,
       variant: ['outline', 'subtle'],
-      class: `has-focus-visible:outline-3 has-focus-visible:ring-2 has-focus-visible:ring-focus-${color}`
+      class: `has-focus-visible:outline-2 has-focus-visible:ring-2 has-focus-visible:ring-focus-${color}`
     })), {
       color: 'neutral',
       multiple: true,
       variant: ['outline', 'subtle'],
-      class: 'has-focus-visible:outline-3 has-focus-visible:ring-2 has-focus-visible:ring-focus-inverted'
+      class: 'has-focus-visible:outline-2 has-focus-visible:ring-2 has-focus-visible:ring-focus-inverted'
     }]
   }, input(options))
 }

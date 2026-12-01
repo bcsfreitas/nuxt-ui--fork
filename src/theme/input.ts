@@ -109,7 +109,7 @@ export default (options: Required<ModuleOptions>) => ({
   })), ...(options.theme.colors || []).map((color: string) => ({
     color,
     variant: ['soft', 'ghost'],
-    class: `outline-focus-${color} focus-visible:outline-3`
+    class: `outline-focus-${color} focus-visible:outline-2`
   })), ...(options.theme.colors || []).map((color: string) => ({
     color,
     highlight: true,
@@ -121,7 +121,7 @@ export default (options: Required<ModuleOptions>) => ({
   }, {
     color: 'neutral',
     variant: ['soft', 'ghost'],
-    class: 'outline-focus-inverted focus-visible:outline-3'
+    class: 'outline-focus-inverted focus-visible:outline-2'
   }, {
     color: 'neutral',
     highlight: true,

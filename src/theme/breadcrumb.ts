@@ -31,8 +31,8 @@ export default (options: Required<ModuleOptions>) => ({
       true: ''
     },
     color: {
-      ...Object.fromEntries((options.theme.colors || []).map((color: string) => [color, { link: `outline-focus-${color} focus-visible:outline-3` }])),
-      neutral: { link: 'outline-focus-inverted focus-visible:outline-3' }
+      ...Object.fromEntries((options.theme.colors || []).map((color: string) => [color, { link: `outline-focus-${color} focus-visible:outline-2` }])),
+      neutral: { link: 'outline-focus-inverted focus-visible:outline-2' }
     }
   },
   compoundVariants: [{

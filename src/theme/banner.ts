@@ -23,7 +23,7 @@ export default (options: Required<ModuleOptions>) => ({
     },
     to: {
       true: {
-        root: 'outline-(--ui-bg) -outline-offset-3 has-[>a:focus-visible]:outline-3'
+        root: 'outline-(--ui-bg) -outline-offset-3 has-[>a:focus-visible]:outline-2'
       }
     }
   },
