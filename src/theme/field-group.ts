@@ -30,7 +30,8 @@ export const fieldGroupVariantWithRoot = {
 }
 
 export default {
-  base: 'relative',
+  // Colored controls paint their fill over the page background, so a neighbour's edge doesn't show through it
+  base: 'relative [--ui-control-fill-base:var(--ui-bg)]',
   variants: {
     // The controls' outer corner at the group size, read by children that keep their own size (a Badge prefix)
     size: {

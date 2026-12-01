@@ -91,7 +91,7 @@ export default (options: Required<ModuleOptions>) => ({
   })), ...(options.theme.colors || []).map((color: string) => ({
     color,
     variant: 'outline',
-    class: `ring ring-inset ring-${color}/50 text-${color} hover:bg-${color}/10 active:bg-${color}/10 disabled:bg-transparent aria-disabled:bg-transparent dark:disabled:bg-transparent dark:aria-disabled:bg-transparent outline-focus-${color} focus-visible:outline-3 focus-visible:ring-${color}`
+    class: `ring ring-inset ring-transparent control-edge-${color}/50 shadow-(--ui-shadow-control) not-disabled:not-aria-disabled:hover:shadow-(--ui-shadow-control-hover) text-${color} bg-(--ui-control-fill) [--ui-control-fill:var(--ui-control-fill-base)] hover:control-fill-${color}/10 active:control-fill-${color}/10 disabled:[--ui-control-fill:var(--ui-control-fill-base)] aria-disabled:[--ui-control-fill:var(--ui-control-fill-base)] outline-focus-${color} focus-visible:outline-3 focus-visible:ring-${color}`
   })), ...(options.theme.colors || []).map((color: string) => ({
     color,
     variant: 'soft',
@@ -99,7 +99,7 @@ export default (options: Required<ModuleOptions>) => ({
   })), ...(options.theme.colors || []).map((color: string) => ({
     color,
     variant: 'subtle',
-    class: `text-${color} ring ring-inset ring-${color}/25 bg-${color}/10 hover:bg-${color}/15 active:bg-${color}/15 disabled:bg-${color}/10 aria-disabled:bg-${color}/10 outline-focus-${color} focus-visible:outline-3 focus-visible:ring-${color}`
+    class: `ring ring-inset ring-transparent control-edge-${color}/25 shadow-(--ui-shadow-control) not-disabled:not-aria-disabled:hover:shadow-(--ui-shadow-control-hover) text-${color} bg-(--ui-control-fill) control-fill-${color}/10 hover:control-fill-${color}/15 active:control-fill-${color}/15 disabled:control-fill-${color}/10 aria-disabled:control-fill-${color}/10 outline-focus-${color} focus-visible:outline-3 focus-visible:ring-${color}`
   })), ...(options.theme.colors || []).map((color: string) => ({
     color,
     variant: 'ghost',
