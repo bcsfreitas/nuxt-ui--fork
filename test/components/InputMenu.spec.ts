@@ -243,6 +243,34 @@ describe('InputMenu', () => {
     expect(classes).not.toContain('px-(--px)')
   })
 
+  it('keeps the content mounted when closed with unmountOnHide false', async () => {
+    const wrapper = await mountSuspended(InputMenu, { props: { items, portal: false, unmountOnHide: false } })
+
+    expect(wrapper.findAll('[data-slot="item"]')).toHaveLength(items.length)
+  })
+
+  it('does not select the highlighted item again on enter while closed with unmountOnHide false', async () => {
+    const wrapper = mount(InputMenu, { attachTo: document.body, props: { items: ['Option 1', 'Option 2'], portal: false, unmountOnHide: false } })
+
+    await flushPromises()
+
+    const input = wrapper.find('input')
+    await input.trigger('keydown', { key: 'ArrowDown' })
+    await flushPromises()
+    expect(wrapper.find('[data-highlighted]').exists()).toBe(true)
+
+    await input.trigger('keydown', { key: 'Escape' })
+    await flushPromises()
+    expect(input.attributes('aria-expanded')).toBe('false')
+
+    await input.trigger('keydown', { key: 'Enter' })
+    await flushPromises()
+
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+
+    wrapper.unmount()
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(InputMenu, {
       props: {

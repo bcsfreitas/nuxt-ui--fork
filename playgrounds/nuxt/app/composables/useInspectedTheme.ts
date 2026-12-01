@@ -3,11 +3,10 @@ import { createInspectedTheme } from '../utils/inspected-theme'
 import type { InspectedTheme, InspectedThemeOptions } from '../utils/inspected-theme'
 import type { InspectableTheme, SourceMapLike } from '../utils/theme-inspect'
 
-// The evaluated themes the page imports as `#build/ui/<slug>`, nested ones (`content/content-navigation`) included
-const themes = import.meta.glob<string>('#build/ui/**/*.ts', { query: '?url', import: 'default', eager: true })
-
 /** The evaluated theme `#build/ui/<slug>`; `fresh` adds `?t=` to get the module as updated by HMR instead of the page's first instance */
 export async function loadTheme(slug: string, fresh = false) {
+  // Dev only: a production build keeps `#build` virtual, so the `?url` glob has no file to read and the build fails
+  const themes: Record<string, string> = import.meta.dev ? (await import('../utils/theme-urls')).themeUrls : {}
   const suffix = `/ui/${slug}.ts`
   const url = Object.entries(themes).find(([id]) => id.endsWith(suffix))?.[1]
   if (!url) {
