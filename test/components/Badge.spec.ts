@@ -80,11 +80,13 @@ describe('Badge', () => {
     expect(classes.filter(name => /^size-\d/.test(name))).toEqual([])
   })
 
-  it.each([['xs', 3], ['sm', 3], ['md', 4], ['lg', 5], ['xl', 6]])('keeps the upstream icon size as the fallback at size %s', async (size, spacing) => {
+  it.each([['xs', 2.5, 0.5], ['sm', 2.5, 0.5], ['md', 3.5, 0.5], ['lg', 4, 1], ['xl', 5, 1]])('keeps the trimmed icon size as the fallback at size %s', async (size, spacing, trim) => {
     const wrapper = await mountSuspended(Badge, { props: { label: 'Badge', size: size as any, icon: 'i-lucide-rocket' } })
+    const classes = wrapper.classes()
 
-    expect(wrapper.classes()).toContain(`[--ui-control-icon-size:--spacing(${spacing})]`)
-    expect(wrapper.get('[data-slot="leadingIcon"]').classes()).toContain('supports-[height:1lh]:[--ui-control-icon-size:1lh]')
+    expect(classes).toContain(`[--ui-control-icon-size:--spacing(${spacing})]`)
+    expect(classes).toContain(`[--ui-control-icon-trim:--spacing(${trim})]`)
+    expect(wrapper.get('[data-slot="leadingIcon"]').classes()).toContain('supports-[height:1lh]:[--ui-control-icon-size:calc(1lh_-_var(--ui-control-icon-trim,0px))]')
   })
 
   it('lets a `ui.leadingIcon` size replace the derived icon size', async () => {
@@ -109,12 +111,12 @@ describe('Badge', () => {
     expect(classes.filter(name => /(?:^|:)me-/.test(name))).toEqual(['me-0'])
   })
 
-  it('uses the block padding inline when square', async () => {
+  it('uses the block padding plus half the icon trim inline when square', async () => {
     const wrapper = await mountSuspended(Badge, { props: { icon: 'i-lucide-rocket', square: true } })
 
     const classes = wrapper.classes()
-    expect(classes).toContain('[--px:var(--py)]')
-    expect(classes).toContain('supports-[(height:1cap)_and_(height:1lh)]:[--px:var(--py)]')
+    expect(classes).toContain('[--px:calc(var(--py)_+_var(--ui-control-icon-trim,0px)_/_2)]')
+    expect(classes).toContain('supports-[(height:1cap)_and_(height:1lh)]:[--px:calc(var(--py)_+_var(--ui-control-icon-trim,0px)_/_2)]')
     expect(classes.some(name => name.startsWith('[--px:--spacing('))).toBe(false)
   })
 

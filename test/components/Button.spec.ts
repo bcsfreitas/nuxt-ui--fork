@@ -175,11 +175,13 @@ describe('Button', () => {
     expect(classes).not.toContain('px-(--px)')
   })
 
-  it.each([['xs', 4], ['sm', 4], ['md', 5], ['lg', 5], ['xl', 6]])('keeps the upstream icon size as the fallback at size %s', async (size, spacing) => {
+  it.each([['xs', 3.5, 0.5], ['sm', 3.5, 0.5], ['md', 4, 1], ['lg', 4, 1], ['xl', 5, 1]])('keeps the trimmed icon size as the fallback at size %s', async (size, spacing, trim) => {
     const wrapper = await mountSuspended(Button, { props: { label: 'Button', size: size as any, icon: 'i-lucide-rocket' } })
+    const classes = wrapper.classes()
 
-    expect(wrapper.classes()).toContain(`[--ui-control-icon-size:--spacing(${spacing})]`)
-    expect(wrapper.get('[data-slot="leadingIcon"]').classes()).toContain('supports-[height:1lh]:[--ui-control-icon-size:1lh]')
+    expect(classes).toContain(`[--ui-control-icon-size:--spacing(${spacing})]`)
+    expect(classes).toContain(`[--ui-control-icon-trim:--spacing(${trim})]`)
+    expect(wrapper.get('[data-slot="leadingIcon"]').classes()).toContain('supports-[height:1lh]:[--ui-control-icon-size:calc(1lh_-_var(--ui-control-icon-trim,0px))]')
   })
 
   it('lets a `ui.leadingIcon` size replace the derived icon size', async () => {
