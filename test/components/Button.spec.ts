@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'pathe'
-import { ref, onErrorCaptured } from 'vue'
+import { h, ref, onErrorCaptured } from 'vue'
 import { describe, it, expect, test, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -8,7 +8,7 @@ import { flushPromises } from '@vue/test-utils'
 import { renderEach } from '../component-render'
 import Button from '../../src/runtime/components/Button.vue'
 import theme from '#build/ui/button'
-import { UForm } from '#components'
+import { UBadge, UForm, UKbd } from '#components'
 
 describe('Button', () => {
   const sizes = Object.keys(theme.variants.size) as any
@@ -281,8 +281,8 @@ describe('Button colored control edge', () => {
       'ring-inset',
       'ring-transparent',
       `control-edge-${color}/${strength}`,
-      'shadow-(--ui-shadow-control)',
-      'not-disabled:not-aria-disabled:hover:shadow-(--ui-shadow-control-hover)',
+      'shadow-(--ui-control-edge-shadow)',
+      'not-disabled:not-aria-disabled:hover:shadow-(--ui-control-edge-shadow-hover)',
       `focus-visible:ring-${color}`,
       `outline-focus-${color}`
     ]))
@@ -306,7 +306,7 @@ describe('Button colored control edge', () => {
     const classes = wrapper.classes()
     expect(classes).toEqual(expect.arrayContaining(['ring-info', 'shadow-none']))
     expect(classes).not.toContain('ring-transparent')
-    expect(classes).not.toContain('shadow-(--ui-shadow-control)')
+    expect(classes).not.toContain('shadow-(--ui-control-edge-shadow)')
   })
 
   it.each([
@@ -341,8 +341,8 @@ describe('Button colored control edge', () => {
     const utility = css.slice(start, css.indexOf('}', start))
 
     expect(start).toBeGreaterThan(-1)
-    expect(utility).toMatch(/--ui-shadow-control: 0 0 0 1px .*var\(--ui-shadow-control-depth\);/)
-    expect(utility).toMatch(/--ui-shadow-control-hover: 0 0 0 1px .*var\(--ui-shadow-control-depth-hover\);/)
+    expect(utility).toMatch(/--ui-control-edge-shadow: 0 0 0 1px .*var\(--ui-shadow-control-depth\);/)
+    expect(utility).toMatch(/--ui-control-edge-shadow-hover: 0 0 0 1px .*var\(--ui-shadow-control-depth-hover\);/)
   })
 
   it('keeps the neutral control shadow tokens', () => {
@@ -357,5 +357,40 @@ describe('Button colored control edge', () => {
 
     expect(contrast.match(/--ui-shadow-control-depth: 0 0 #0000;/g)).toHaveLength(2)
     expect(contrast.match(/--ui-control-edge-solid: 100%;/g)).toHaveLength(2)
+  })
+})
+
+describe('Button colored control edge inheritance', () => {
+  const css = readFileSync(join(process.cwd(), 'src/runtime/index.css'), 'utf-8')
+
+  it('keeps the shared control shadow untouched on a colored control', () => {
+    const start = css.indexOf('@utility control-edge-*')
+    const utility = css.slice(start, css.indexOf('}', start))
+
+    expect(utility).not.toMatch(/--ui-shadow-control(?:-hover)?:/)
+    expect(utility).toMatch(/--ui-control-edge-shadow: 0 0 0 1px .*var\(--ui-shadow-control-depth\);/)
+    expect(utility).toMatch(/--ui-control-edge-shadow-hover: 0 0 0 1px .*var\(--ui-shadow-control-depth-hover\);/)
+  })
+
+  it.each(['outline', 'subtle'])('lets neutral controls nested in a primary %s Button keep the neutral hairline', async (variant) => {
+    const wrapper = await mountSuspended(Button, {
+      props: { label: 'Button', color: 'primary', variant: variant as any },
+      slots: {
+        trailing: () => [
+          h(UKbd, { value: 'K', color: 'neutral', variant: 'outline' }),
+          h(UBadge, { label: 'New', color: 'neutral', variant: 'outline' })
+        ]
+      }
+    })
+
+    const classes = wrapper.classes()
+    expect(classes).toEqual(expect.arrayContaining(['shadow-(--ui-control-edge-shadow)', 'not-disabled:not-aria-disabled:hover:shadow-(--ui-control-edge-shadow-hover)']))
+    expect(classes).not.toContain('shadow-(--ui-shadow-control)')
+    const kbd = wrapper.find('kbd')
+    const badge = wrapper.findAll('span').find(span => span.text() === 'New')!
+    for (const nested of [kbd, badge]) {
+      expect(nested.classes()).toContain('shadow-(--ui-shadow-control)')
+      expect(nested.classes().some(name => name.startsWith('control-edge-'))).toBe(false)
+    }
   })
 })

@@ -229,13 +229,14 @@
   inherits: false;
 }
 
-/* Control shadow with its hairline in a theme color at the modifier's strength (a third stronger on hover), declared on the element so it reaches `shadow-(--ui-shadow-control)` */
+/* Control shadow with its hairline in a theme color at the modifier's strength (a third stronger on hover), read with `shadow-(--ui-control-edge-shadow)` */
+/* It lives in its own variable so neutral controls nested inside keep `--ui-shadow-control` */
 /* High contrast draws the line solid and pulls it toward the main text by `--ui-control-edge-mix` */
 @utility control-edge-* {
   --ui-control-lift: 1;
   --ui-control-edge: color-mix(in oklab, --value(--color-*), var(--ui-text-highlighted) var(--ui-control-edge-mix, 0%));
-  --ui-shadow-control: 0 0 0 1px color-mix(in oklab, var(--ui-control-edge) max(calc(--modifier(integer) * 1%), var(--ui-control-edge-solid, 0%)), transparent), var(--ui-shadow-control-depth);
-  --ui-shadow-control-hover: 0 0 0 1px color-mix(in oklab, var(--ui-control-edge) max(calc(--modifier(integer) * 4% / 3), var(--ui-control-edge-solid, 0%)), transparent), var(--ui-shadow-control-depth-hover);
+  --ui-control-edge-shadow: 0 0 0 1px color-mix(in oklab, var(--ui-control-edge) max(calc(--modifier(integer) * 1%), var(--ui-control-edge-solid, 0%)), transparent), var(--ui-shadow-control-depth);
+  --ui-control-edge-shadow-hover: 0 0 0 1px color-mix(in oklab, var(--ui-control-edge) max(calc(--modifier(integer) * 4% / 3), var(--ui-control-edge-solid, 0%)), transparent), var(--ui-shadow-control-depth-hover);
 }
 
 /* Fill of a colored control: its color at the modifier's strength over `--ui-control-fill-base`, read with `bg-(--ui-control-fill)` */

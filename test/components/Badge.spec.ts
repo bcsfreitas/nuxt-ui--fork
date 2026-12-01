@@ -169,9 +169,9 @@ describe('Badge colored control edge', () => {
     const wrapper = await mountSuspended(Badge, { props: { label: 'Badge', color: color as any, variant: variant as any } })
 
     const classes = wrapper.classes()
-    expect(classes).toEqual(expect.arrayContaining(['ring', 'ring-inset', 'ring-transparent', `control-edge-${color}/${strength}`, 'shadow-(--ui-shadow-control)']))
+    expect(classes).toEqual(expect.arrayContaining(['ring', 'ring-inset', 'ring-transparent', `control-edge-${color}/${strength}`, 'shadow-(--ui-control-edge-shadow)']))
     expect(classes).not.toContain(`ring-${color}/${strength}`)
-    expect(classes.some(name => name.includes('shadow-(--ui-shadow-control-hover)'))).toBe(false)
+    expect(classes.some(name => name.includes('shadow-(--ui-control-edge-shadow-hover)'))).toBe(false)
   })
 
   it.each([
@@ -194,6 +194,6 @@ describe('Badge colored control edge', () => {
     const classes = wrapper.classes()
     expect(classes).toEqual(expect.arrayContaining(['ring-info', 'shadow-none']))
     expect(classes).not.toContain('ring-transparent')
-    expect(classes).not.toContain('shadow-(--ui-shadow-control)')
+    expect(classes).not.toContain('shadow-(--ui-control-edge-shadow)')
   })
 })
