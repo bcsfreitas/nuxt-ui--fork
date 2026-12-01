@@ -10,8 +10,8 @@
   --shadow-segment-edge: inset 0 0 0 1px color-mix(in oklab, var(--ui-text-highlighted) 10%, transparent);
   --shadow-control-depth: 0 1px 2px -1px rgb(0 0 0 / 0.06), 0 2px 4px 0 rgb(0 0 0 / 0.04);
   --shadow-control-depth-hover: 0 1px 2px -1px rgb(0 0 0 / 0.08), 0 2px 4px 0 rgb(0 0 0 / 0.06);
-  --shadow-control: 0 0 0 1px rgb(0 0 0 / 0.06), var(--shadow-control-depth);
-  --shadow-control-hover: 0 0 0 1px rgb(0 0 0 / 0.08), var(--shadow-control-depth-hover);
+  --shadow-control: 0 0 0 1px rgb(0 0 0 / 0.17), var(--shadow-control-depth);
+  --shadow-control-hover: 0 0 0 1px rgb(0 0 0 / 0.19), var(--shadow-control-depth-hover);
   --shadow-control-dark: 0 0 0 1px rgb(255 255 255 / 0.08);
   --shadow-control-dark-hover: 0 0 0 1px rgb(255 255 255 / 0.12);
   /* Depth of floating surfaces (menus, popovers, dialogs), drawn under the `--ui-overlay-edge` hairline */
@@ -85,7 +85,7 @@
     --ui-shadow-control-depth: var(--shadow-control-depth);
     --ui-shadow-control-depth-hover: var(--shadow-control-depth-hover);
     /* Edge line of a floating surface (Popover, menus, Modal…), shared by its shadow and its arrow */
-    --ui-overlay-edge: rgb(0 0 0 / 0.08);
+    --ui-overlay-edge: rgb(0 0 0 / 0.19);
     /* Edge and depth of a floating surface instead of a border */
     --ui-shadow-overlay: 0 0 0 1px var(--ui-overlay-edge), var(--shadow-overlay-depth);
     /* How far focus rings and outlines move toward the main text, so the lightest theme color (amber) still reaches 3:1 on `bg` and `bg-elevated` */
