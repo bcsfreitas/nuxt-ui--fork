@@ -9,7 +9,12 @@ export default defineConfig({
     ui({
       ui: {
         colors: {
-          primary: 'green',
+          primary: 'orange',
+          secondary: 'cornflower',
+          success: 'lime',
+          info: 'sky',
+          warning: 'amber',
+          error: 'red',
           neutral: 'slate'
         }
       },
