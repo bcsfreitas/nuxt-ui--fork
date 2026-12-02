@@ -90,6 +90,8 @@
     --ui-shadow-overlay: 0 0 0 1px var(--ui-overlay-edge), var(--shadow-overlay-depth);
     /* How far focus rings and outlines move toward the main text, so the lightest theme color (amber) still reaches 3:1 on `bg` and `bg-elevated` */
     --ui-focus-ring-mix: 35%;
+    /* Same pull for the 1px focus line of text fields, drawn from shade 600 (`ring-field-*`) */
+    --ui-focus-field-mix: 10%;
 
     /* The literal values are the fallback when a Tailwind prefix renames the `--color-*` variables */
     --ui-chart-1: var(--ui-primary);
@@ -164,6 +166,7 @@
       --ui-control-edge-solid: 100%;
       --ui-overlay-edge: var(--ui-border-control);
       --ui-focus-ring-mix: 60%;
+      --ui-focus-field-mix: 60%;
     }
 
     .dark {
@@ -189,6 +192,7 @@
       --ui-control-edge-solid: 100%;
       --ui-overlay-edge: var(--ui-border-control);
       --ui-focus-ring-mix: 40%;
+      --ui-focus-field-mix: 40%;
     }
   }
 }
@@ -211,6 +215,11 @@
 /* Focus ring and focus outline in a theme color, pulled toward the main text by `--ui-focus-ring-mix` so they keep 3:1 against the page (WCAG 1.4.11) */
 @utility ring-focus-* {
   --tw-ring-color: color-mix(in oklab, --value(--ring-color-*, --color-*), var(--ui-text-highlighted) var(--ui-focus-ring-mix, 0%));
+}
+
+/* Focus line of a text field in light mode: shade 600 of the theme color, pulled toward the main text only by `--ui-focus-field-mix`, so it stays close to the color and keeps 3:1 */
+@utility ring-field-* {
+  --tw-ring-color: color-mix(in oklab, --value(--ring-color-*, --color-*), var(--ui-text-highlighted) var(--ui-focus-field-mix, 0%));
 }
 
 @utility outline-focus-* {

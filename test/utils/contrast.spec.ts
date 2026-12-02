@@ -378,6 +378,14 @@ describe('focus ring', () => {
       expect(ratio(focusRing(mode, palette, neutral), resolve(background, tokens, colors[neutral] as Record<string, string>))).toBeGreaterThanOrEqual(3)
     })
 
+    it.each(PALETTES.flatMap(palette => ['--ui-bg', '--ui-bg-elevated', '#f2f2f2'].map(background => [palette, background] as const)))('light: %s field focus line reaches 3:1 on %s', (palette, background) => {
+      const tokens = tokensFor('light')
+      const neutrals = colors[neutral] as Record<string, string>
+      const line = resolve(`color-mix(in oklab, ${(colors[palette] as Record<string, string>)['600']}, var(--ui-text-highlighted) ${tokens['--ui-focus-field-mix']})`, tokens, neutrals)
+
+      expect(ratio(line, resolve(background, tokens, neutrals))).toBeGreaterThanOrEqual(3)
+    })
+
     it.each(PALETTES.flatMap(palette => (['light-hc', 'dark-hc'] as const).flatMap(mode => ['--ui-bg', '--ui-bg-elevated'].map(background => [mode, palette, background] as const))))('%s: %s focus and highlight ring beats the rest edge on %s', (mode, palette, background) => {
       const tokens = tokensFor(mode)
       const neutrals = colors[neutral] as Record<string, string>

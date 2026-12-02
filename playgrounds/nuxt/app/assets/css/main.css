@@ -19,6 +19,79 @@
   --color-green-800: #016538;
   --color-green-900: #0A5331;
   --color-green-950: #052E16;
+
+  /* Endless Studios palettes, copied from apps/studio/frontend/app/assets/css/main.css */
+  --color-orange-50: #fff7ed;
+  --color-orange-100: #ffedd5;
+  --color-orange-200: #ffd6a8;
+  --color-orange-300: #ffb86a;
+  --color-orange-400: #ff8904;
+  --color-orange-500: #ff6900;
+  --color-orange-600: #f54a00;
+  --color-orange-700: #ca3500;
+  --color-orange-800: #9f2d00;
+  --color-orange-900: #7e2a0c;
+  --color-orange-950: #441306;
+
+  --color-cornflower-50: #e7e5fc;
+  --color-cornflower-100: #d0ccfa;
+  --color-cornflower-200: #b9b2f8;
+  --color-cornflower-300: #9a91f5;
+  --color-cornflower-400: #7c6ff2;
+  --color-cornflower-500: #6556f0;
+  --color-cornflower-600: #463ca8;
+  --color-cornflower-700: #322b78;
+  --color-cornflower-800: #1e1948;
+  --color-cornflower-900: #0f0c24;
+  --color-cornflower-950: #080613;
+
+  --color-sky-50: #d8ecf8;
+  --color-sky-100: #b2daf1;
+  --color-sky-200: #8cc7ea;
+  --color-sky-300: #59afe1;
+  --color-sky-400: #2696d7;
+  --color-sky-500: #0084d1;
+  --color-sky-600: #005c92;
+  --color-sky-700: #004268;
+  --color-sky-800: #00273e;
+  --color-sky-900: #00131f;
+  --color-sky-950: #000a10;
+
+  --color-amber-50: #fae9d8;
+  --color-amber-100: #f5d4b2;
+  --color-amber-200: #f1bf8c;
+  --color-amber-300: #eaa259;
+  --color-amber-400: #e48626;
+  --color-amber-500: #e07100;
+  --color-amber-600: #9c4f00;
+  --color-amber-700: #703800;
+  --color-amber-800: #432100;
+  --color-amber-900: #211000;
+  --color-amber-950: #110900;
+
+  --color-lime-50: #e5ecdf;
+  --color-lime-100: #ccdac0;
+  --color-lime-200: #b2c8a0;
+  --color-lime-300: #90af77;
+  --color-lime-400: #6e974d;
+  --color-lime-500: #55852e;
+  --color-lime-600: #3b5d20;
+  --color-lime-700: #2a4217;
+  --color-lime-800: #19270d;
+  --color-lime-900: #0c1306;
+  --color-lime-950: #060a03;
+
+  --color-red-50: #fadce2;
+  --color-red-100: #f5bac6;
+  --color-red-200: #f098a9;
+  --color-red-300: #e96a83;
+  --color-red-400: #e23d5d;
+  --color-red-500: #de1b41;
+  --color-red-600: #9b122d;
+  --color-red-700: #6f0d20;
+  --color-red-800: #420813;
+  --color-red-900: #210409;
+  --color-red-950: #110205;
 }
 
 /* The Allo panel's weight dial sets `--allo-dial-weight` on the root; `b`/`strong` otherwise compute a relative `bolder` */

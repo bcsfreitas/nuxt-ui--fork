@@ -27,9 +27,9 @@ export default (options: Required<ModuleOptions>) => ({
       }
     },
     variant: {
-      outline: 'text-highlighted bg-default ring ring-inset ring-transparent shadow-(--ui-shadow-control) enabled:hover:shadow-(--ui-shadow-control-hover)',
+      outline: 'text-highlighted bg-default ring ring-inset ring-transparent shadow-(--ui-shadow-control) enabled:hover:not-focus-visible:shadow-(--ui-shadow-control-hover)',
       soft: 'text-highlighted bg-elevated/50 hover:bg-elevated focus:bg-elevated disabled:bg-elevated/50',
-      subtle: 'text-highlighted bg-elevated ring ring-inset ring-transparent shadow-(--ui-shadow-control) enabled:hover:shadow-(--ui-shadow-control-hover)',
+      subtle: 'text-highlighted bg-elevated ring ring-inset ring-transparent shadow-(--ui-shadow-control) enabled:hover:not-focus-visible:shadow-(--ui-shadow-control-hover)',
       ghost: 'text-highlighted bg-transparent hover:bg-elevated focus:bg-elevated disabled:bg-transparent dark:disabled:bg-transparent',
       none: 'text-highlighted bg-transparent focus:outline-none'
     },
@@ -47,7 +47,7 @@ export default (options: Required<ModuleOptions>) => ({
   compoundVariants: [...(options.theme.colors || []).map((color: string) => ({
     color,
     variant: ['outline', 'subtle'],
-    class: `outline-focus-${color} focus-visible:outline-3 focus-visible:ring-2 focus-visible:ring-focus-${color}`
+    class: `outline-${color}/20 focus-visible:outline-3 focus-visible:shadow-none focus-visible:ring-field-${color}-600 dark:focus-visible:ring-focus-${color}`
   })), ...(options.theme.colors || []).map((color: string) => ({
     color,
     variant: ['soft', 'ghost'],
@@ -59,7 +59,7 @@ export default (options: Required<ModuleOptions>) => ({
   })), {
     color: 'neutral',
     variant: ['outline', 'subtle'],
-    class: 'outline-focus-inverted focus-visible:outline-3 focus-visible:ring-2 focus-visible:ring-focus-inverted'
+    class: 'outline-inverted/20 focus-visible:outline-3 focus-visible:shadow-none focus-visible:ring-focus-inverted'
   }, {
     color: 'neutral',
     variant: ['soft', 'ghost'],
