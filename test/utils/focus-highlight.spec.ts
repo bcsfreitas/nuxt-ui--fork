@@ -89,11 +89,14 @@ describe('focus ring', () => {
     ['InputNumber', inputNumber],
     ['PinInput', pinInput],
     ['Select', select]
-  ])('%s draws a 2px focus ring in the focus color', (_, theme) => {
+  ])('%s swaps its edge for a 1px focus line and a light halo', (_, theme) => {
     const base = slots(theme, { color: 'primary', variant: 'outline' }).base!
 
-    expect(base).toContain('focus-visible:ring-2')
-    expect(base).toContain('focus-visible:ring-focus-primary')
+    expect(base).toContain('focus-visible:ring-field-primary-600')
+    expect(base).toContain('dark:focus-visible:ring-focus-primary')
+    expect(base).toContain('focus-visible:shadow-none')
+    expect(base).toEqual(expect.arrayContaining(['outline-primary/20', 'focus-visible:outline-3']))
+    expect(base).not.toContain('focus-visible:ring-2')
     expect(base).not.toContain('focus-visible:ring-primary')
   })
 
@@ -102,7 +105,10 @@ describe('focus ring', () => {
   })
 
   it('InputMenu with tags rings the wrapper in the focus color', () => {
-    expect(slots(inputMenu, { color: 'error', variant: 'outline', multiple: true }).base).toContain('has-focus-visible:ring-focus-error')
+    const base = slots(inputMenu, { color: 'error', variant: 'outline', multiple: true }).base!
+
+    expect(base).toContain('has-focus-visible:ring-field-error-600')
+    expect(base).toContain('dark:has-focus-visible:ring-focus-error')
   })
 
   it.each([
@@ -132,8 +138,8 @@ describe('focus ring', () => {
     const base = slots(input, { color: 'primary', variant: 'outline' }, { base: 'focus-visible:ring-error' }).base!
 
     expect(base).toContain('focus-visible:ring-error')
-    expect(base).not.toContain('focus-visible:ring-focus-primary')
-    expect(base).toContain('focus-visible:ring-2')
+    expect(base).not.toContain('focus-visible:ring-field-primary-600')
+    expect(base).toContain('focus-visible:outline-3')
   })
 })
 

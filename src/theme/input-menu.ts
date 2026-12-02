@@ -149,12 +149,12 @@ export default (options: Required<ModuleOptions>) => {
       color,
       multiple: true,
       variant: ['outline', 'subtle'],
-      class: `has-focus-visible:outline-2 has-focus-visible:ring-2 has-focus-visible:ring-focus-${color}`
+      class: `has-focus-visible:outline-3 has-focus-visible:shadow-none has-focus-visible:ring-field-${color}-600 dark:has-focus-visible:ring-focus-${color}`
     })), {
       color: 'neutral',
       multiple: true,
       variant: ['outline', 'subtle'],
-      class: 'has-focus-visible:outline-2 has-focus-visible:ring-2 has-focus-visible:ring-focus-inverted'
+      class: 'has-focus-visible:outline-3 has-focus-visible:shadow-none has-focus-visible:ring-focus-inverted'
     }]
   }, input(options))
 }
