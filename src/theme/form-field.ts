@@ -6,7 +6,7 @@ export default {
     label: 'block font-medium text-default',
     container: 'relative',
     description: 'text-muted',
-    error: 'mt-2 text-error',
+    error: 'mt-2 text-error transition-[opacity,translate] duration-250 ease-out starting:opacity-0 motion-safe:starting:-translate-y-0.5',
     hint: 'text-muted',
     help: 'mt-2 text-muted'
   },
