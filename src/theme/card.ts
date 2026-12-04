@@ -28,6 +28,13 @@ export default {
       }
     }
   },
+  compoundVariants: [{
+    variant: ['solid', 'shaded'],
+    class: {
+      body: '[[data-slot=header]+&]:pt-0 [&:has(+[data-slot=footer])]:pb-0',
+      footer: '[[data-slot=header]+&]:pt-0'
+    }
+  }],
   defaultVariants: {
     variant: 'shaded'
   }

@@ -34,6 +34,26 @@ describe('Card', () => {
     expect(classes.filter(c => /^(?:dark:)?(?:shadow|ring)(?:-|$)/.test(c))).toEqual(['shadow-lg'])
   })
 
+  it.each(['shaded', 'solid'] as const)('collapses the padding between adjacent sections in the %s variant', async (variant) => {
+    const wrapper = await mountSuspended(Card, {
+      props: { variant, title: 'Title' },
+      slots: { default: () => 'Body', footer: () => 'Footer' }
+    })
+
+    expect(wrapper.find('[data-slot=body]').classes()).toEqual(expect.arrayContaining(['[[data-slot=header]+&]:pt-0', '[&:has(+[data-slot=footer])]:pb-0']))
+    expect(wrapper.find('[data-slot=footer]').classes()).toContain('[[data-slot=header]+&]:pt-0')
+  })
+
+  it.each(['outline', 'soft', 'subtle'] as const)('keeps the padding around the divider in the %s variant', async (variant) => {
+    const wrapper = await mountSuspended(Card, {
+      props: { variant, title: 'Title' },
+      slots: { default: () => 'Body', footer: () => 'Footer' }
+    })
+
+    expect(wrapper.find('[data-slot=body]').classes()).not.toContain('[[data-slot=header]+&]:pt-0')
+    expect(wrapper.find('[data-slot=footer]').classes()).not.toContain('[[data-slot=header]+&]:pt-0')
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(Card)
 

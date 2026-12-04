@@ -30,7 +30,7 @@ exports[`Card > renders with class correctly 1`] = `
 exports[`Card > renders with default slot correctly 1`] = `
 "<div data-slot="root" class="rounded-surface overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
-  <div data-slot="body" class="p-4 sm:p-6">Default slot</div>
+  <div data-slot="body" class="p-4 sm:p-6 [[data-slot=header]+&amp;]:pt-0 [&amp;:has(+[data-slot=footer])]:pb-0">Default slot</div>
   <!--v-if-->
 </div>"
 `;
@@ -61,7 +61,7 @@ exports[`Card > renders with footer slot correctly 1`] = `
 "<div data-slot="root" class="rounded-surface overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
   <!--v-if-->
-  <div data-slot="footer" class="p-6 sm:px-6">Footer slot</div>
+  <div data-slot="footer" class="p-6 sm:px-6 [[data-slot=header]+&amp;]:pt-0">Footer slot</div>
 </div>"
 `;
 
