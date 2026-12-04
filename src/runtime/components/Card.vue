@@ -18,6 +18,11 @@ export interface CardProps {
    * @defaultValue 'outline'
    */
   variant?: Card['variants']['variant']
+  /**
+   * Draw a line between the header, body and footer. Without it, adjacent sections share one gap instead of doubling their padding.
+   * @defaultValue false
+   */
+  divider?: boolean
   class?: any
   ui?: Card['slots']
 }
@@ -39,7 +44,9 @@ import { useComponentProps } from '../composables/useComponentProps'
 import { resolveAs } from '../utils'
 import { tv } from '../utils/tv'
 
-const _props = defineProps<CardProps>()
+const _props = withDefaults(defineProps<CardProps>(), {
+  divider: false
+})
 const slots = defineSlots<CardSlots>()
 
 const props = useComponentProps('card', _props)
@@ -51,7 +58,8 @@ const as = computed(() => resolveAs(props.as, { root: 'div', title: 'div' }))
 
 // eslint-disable-next-line vue/no-dupe-keys
 const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.card || {}) })({
-  variant: props.variant
+  variant: props.variant,
+  divider: props.divider
 }))
 </script>
 

@@ -3,6 +3,8 @@ import theme from '#build/ui/card'
 
 const variants = Object.keys(theme.variants.variant)
 
+const divider = ref(false)
+
 const attrs = reactive({
   variant: [theme.defaultVariants.variant]
 })
@@ -11,6 +13,7 @@ const attrs = reactive({
 <template>
   <Navbar>
     <USelect v-model="attrs.variant" :items="variants" multiple />
+    <USwitch v-model="divider" label="Divider" />
   </Navbar>
 
   <Matrix v-slot="props" :attrs="attrs">
@@ -18,6 +21,7 @@ const attrs = reactive({
       title="Card title"
       description="A short description for the card."
       v-bind="props"
+      :divider="divider"
       :ui="{ footer: 'flex justify-end' }"
       class="w-80"
     >

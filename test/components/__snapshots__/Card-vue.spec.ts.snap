@@ -57,6 +57,17 @@ exports[`Card > renders with description slot correctly 1`] = `
 </div>"
 `;
 
+exports[`Card > renders with divider correctly 1`] = `
+"<div data-slot="root" class="rounded-surface overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)] divide-y divide-default">
+  <div data-slot="header" class="p-6 sm:px-6">
+    <div data-slot="title" class="text-highlighted text-xl text-balance font-semibold">Title</div>
+    <!--v-if-->
+  </div>
+  <div data-slot="body" class="p-4 sm:p-6">Body</div>
+  <div data-slot="footer" class="p-6 sm:px-6">Footer</div>
+</div>"
+`;
+
 exports[`Card > renders with footer slot correctly 1`] = `
 "<div data-slot="root" class="rounded-surface overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 bg-(--ui-card-bg) shadow-(--ui-card-shadow) [--ui-card-bg:var(--ui-bg)] [--ui-card-shadow:var(--ui-shadow-raised)] dark:[--ui-card-bg:var(--ui-bg-elevated)]">
   <!--v-if-->
@@ -115,7 +126,7 @@ exports[`Card > renders with ui correctly 1`] = `
 `;
 
 exports[`Card > renders with variant outline correctly 1`] = `
-"<div data-slot="root" class="rounded-surface overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 bg-default ring ring-default divide-y divide-default">
+"<div data-slot="root" class="rounded-surface overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 bg-default ring ring-default">
   <!--v-if-->
   <!--v-if-->
   <!--v-if-->
@@ -131,7 +142,7 @@ exports[`Card > renders with variant shaded correctly 1`] = `
 `;
 
 exports[`Card > renders with variant soft correctly 1`] = `
-"<div data-slot="root" class="rounded-surface overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 bg-elevated/50 divide-y divide-default">
+"<div data-slot="root" class="rounded-surface overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 bg-elevated/50">
   <!--v-if-->
   <!--v-if-->
   <!--v-if-->
@@ -147,7 +158,7 @@ exports[`Card > renders with variant solid correctly 1`] = `
 `;
 
 exports[`Card > renders with variant subtle correctly 1`] = `
-"<div data-slot="root" class="rounded-surface overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 bg-elevated/50 ring ring-default divide-y divide-default">
+"<div data-slot="root" class="rounded-surface overflow-hidden [&amp;_img]:outline [&amp;_img]:-outline-offset-1 [&amp;_img]:outline-black/10 dark:[&amp;_img]:outline-white/10 bg-elevated/50 ring ring-default">
   <!--v-if-->
   <!--v-if-->
   <!--v-if-->
