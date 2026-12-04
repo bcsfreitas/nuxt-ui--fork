@@ -14,7 +14,7 @@ export default (options: Required<ModuleOptions>) => ({
     root: 'relative flex items-start',
     container: 'flex items-center',
     base: 'rounded-sm ring ring-inset ring-transparent shadow-(--ui-shadow-control) enabled:hover:shadow-(--ui-shadow-control-hover) focus-visible:outline-none',
-    indicator: 'flex items-center justify-center size-full rounded-[inherit] text-inverted',
+    indicator: 'flex items-center justify-center size-full rounded-[inherit] text-inverted animate-[scale-in_200ms_var(--ease-out)]',
     icon: 'shrink-0',
     wrapper: 'w-full',
     label: 'block font-medium text-default',

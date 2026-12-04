@@ -55,7 +55,7 @@ exports[`FormField > renders with error correctly 1`] = `
     <!--v-if-->
   </div>
   <div class="">
-    <div id="v-0-0-error" data-slot="error" class="mt-2 text-error">Username is already taken</div>
+    <div id="v-0-0-error" data-slot="error" class="mt-2 text-error transition-[opacity,translate] duration-250 ease-out starting:opacity-0 motion-safe:starting:-translate-y-0.5">Username is already taken</div>
   </div>
 </div>"
 `;
@@ -67,7 +67,7 @@ exports[`FormField > renders with error slot correctly 1`] = `
     <!--v-if-->
   </div>
   <div class="">
-    <div id="v-0-0-error" data-slot="error" class="mt-2 text-error">Error slot</div>
+    <div id="v-0-0-error" data-slot="error" class="mt-2 text-error transition-[opacity,translate] duration-250 ease-out starting:opacity-0 motion-safe:starting:-translate-y-0.5">Error slot</div>
   </div>
 </div>"
 `;
