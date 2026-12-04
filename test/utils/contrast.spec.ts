@@ -281,9 +281,13 @@ describe('high contrast tokens', () => {
     expect(Object.keys(dark ?? {}).sort()).toEqual(Object.keys(light ?? {}).sort())
   })
 
-  it('gives the light raised surface a hairline edge', () => {
-    expect(blocks[':root, :host, .light']?.['--ui-shadow-raised']).toBe('var(--shadow-card)')
-    expect(blocks['@media (prefers-contrast: more) :root, :host, .light']?.['--ui-shadow-raised']).toBe('var(--shadow-card-raised)')
+  it('draws the raised surface edge with the control rules', () => {
+    expect(blocks[':root, :host, .light']?.['--ui-shadow-raised']).toBe('var(--shadow-card-raised)')
+    expect(blocks['.dark']?.['--ui-shadow-raised']).toBe('var(--shadow-control-dark), var(--shadow-card)')
+    for (const block of ['@media (prefers-contrast: more) :root, :host, .light', '@media (prefers-contrast: more) .dark']) {
+      expect(blocks[block]?.['--ui-shadow-raised']).toBe('0 0 0 1px var(--ui-border-control), var(--shadow-card)')
+      expect(blocks[block]?.['--ui-shadow-control']).toBe('0 0 0 1px var(--ui-border-control)')
+    }
   })
 })
 
