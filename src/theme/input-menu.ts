@@ -44,7 +44,8 @@ export default (options: Required<ModuleOptions>) => {
       },
       virtualize: {
         true: {
-          viewport: 'p-1 [--ui-frame-inset:calc(--spacing(1)+1px)] isolate'
+          viewport: 'p-1 [--ui-frame-inset:calc(--spacing(1)+1px)] isolate',
+          empty: '-m-1'
         },
         false: {
           viewport: 'divide-y divide-default'
