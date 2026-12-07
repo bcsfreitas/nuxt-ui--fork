@@ -6,8 +6,8 @@
 @theme default {
   --font-sans: 'Allo', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   --shadow-card: 0px 24.1633px 9.88497px rgb(0 0 0 / 0.01), 0px 13.18px 7.68831px rgb(0 0 0 / 0.02), 0px 5.49165px 5.49165px rgb(0 0 0 / 0.04), 0px 1.09833px 3.29499px rgb(0 0 0 / 0.04);
-  /* A raised surface's edge is the controls' light hairline (`--shadow-control`) over the card shadow */
-  --shadow-card-raised: 0 0 0 1px rgb(0 0 0 / 0.17), var(--shadow-card);
+  /* A raised surface's edge is the default border color over the card shadow */
+  --shadow-card-raised: 0 0 0 1px var(--ui-border), var(--shadow-card);
   --shadow-segment-edge: inset 0 0 0 1px color-mix(in oklab, var(--ui-text-highlighted) 10%, transparent);
   --shadow-control-depth: 0 1px 2px -1px rgb(0 0 0 / 0.06), 0 2px 4px 0 rgb(0 0 0 / 0.04);
   --shadow-control-depth-hover: 0 1px 2px -1px rgb(0 0 0 / 0.08), 0 2px 4px 0 rgb(0 0 0 / 0.06);
@@ -77,7 +77,7 @@
     --ui-border-inverted: var(--ui-color-neutral-900);
     /* Edge that identifies a control, at least 3:1 against the default, muted and elevated backgrounds */
     --ui-border-control: color-mix(in oklab, var(--ui-color-neutral-400), var(--ui-color-neutral-500));
-    /* Rest shadow of a raised surface in light mode: the control hairline over the card shadow */
+    /* Rest shadow of a raised surface in light mode: a default border line over the card shadow */
     --ui-shadow-raised: var(--shadow-card-raised);
     /* Edge of a control (Button outline, Input, Checkbox…): a hairline shadow with depth instead of a border */
     --ui-shadow-control: var(--shadow-control);

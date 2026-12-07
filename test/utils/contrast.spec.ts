@@ -282,6 +282,7 @@ describe('high contrast tokens', () => {
   })
 
   it('draws the raised surface edge with the control rules', () => {
+    expect(css).toContain('--shadow-card-raised: 0 0 0 1px var(--ui-border), var(--shadow-card);')
     expect(blocks[':root, :host, .light']?.['--ui-shadow-raised']).toBe('var(--shadow-card-raised)')
     expect(blocks['.dark']?.['--ui-shadow-raised']).toBe('var(--shadow-control-dark), var(--shadow-card)')
     for (const block of ['@media (prefers-contrast: more) :root, :host, .light', '@media (prefers-contrast: more) .dark']) {
