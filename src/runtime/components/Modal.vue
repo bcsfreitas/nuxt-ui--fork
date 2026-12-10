@@ -58,6 +58,11 @@ export interface ModalProps extends DialogRootProps {
    * @defaultValue true
    */
   dismissible?: boolean
+  /**
+   * Draw a line between the header, body and footer. Without it, adjacent sections share one gap instead of doubling their padding.
+   * @defaultValue false
+   */
+  divider?: boolean
   class?: any
   ui?: Modal['slots']
 }
@@ -103,7 +108,8 @@ const _props = withDefaults(defineProps<ModalProps>(), {
   overlay: true,
   transition: true,
   modal: true,
-  dismissible: true
+  dismissible: true,
+  divider: false
 })
 const emits = defineEmits<ModalEmits>()
 const slots = defineSlots<ModalSlots>()
@@ -141,7 +147,8 @@ const ui = computed(() => tv({ extend: theme, ...(appConfig.ui?.modal || {}) })(
   transition: props.transition,
   fullscreen: props.fullscreen,
   overlay: props.overlay,
-  scrollable: props.scrollable
+  scrollable: props.scrollable,
+  divider: props.divider
 }))
 </script>
 

@@ -132,6 +132,43 @@ slots:
 :placeholder{class="h-8"}
 ::
 
+### Divider :badge{label="Soon" class="align-text-top"}
+
+Use the `divider` prop to draw a line between the header, body and footer. Without it, adjacent sections share a single gap instead of adding up their padding.
+
+::component-code
+---
+prettier: true
+hide:
+  - class
+props:
+  divider: true
+  variant: outline
+  class: 'w-full'
+slots:
+  header: |
+
+    <Placeholder class="h-8" />
+
+  default: |
+
+    <Placeholder class="h-32" />
+
+  footer: |
+
+    <Placeholder class="h-8" />
+---
+
+#header
+:placeholder{class="h-8"}
+
+#default
+:placeholder{class="h-32"}
+
+#footer
+:placeholder{class="h-8"}
+::
+
 ## API
 
 ### Props

@@ -59,6 +59,7 @@ export interface ThemeDefaults {
   collapsible?: Partial<ComponentTypes.CollapsibleProps>
   colorPicker?: Partial<ComponentTypes.ColorPickerProps>
   commandPalette?: Partial<ComponentTypes.CommandPaletteProps>
+  confirmationModal?: Partial<ComponentTypes.ConfirmationModalProps>
   container?: Partial<ComponentTypes.ContainerProps>
   contentNavigation?: Partial<ComponentTypes.ContentNavigationProps>
   contentSearch?: Partial<ComponentTypes.ContentSearchProps>

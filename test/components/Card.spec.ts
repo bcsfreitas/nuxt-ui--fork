@@ -16,6 +16,7 @@ describe('Card', () => {
     ['with description', { props: { description: 'Description' } }],
     ['with title and description', { props: { title: 'Title', description: 'Description' } }],
     ...variants.map((variant: string) => [`with variant ${variant}`, { props: { variant } }]),
+    ['with divider', { props: { divider: true, title: 'Title' }, slots: { default: () => 'Body', footer: () => 'Footer' } }],
     ['with class', { props: { class: 'rounded-xl' } }],
     ['with ui', { props: { ui: { body: 'font-bold' } } }],
     // Slots
@@ -32,6 +33,28 @@ describe('Card', () => {
 
     expect(classes.filter(c => /^(?:dark:)?bg-/.test(c))).toEqual(['bg-accented'])
     expect(classes.filter(c => /^(?:dark:)?(?:shadow|ring)(?:-|$)/.test(c))).toEqual(['shadow-lg'])
+  })
+
+  it.each(['solid', 'outline', 'soft', 'subtle', 'shaded'] as const)('collapses the padding between adjacent sections in the %s variant', async (variant) => {
+    const wrapper = await mountSuspended(Card, {
+      props: { variant, title: 'Title' },
+      slots: { default: () => 'Body', footer: () => 'Footer' }
+    })
+
+    expect(wrapper.classes()).not.toContain('divide-y')
+    expect(wrapper.find('[data-slot=body]').classes()).toEqual(expect.arrayContaining(['[[data-slot=header]+&]:pt-0', '[&:has(+[data-slot=footer])]:pb-0']))
+    expect(wrapper.find('[data-slot=footer]').classes()).toContain('[[data-slot=header]+&]:pt-0')
+  })
+
+  it('draws a divider and keeps the padding around it with divider', async () => {
+    const wrapper = await mountSuspended(Card, {
+      props: { divider: true, title: 'Title' },
+      slots: { default: () => 'Body', footer: () => 'Footer' }
+    })
+
+    expect(wrapper.classes()).toContain('divide-y')
+    expect(wrapper.find('[data-slot=body]').classes()).not.toContain('[[data-slot=header]+&]:pt-0')
+    expect(wrapper.find('[data-slot=footer]').classes()).not.toContain('[[data-slot=header]+&]:pt-0')
   })
 
   it('passes accessibility tests', async () => {

@@ -4,6 +4,7 @@ import { defineAsyncComponent } from 'vue'
 const LazyModalExample = defineAsyncComponent(() => import('../../components/ModalExample.vue'))
 
 const open = ref(false)
+const divider = ref(false)
 const count = ref(0)
 const overlay = useOverlay()
 const toast = useToast()
@@ -31,7 +32,9 @@ function showToast() {
 </script>
 
 <template>
-  <Navbar />
+  <Navbar>
+    <USwitch v-model="divider" label="Divider" />
+  </Navbar>
 
   <div class="flex flex-col gap-2 min-h-0">
     <UModal title="First modal">
@@ -68,7 +71,20 @@ function showToast() {
       <UButton label="Open fullscreen" color="neutral" variant="outline" />
     </UModal>
 
-    <UModal title="Modal scrollable" description="This modal has `scrollable: true` prop. Content scrolls within the overlay, preventing accidental closes on scrollbar clicks." scrollable>
+    <UModal title="Modal with sections" description="Header, body and footer share one gap. Toggle Divider in the navbar." :divider="divider">
+      <UButton color="neutral" variant="outline" label="Open with sections" />
+
+      <template #body>
+        <Placeholder class="h-48 w-full" />
+      </template>
+
+      <template #footer>
+        <UButton label="Submit" color="primary" />
+        <UButton label="Cancel" color="neutral" variant="ghost" />
+      </template>
+    </UModal>
+
+    <UModal title="Modal scrollable" description="This modal has `scrollable: true` prop. Content scrolls within the overlay, preventing accidental closes on scrollbar clicks." scrollable :divider="divider">
       <UButton color="neutral" variant="subtle" label="Open scrollable" />
 
       <template #body>
