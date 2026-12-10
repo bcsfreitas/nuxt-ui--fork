@@ -365,6 +365,41 @@ slots:
 :placeholder{class="h-full"}
 ::
 
+### Divider :badge{label="Soon" class="align-text-top"}
+
+Use the `divider` prop to draw a line between the header, body and footer. Without it, adjacent sections share a single gap instead of adding up their padding.
+
+::component-code
+---
+prettier: true
+ignore:
+  - title
+props:
+  divider: true
+  title: 'Modal with divider'
+slots:
+  default: |
+
+    <UButton label="Open" color="neutral" variant="subtle" />
+
+  body: |
+
+    <Placeholder class="h-48" />
+
+  footer: |
+
+    <Placeholder class="h-8 w-full" />
+---
+
+:u-button{label="Open" color="neutral" variant="subtle"}
+
+#body
+:placeholder{class="h-48"}
+
+#footer
+:placeholder{class="h-8 w-full"}
+::
+
 ### Unmount :badge{label="4.10+" class="align-text-top"}
 
 Use the `unmount-on-hide` prop to prevent the Modal's content from being unmounted when it is closed. Defaults to `true`.

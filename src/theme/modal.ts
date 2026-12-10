@@ -1,7 +1,7 @@
 export default {
   slots: {
     overlay: 'fixed inset-0',
-    content: 'bg-default divide-y divide-default flex flex-col focus:outline-none',
+    content: 'bg-default flex flex-col focus:outline-none',
     header: 'flex items-center gap-1.5 p-4 sm:px-6 min-h-(--ui-header-height)',
     wrapper: '',
     body: 'flex-1 p-4 sm:p-6',
@@ -39,6 +39,15 @@ export default {
         content: 'fixed',
         body: 'overflow-y-auto'
       }
+    },
+    divider: {
+      true: {
+        content: 'divide-y divide-default'
+      },
+      false: {
+        body: '[[data-slot=header]+&]:pt-0 [&:has(+[data-slot=footer])]:pb-0',
+        footer: '[[data-slot=header]+&]:pt-0'
+      }
     }
   },
   compoundVariants: [{
@@ -53,5 +62,8 @@ export default {
     class: {
       content: 'top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden'
     }
-  }]
+  }],
+  defaultVariants: {
+    divider: false
+  }
 }

@@ -21,6 +21,7 @@ describe('Modal', () => {
     ['with scrollable and fullscreen', { props: { ...props, scrollable: true, fullscreen: true, title: 'Title', description: 'Description' } }],
     ['with scrollable and without overlay', { props: { ...props, scrollable: true, overlay: false, title: 'Title', description: 'Description' } }],
     ['without close', { props: { ...props, close: false, title: 'Title', description: 'Description' } }],
+    ['with divider', { props: { ...props, divider: true, title: 'Title' }, slots: { body: () => 'Body', footer: () => 'Footer' } }],
     ['with closeIcon', { props: { ...props, closeIcon: 'i-lucide-trash' } }],
     ['with class', { props: { ...props, class: 'bg-elevated' } }],
     ['with ui', { props: { ...props, ui: { close: 'end-2' } } }],
@@ -47,6 +48,28 @@ describe('Modal', () => {
     })
 
     expect(await axe(wrapper.element)).toHaveNoViolations()
+  })
+
+  it('collapses the padding between adjacent sections by default', async () => {
+    const wrapper = await mountSuspended(Modal, {
+      props: { ...props, title: 'Title' },
+      slots: { body: () => 'Body', footer: () => 'Footer' }
+    })
+
+    expect(wrapper.find('[data-slot=content]').classes()).not.toContain('divide-y')
+    expect(wrapper.find('[data-slot=body]').classes()).toEqual(expect.arrayContaining(['[[data-slot=header]+&]:pt-0', '[&:has(+[data-slot=footer])]:pb-0']))
+    expect(wrapper.find('[data-slot=footer]').classes()).toContain('[[data-slot=header]+&]:pt-0')
+  })
+
+  it('draws a divider and keeps the padding around it with divider', async () => {
+    const wrapper = await mountSuspended(Modal, {
+      props: { ...props, divider: true, title: 'Title' },
+      slots: { body: () => 'Body', footer: () => 'Footer' }
+    })
+
+    expect(wrapper.find('[data-slot=content]').classes()).toContain('divide-y')
+    expect(wrapper.find('[data-slot=body]').classes()).not.toContain('[[data-slot=header]+&]:pt-0')
+    expect(wrapper.find('[data-slot=footer]').classes()).not.toContain('[[data-slot=header]+&]:pt-0')
   })
 
   describe('SSR', () => {
