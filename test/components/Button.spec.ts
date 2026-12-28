@@ -374,7 +374,7 @@ describe('Button colored control edge inheritance', () => {
     expect(utility).toMatch(/--ui-control-edge-shadow-hover: 0 0 0 1px .*var\(--ui-shadow-control-depth-hover\);/)
   })
 
-  it.each(['outline', 'subtle'])('lets neutral controls nested in a primary %s Button keep the neutral hairline', async (variant) => {
+  it.each(['outline', 'subtle'])('lets neutral controls nested in a primary %s Button keep their neutral edge', async (variant) => {
     const wrapper = await mountSuspended(Button, {
       props: { label: 'Button', color: 'primary', variant: variant as any },
       slots: {
@@ -390,8 +390,9 @@ describe('Button colored control edge inheritance', () => {
     expect(classes).not.toContain('shadow-(--ui-shadow-control)')
     const kbd = wrapper.find('kbd')
     const badge = wrapper.findAll('span').find(span => span.text() === 'New')!
+    expect(kbd.classes()).toContain('ring-default')
+    expect(badge.classes()).toContain('shadow-(--ui-shadow-control)')
     for (const nested of [kbd, badge]) {
-      expect(nested.classes()).toContain('shadow-(--ui-shadow-control)')
       expect(nested.classes().some(name => name.startsWith('control-edge-'))).toBe(false)
     }
   })

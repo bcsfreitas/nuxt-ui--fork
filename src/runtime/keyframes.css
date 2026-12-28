@@ -180,6 +180,26 @@
   }
 }
 
+@keyframes check-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes check-draw-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
 @keyframes scale-out {
   from {
     opacity: 1;
@@ -624,6 +644,16 @@
  * site) are intentionally left untouched.
  */
 @media (prefers-reduced-motion: reduce) {
+  @keyframes check-draw {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes check-draw-rtl {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
   @keyframes scale-in {
     from { opacity: 0; }
     to { opacity: 1; }

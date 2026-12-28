@@ -90,14 +90,13 @@ describe('Kbd', () => {
   })
 })
 
-describe('Kbd control shadow', () => {
-  it.each(['outline', 'subtle'])('draws the neutral %s edge with the control shadow, without a hover state', async (variant) => {
+describe('Kbd neutral edge', () => {
+  it.each(['outline', 'subtle'])('draws the neutral %s edge as a flat default ring', async (variant) => {
     const wrapper = await mountSuspended(Kbd, { props: { value: 'K', color: 'neutral', variant: variant as any } })
 
     const classes = wrapper.classes()
-    expect(classes).toEqual(expect.arrayContaining(['ring', 'ring-inset', 'ring-transparent', 'shadow-(--ui-shadow-control)']))
-    expect(classes).not.toContain('ring-accented')
-    expect(classes.some(name => name.includes('shadow-(--ui-shadow-control-hover)'))).toBe(false)
+    expect(classes).toEqual(expect.arrayContaining(['ring', 'ring-inset', 'ring-default']))
+    expect(classes.some(name => name.includes('shadow-(--ui-shadow-control'))).toBe(false)
   })
 
   it.each([
@@ -109,8 +108,7 @@ describe('Kbd control shadow', () => {
     const classes = wrapper.classes()
     expect(classes).toContain('ring-error')
     expect(classes).toContain('shadow-none')
-    expect(classes).not.toContain('ring-transparent')
-    expect(classes).not.toContain('shadow-(--ui-shadow-control)')
+    expect(classes).not.toContain('ring-default')
   })
 })
 

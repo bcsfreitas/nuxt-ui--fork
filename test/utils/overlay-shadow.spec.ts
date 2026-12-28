@@ -114,8 +114,8 @@ describe('overlay shadow token', () => {
 
   const formula = '--ui-shadow-overlay: 0 0 0 1px var(--ui-overlay-edge), var(--shadow-overlay-depth);'
 
-  it('is a black 8% edge plus depth in light mode', () => {
-    expect(block(':root, :host, .light')).toContain('--ui-overlay-edge: rgb(0 0 0 / 0.19);')
+  it('is a default border edge plus depth in light mode', () => {
+    expect(block(':root, :host, .light')).toContain('--ui-overlay-edge: var(--ui-border);')
     expect(block(':root, :host, .light')).toContain(formula)
   })
 
