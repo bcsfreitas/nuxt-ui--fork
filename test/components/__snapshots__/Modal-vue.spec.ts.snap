@@ -40,7 +40,7 @@ exports[`Modal > renders with body slot correctly 1`] = `
       <!--v-if-->
     </button>
   </div>
-  <div data-slot="body" class="flex-1 p-4 sm:p-6 overflow-y-auto [[data-slot=header]+&amp;]:pt-0 [&amp;:has(+[data-slot=footer])]:pb-0">Body slot</div>
+  <div data-slot="body" class="flex-1 p-4 sm:p-6 overflow-y-auto [[data-slot=header]:not([class~=p-0],[class~=pb-0],[class~=sr-only],[class~=hidden])+&amp;]:pt-1 [[data-slot=header]:not([class~=p-0],[class~=pb-0],[class~=sr-only],[class~=hidden])+&amp;]:-mt-1 [&amp;:has(+[data-slot=footer]:not([class~=p-0],[class~=pt-0],[class~=sr-only],[class~=hidden]))]:pb-1 [&amp;:has(+[data-slot=footer]:not([class~=p-0],[class~=pt-0],[class~=sr-only],[class~=hidden]))]:-mb-1">Body slot</div>
   <!--v-if-->
 </div>
 
@@ -264,7 +264,7 @@ exports[`Modal > renders with footer slot correctly 1`] = `
     </button>
   </div>
   <!--v-if-->
-  <div data-slot="footer" class="flex items-center gap-1.5 p-6 sm:px-6 [[data-slot=header]+&amp;]:pt-0">Footer slot</div>
+  <div data-slot="footer" class="flex items-center gap-1.5 p-6 sm:px-6 [[data-slot=header]:not([class~=p-0],[class~=pb-0],[class~=sr-only],[class~=hidden])+&amp;]:pt-0">Footer slot</div>
 </div>
 
 
