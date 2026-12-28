@@ -13,8 +13,8 @@ export default (options: Required<ModuleOptions>) => ({
   slots: {
     root: 'relative flex items-start',
     container: 'flex items-center',
-    base: 'rounded-sm ring ring-inset ring-transparent shadow-(--ui-shadow-control) enabled:hover:shadow-(--ui-shadow-control-hover) focus-visible:outline-none',
-    indicator: 'flex items-center justify-center size-full rounded-[inherit] text-inverted animate-[scale-in_200ms_var(--ease-out)]',
+    base: 'rounded-(--ui-checkbox-radius) ring ring-inset ring-transparent data-[state=unchecked]:shadow-(--ui-shadow-control) enabled:hover:data-[state=unchecked]:shadow-(--ui-shadow-control-hover) focus-visible:outline-none',
+    indicator: 'flex items-center justify-center size-full rounded-[inherit] text-inverted animate-[scale-in_200ms_var(--ease-out)] [&>[data-slot=icon]]:animate-[check-draw_250ms_var(--ease-out)_50ms_both] rtl:[&>[data-slot=icon]]:animate-[check-draw-rtl_250ms_var(--ease-out)_50ms_both]',
     icon: 'shrink-0',
     wrapper: 'w-full',
     label: 'block font-medium text-default',
@@ -55,31 +55,31 @@ export default (options: Required<ModuleOptions>) => ({
     },
     size: {
       xs: {
-        base: 'size-3 [--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1.5))] pointer-coarse:[--ui-hit-inset:var(--ui-hit-inset-group,--spacing(2.5))]',
+        base: 'size-3 [--ui-checkbox-radius:max(0px,min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(--spacing(3)_-_1rem)_/_4))] [--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1.5))] pointer-coarse:[--ui-hit-inset:var(--ui-hit-inset-group,--spacing(2.5))]',
         icon: 'size-2.5',
         container: 'h-4',
         wrapper: 'text-xs'
       },
       sm: {
-        base: 'size-3.5 [--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1.25))] pointer-coarse:[--ui-hit-inset:var(--ui-hit-inset-group,--spacing(2.25))]',
+        base: 'size-3.5 [--ui-checkbox-radius:max(0px,min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(--spacing(3.5)_-_1rem)_/_4))] [--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1.25))] pointer-coarse:[--ui-hit-inset:var(--ui-hit-inset-group,--spacing(2.25))]',
         icon: 'size-3',
         container: 'h-4',
         wrapper: 'text-xs'
       },
       md: {
-        base: 'size-4 [--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1))] pointer-coarse:[--ui-hit-inset:var(--ui-hit-inset-group,--spacing(2))]',
+        base: 'size-4 [--ui-checkbox-radius:max(0px,min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(--spacing(4)_-_1rem)_/_4))] [--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1))] pointer-coarse:[--ui-hit-inset:var(--ui-hit-inset-group,--spacing(2))]',
         icon: 'size-3.5',
         container: 'h-5',
         wrapper: 'text-sm'
       },
       lg: {
-        base: 'size-4.5 [--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1))] pointer-coarse:[--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1.75))]',
+        base: 'size-4.5 [--ui-checkbox-radius:max(0px,min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(--spacing(4.5)_-_1rem)_/_4))] [--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1))] pointer-coarse:[--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1.75))]',
         icon: 'size-4',
         container: 'h-5',
         wrapper: 'text-sm'
       },
       xl: {
-        base: 'size-5 [--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1))] pointer-coarse:[--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1.5))]',
+        base: 'size-5 [--ui-checkbox-radius:max(0px,min(var(--ui-radius)_*_100,_var(--ui-radius)_+_(--spacing(5)_-_1rem)_/_4))] [--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1))] pointer-coarse:[--ui-hit-inset:var(--ui-hit-inset-group,--spacing(1.5))]',
         icon: 'size-4.5',
         container: 'h-6',
         wrapper: 'text-base'

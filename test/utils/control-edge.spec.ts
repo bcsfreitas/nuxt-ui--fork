@@ -18,10 +18,11 @@ describe('control edge', () => {
   it.each([
     ['Checkbox', checkbox],
     ['RadioGroup', radioGroup]
-  ])('%s draws its unchecked edge with the control shadow', (_, theme) => {
+  ])('%s draws the control shadow only while unchecked', (_, theme) => {
     const base = slots(theme).base!
 
-    expect(base).toEqual(expect.arrayContaining(['ring', 'ring-inset', 'ring-transparent', 'shadow-(--ui-shadow-control)']))
+    expect(base).toEqual(expect.arrayContaining(['ring', 'ring-inset', 'ring-transparent', 'data-[state=unchecked]:shadow-(--ui-shadow-control)']))
+    expect(base).not.toContain('shadow-(--ui-shadow-control)')
     expect(base).not.toContain('ring-accented')
   })
 

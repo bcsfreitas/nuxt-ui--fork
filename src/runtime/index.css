@@ -86,7 +86,7 @@
     --ui-shadow-control-depth: var(--shadow-control-depth);
     --ui-shadow-control-depth-hover: var(--shadow-control-depth-hover);
     /* Edge line of a floating surface (Popover, menus, Modal…), shared by its shadow and its arrow */
-    --ui-overlay-edge: rgb(0 0 0 / 0.19);
+    --ui-overlay-edge: var(--ui-border);
     /* Edge and depth of a floating surface instead of a border */
     --ui-shadow-overlay: 0 0 0 1px var(--ui-overlay-edge), var(--shadow-overlay-depth);
     /* How far focus rings and outlines move toward the main text, so the lightest theme color (amber) still reaches 3:1 on `bg` and `bg-elevated` */

@@ -8,7 +8,7 @@ export default (options: Required<ModuleOptions>) => ({
     legend: 'mb-1 block font-medium text-default',
     item: 'flex items-start',
     container: 'flex items-center',
-    base: 'rounded-full ring ring-inset ring-transparent shadow-(--ui-shadow-control) enabled:hover:shadow-(--ui-shadow-control-hover) focus-visible:outline-none',
+    base: 'rounded-full ring ring-inset ring-transparent data-[state=unchecked]:shadow-(--ui-shadow-control) enabled:hover:data-[state=unchecked]:shadow-(--ui-shadow-control-hover) focus-visible:outline-none',
     indicator: 'flex items-center justify-center size-full rounded-[inherit] after:bg-default after:rounded-full animate-[scale-in_200ms_var(--ease-out)]',
     wrapper: 'w-full',
     label: 'block font-medium text-default',
