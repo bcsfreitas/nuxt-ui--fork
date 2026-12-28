@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { useRoute, useRouter } from '#imports'
+import { defaultThemeContext, provideThemeContext } from '@nuxt/ui/composables'
 import { upperName } from '../utils'
 import CopyElementButton from './code-panel/CopyElementButton.vue'
 
 const route = useRoute()
 const router = useRouter()
+
+// The Design tab's Preview reaches the page through a `<UTheme>`: keep the navbar's own controls out of it
+provideThemeContext(defaultThemeContext)
 
 defineProps<{
   to?: string
