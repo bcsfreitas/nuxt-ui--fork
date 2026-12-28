@@ -16,7 +16,7 @@ export interface CopyElementOptions {
   /** Component name of the Design target, e.g. `Button` */
   name: MaybeRefOrGetter<string | undefined>
   preview: MaybeRefOrGetter<PreviewCombo>
-  /** Copies this element instead of a Design target instance, e.g. a home tile */
+  /** Copies this element instead of a Design target instance, e.g. a home tile; `undefined` falls back to the Design target */
   element?: () => CopyTarget<HTMLElement | SVGElement> | undefined
 }
 
@@ -31,8 +31,9 @@ export function useCopyElement(options: CopyElementOptions) {
   const available = ref(false)
 
   function find() {
-    if (options.element) {
-      return options.element()
+    const own = options.element?.()
+    if (own) {
+      return own
     }
     const theme = toValue(options.theme)
     const name = toValue(options.name)
