@@ -8,6 +8,10 @@ import theme from '#build/ui/card'
 describe('Card', () => {
   const variants = Object.keys(theme.variants.variant) as any
 
+  // A neighbour whose own padding was removed leaves the gap to this section
+  const afterHeader = '[[data-slot=header]:not([class~=p-0],[class~=pb-0],[class~=sr-only],[class~=hidden])+&]'
+  const beforeFooter = '[&:has(+[data-slot=footer]:not([class~=p-0],[class~=pt-0],[class~=sr-only],[class~=hidden]))]'
+
   renderEach(Card, [
     // Props
     ['with as', { props: { as: 'section' } }],
@@ -42,8 +46,8 @@ describe('Card', () => {
     })
 
     expect(wrapper.classes()).not.toContain('divide-y')
-    expect(wrapper.find('[data-slot=body]').classes()).toEqual(expect.arrayContaining(['[[data-slot=header]+&]:pt-0', '[&:has(+[data-slot=footer])]:pb-0']))
-    expect(wrapper.find('[data-slot=footer]').classes()).toContain('[[data-slot=header]+&]:pt-0')
+    expect(wrapper.find('[data-slot=body]').classes()).toEqual(expect.arrayContaining([`${afterHeader}:pt-0`, `${beforeFooter}:pb-0`]))
+    expect(wrapper.find('[data-slot=footer]').classes()).toContain(`${afterHeader}:pt-0`)
   })
 
   it('draws a divider and keeps the padding around it with divider', async () => {
@@ -53,8 +57,8 @@ describe('Card', () => {
     })
 
     expect(wrapper.classes()).toContain('divide-y')
-    expect(wrapper.find('[data-slot=body]').classes()).not.toContain('[[data-slot=header]+&]:pt-0')
-    expect(wrapper.find('[data-slot=footer]').classes()).not.toContain('[[data-slot=header]+&]:pt-0')
+    expect(wrapper.find('[data-slot=body]').classes()).not.toContain(`${afterHeader}:pt-0`)
+    expect(wrapper.find('[data-slot=footer]').classes()).not.toContain(`${afterHeader}:pt-0`)
   })
 
   it('passes accessibility tests', async () => {

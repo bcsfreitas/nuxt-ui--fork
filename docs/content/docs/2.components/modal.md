@@ -367,7 +367,7 @@ slots:
 
 ### Divider :badge{label="Soon" class="align-text-top"}
 
-Use the `divider` prop to draw a line between the header, body and footer. Without it, adjacent sections share a single gap instead of adding up their padding.
+Use the `divider` prop to draw a line between the header, body and footer. Without it, adjacent sections share a single gap instead of adding up their padding. A section keeps its own padding when you remove its neighbour's through the `ui` prop, for example with `header: 'p-0'` or `header: 'sr-only'`.
 
 ::component-code
 ---

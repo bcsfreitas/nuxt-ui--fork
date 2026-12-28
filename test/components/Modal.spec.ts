@@ -9,6 +9,10 @@ import Modal from '../../src/runtime/components/Modal.vue'
 describe('Modal', () => {
   const props = { open: true, portal: false }
 
+  // A neighbour whose own padding was removed leaves the gap to this section
+  const afterHeader = '[[data-slot=header]:not([class~=p-0],[class~=pb-0],[class~=sr-only],[class~=hidden])+&]'
+  const beforeFooter = '[&:has(+[data-slot=footer]:not([class~=p-0],[class~=pt-0],[class~=sr-only],[class~=hidden]))]'
+
   renderEach(Modal, [
     // Props
     ['with open', { props }],
@@ -57,8 +61,8 @@ describe('Modal', () => {
     })
 
     expect(wrapper.find('[data-slot=content]').classes()).not.toContain('divide-y')
-    expect(wrapper.find('[data-slot=body]').classes()).toEqual(expect.arrayContaining(['[[data-slot=header]+&]:pt-0', '[&:has(+[data-slot=footer])]:pb-0']))
-    expect(wrapper.find('[data-slot=footer]').classes()).toContain('[[data-slot=header]+&]:pt-0')
+    expect(wrapper.find('[data-slot=body]').classes()).toEqual(expect.arrayContaining([`${afterHeader}:pt-1`, `${afterHeader}:-mt-1`, `${beforeFooter}:pb-1`, `${beforeFooter}:-mb-1`]))
+    expect(wrapper.find('[data-slot=footer]').classes()).toContain(`${afterHeader}:pt-0`)
   })
 
   it('draws a divider and keeps the padding around it with divider', async () => {
@@ -68,8 +72,8 @@ describe('Modal', () => {
     })
 
     expect(wrapper.find('[data-slot=content]').classes()).toContain('divide-y')
-    expect(wrapper.find('[data-slot=body]').classes()).not.toContain('[[data-slot=header]+&]:pt-0')
-    expect(wrapper.find('[data-slot=footer]').classes()).not.toContain('[[data-slot=header]+&]:pt-0')
+    expect(wrapper.find('[data-slot=body]').classes()).not.toContain(`${afterHeader}:pt-1`)
+    expect(wrapper.find('[data-slot=footer]').classes()).not.toContain(`${afterHeader}:pt-0`)
   })
 
   describe('SSR', () => {

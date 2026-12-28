@@ -32,8 +32,9 @@ export default {
         root: 'divide-y divide-default'
       },
       false: {
-        body: '[[data-slot=header]+&]:pt-0 [&:has(+[data-slot=footer])]:pb-0',
-        footer: '[[data-slot=header]+&]:pt-0'
+        // Adjacent sections share one gap. A neighbour whose own padding was removed (a full-bleed image, a hidden header) has none to share, so the section keeps its own.
+        body: '[[data-slot=header]:not([class~=p-0],[class~=pb-0],[class~=sr-only],[class~=hidden])+&]:pt-0 [&:has(+[data-slot=footer]:not([class~=p-0],[class~=pt-0],[class~=sr-only],[class~=hidden]))]:pb-0',
+        footer: '[[data-slot=header]:not([class~=p-0],[class~=pb-0],[class~=sr-only],[class~=hidden])+&]:pt-0'
       }
     }
   },
